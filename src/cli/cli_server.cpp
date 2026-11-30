@@ -15,10 +15,9 @@ std::string_view field(const char *text, size_t size) {
     return {text, strnlen(text, size)};
 }
 
+/// Every command has a name, so a new one is known as soon as to_string() names it.
 bool known(CliCommandType command) {
-    const auto value = static_cast<uint8_t>(command);
-    return value >= static_cast<uint8_t>(CliCommandType::LIST_TARGETS) &&
-           value <= static_cast<uint8_t>(CliCommandType::LIST_REJECTS);
+    return std::string_view(to_string(command)) != "unknown";
 }
 
 }   // namespace

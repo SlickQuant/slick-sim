@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(ExchangeSimulator VERSION 0.8.0 LANGUAGES CXX)
+project(ExchangeSimulator VERSION 0.9.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,7 +21,7 @@ option(SLICK_SIM_ENABLE_HYPERLIQUID "Build the Hyperliquid venue adapter" ON)
 # The transport base for venues on a binary session protocol (TcpOrderGateway, over
 # slick-socket). Needs nothing but slick-socket.
 option(SLICK_SIM_ENABLE_TCP_GATEWAY "Build the TCP order gateway base" ON)
-option(SLICK_SIM_ENABLE_PCAP_FEED "Build the pcap replay feed support (needs libpcap)" ON)
+option(SLICK_SIM_ENABLE_PCAP_FEED "Build the pcap replay feed support (needs zstd and zlib)" ON)
 
 # The generic FIX/JSON message parsers. Nothing constructs them at runtime, and they
 # are the only reason QuickFIX would be a dependency, so they are off by default.

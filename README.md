@@ -16,7 +16,7 @@ ICE when configured.
 A live feed lets your orders compete against real quoted liquidity. Without one, the books contain
 only client orders. CME and ICE can also replay recorded multicast captures ([PCAP replay](https://slickquant.github.io/slick-sim/pcap-replay/)). See [Operating modes](https://slickquant.github.io/slick-sim/architecture/#operating-modes).
 
-Built in C++23. The executable is `slick-sim` (CMake project name `ExchangeSimulator`, currently `v0.8.0`).
+Built in C++23. The executable is `slick-sim` (CMake project name `ExchangeSimulator`, currently `v0.9.0`).
 
 ## Documentation
 
@@ -86,7 +86,7 @@ Library targets:
 | `order_gateway` | Order-entry bases: `RestWsOrderGateway` for HTTP/WebSocket venues and `TcpOrderGateway`, the TCP transport base for venues on a binary session protocol, with `RetransmitRing` and `ClOrdIdIndex` for their sessions |
 | `market_data_publisher` | Publishes book updates and executed trades in each venue's own WebSocket wire format |
 | `md_feed` | Ingests each venue's live public market data feed; `MulticastPacketFeed` receives a binary feed's multicast groups; `PcapFeedBase` replays recorded captures behind a control channel ([PCAP replay](docs/pcap-replay.md)) |
-| `slick_sim_cli` | The [CLI](docs/cli.md) port: a TCP server that passes commands through lock-free queues to the main thread and the venues' gateway threads. `tools/slick_sim_cli.py` is its client |
+| `slick_sim_cli` | The [CLI](docs/cli.md) port: a TCP server that passes commands through lock-free queues to the main thread, the venues' gateway threads and each pcap feed's control thread. `tools/slick_sim_cli.py` is its client |
 | `common`, `order_book`, `utils` | Header-only: shared types (`Order`, `Request`, `Venue`, fixed-point price/qty helpers), `OrderBook` (wraps the external `slick-orderbook` L3 book), and misc helpers |
 
 ## Prerequisites
@@ -102,6 +102,7 @@ Library targets:
   - Boost (`uuid` and `multiprecision` components)
   - GoogleTest (only needed if building tests, which is on by default)
   - [slick-net](https://github.com/SlickQuant/slick-net) — only for venue adapters that speak HTTP/WebSocket (Coinbase, Hyperliquid); not needed if both are switched off
+  - zstd and zlib — only for pcap replay, which is left out without them
 
 Everything else — `slick-queue`, `slick-logger`, `slick-socket`, `slick-object-pool`, `slick-orderbook`, `coinbase-advanced-cpp`, `hyperliquid-cpp` — is fetched automatically via CMake `FetchContent` if not already installed locally. `slick-socket` (1.4.0 or later) is looked up only with the TCP gateway enabled, and the two venue SDKs only with their adapter enabled.
 

@@ -2,10 +2,11 @@
 
 #include <slick/logger.hpp>
 #include <algorithm>
+#include <charconv>
+#include <chrono>
 #include <cmath>
-#include <cstdio>
+#include <cstdint>
 #include <cstring>
-#include <ctime>
 #include <format>
 #include <stdexcept>
 
@@ -36,13 +37,20 @@ void copy_text(char *dest, size_t size, const std::string &text) {
 }   // namespace
 
 uint64_t parse_utc_time_ns(const std::string &text) {
-    int year, month, day, hour, minute, second;
-    int consumed = 0;
-    if (std::sscanf(text.c_str(), "%d-%d-%dT%d:%d:%d%n", &year, &month, &day, &hour, &minute, &second, &consumed) != 6) {
-        throw std::runtime_error(std::format("'{}' is not a UTC time like 2026-11-06T14:00:00Z", text));
+    // YYYY-MM-DDTHH:MM:SS, each field an integer (a sign included, for the range check below).
+    int fields[6] = {};
+    const char *p = text.data();
+    const char *const end = p + text.size();
+    for (int i = 0; i < 6; ++i) {
+        const auto [next, ec] = std::from_chars(p, end, fields[i]);
+        if (ec != std::errc() || (i < 5 && (next == end || *next != "--T::"[i]))) {
+            throw std::runtime_error(std::format("'{}' is not a UTC time like 2026-11-06T14:00:00Z", text));
+        }
+        p = i < 5 ? next + 1 : next;
     }
+    const auto [year, month, day, hour, minute, second] = fields;
     uint64_t fraction_ns = 0;
-    size_t pos = static_cast<size_t>(consumed);
+    size_t pos = static_cast<size_t>(p - text.data());
     if (pos < text.size() && text[pos] == '.') {
         ++pos;
         uint64_t scale = 100'000'000;
@@ -55,26 +63,22 @@ uint64_t parse_utc_time_ns(const std::string &text) {
     if (pos < text.size() && text[pos] == 'Z') {
         ++pos;
     }
-    if (pos != text.size() || year < 1970 || month < 1 || month > 12 || day < 1 || day > 31 || hour < 0 ||
-        hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
+    // year > 9999 before std::chrono::year, which wraps past 32767: 67562 would read as 2026.
+    if (pos != text.size() || year < 1970 || year > 9999 || month < 1 || month > 12 || day < 1 || day > 31 ||
+        hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
         throw std::runtime_error(std::format("'{}' is not a UTC time like 2026-11-06T14:00:00Z", text));
     }
-    std::tm tm{};
-    tm.tm_year = year - 1900;
-    tm.tm_mon = month - 1;
-    tm.tm_mday = day;
-    tm.tm_hour = hour;
-    tm.tm_min = minute;
-    tm.tm_sec = second;
-    const time_t seconds = timegm(&tm);
-    // timegm() normalizes an impossible date (Feb 31 -> Mar 3); reject it instead.
-    if (seconds == static_cast<time_t>(-1)) {
-        throw std::runtime_error(std::format("'{}' is not a time this system can represent", text));
-    }
-    if (tm.tm_mday != day || tm.tm_mon != month - 1) {
+    const std::chrono::year_month_day date{std::chrono::year{year}, std::chrono::month{static_cast<unsigned>(month)},
+                                           std::chrono::day{static_cast<unsigned>(day)}};
+    if (!date.ok()) {   // Feb 31
         throw std::runtime_error(std::format("'{}' is not a valid date", text));
     }
-    return static_cast<uint64_t>(seconds) * 1'000'000'000ull + fraction_ns;
+    const int64_t days = std::chrono::sys_days{date}.time_since_epoch().count();
+    const uint64_t seconds = static_cast<uint64_t>(days) * 86400 + static_cast<uint64_t>(hour * 3600 + minute * 60 + second);
+    if (seconds > UINT64_MAX / 1'000'000'000ull - 1) {   // past 2554, beyond the nanosecond count
+        throw std::runtime_error(std::format("'{}' is not a time this system can represent", text));
+    }
+    return seconds * 1'000'000'000ull + fraction_ns;
 }
 
 PcapFeedConfig PcapFeedConfig::from_json(const nlohmann::json &config, const std::string &feed) {
@@ -122,6 +126,14 @@ std::vector<PcapLine> parse_pcap_lines(const nlohmann::json &config,
                 l.paths.push_back(path.get<std::string>());
             }
         }
+#ifdef _WIN32
+        if (l.paths.empty()) {
+            throw std::runtime_error(std::format(
+                "'{}' needs \"path\" or \"paths\" on Windows: the recorded layout's <address>:<port> names can't "
+                "exist there",
+                key));
+        }
+#endif
         lines.push_back(std::move(l));
     }
     return lines;
@@ -139,7 +151,7 @@ PcapFeedBase::PcapFeedBase(std::string name, Venue venue, const PcapFeedConfig &
         tcp.port = config.control_port;
         tcp.max_connections = config.control_max_connections;
         return tcp;
-    }())
+    }(), cli::pcap_feed_path(to_string(venue), name_))
     , pacer_(config.speed)
 {
     if (!gate_) {
@@ -153,6 +165,7 @@ PcapFeedBase::~PcapFeedBase() {
 
 void PcapFeedBase::start() {
     if (!control_.start()) {
+        control_down_ = true;
         enter(FeedState::ERROR, 0, "the control channel could not be started");
         return;
     }
@@ -220,6 +233,11 @@ void PcapFeedBase::serve_control() {
 void PcapFeedBase::poll(uint64_t now_ns) {
     serve_control();
     if (state_ == FeedState::IDLE || state_ == FeedState::FINISHED || state_ == FeedState::ERROR) {
+        if (control_down_) {
+            // No control thread answers the CLI. Unanswered, each command waits out the CLI's
+            // timeout, and 16 of them leave `pcap` busy for good.
+            control_.serve_unstarted();
+        }
         return;
     }
     feed(now_ns);

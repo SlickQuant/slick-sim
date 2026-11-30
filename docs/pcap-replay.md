@@ -47,8 +47,9 @@ one config can be flipped between live and recorded.
 | Key | Default | Meaning |
 |---|---|---|
 | `type` | — | `cme_mdp3_pcap` or `ice_impact_pcap` |
+| `name` | `<address>:<port>` of `incremental_a` (CME) or `live` (ICE) | In logs, `FEED_STATUS` and the [CLI](cli.md) target `pcap/<venue>/<name>`. A venue's feeds need different names: a CME feed without `incremental_a` is plain `cme`. A name over 23 characters makes the target longer than a request can carry. |
 | `begin`, `end` | required | The window, UTC ISO 8601 (`2026-11-06T14:00:00Z`, fractions allowed) or integer nanoseconds since the epoch. `end` must be after `begin`. |
-| `pcap_root` | — | Directory of captures. Needed unless every group names its own file. |
+| `pcap_root` | — | Directory holding the `<YYYY-MM-DD>/<address>:<port>/` tree, used by the groups that don't name their own file. On Windows every group must name its files: those directory names can't exist there. |
 | `speed` | `1.0` | `1.0` replays at the capture's own pace, `N` is `N` times faster, `0` sends as fast as the sim can. |
 | `control_channel.port` | required | TCP port of the [control channel](#control-channel). `0` asks the OS for one. |
 | `control_channel.max_connections` | `100` | Most clients the control channel accepts at once. |
@@ -66,10 +67,13 @@ its date. The dates from the day before `begin` to the day after `end` are candi
 each candidate's first packet and skips the files a later file already covers, so a window late in the
 day does not decompress yesterday's capture. Days overlap, and the overlap is replayed once.
 
-`pcap_reader.hpp` reads classic pcap (micro- or nanosecond) and pcapng, over Ethernet (802.1Q tags are
-understood) or raw IP, and keeps only whole IPv4 UDP datagrams, so IGMP and fragments in a capture are
-skipped. Compressed files are streamed through an external `zstd -dc` or `gzip -dc`, which must be on
-`PATH`.
+A Windows file name can't hold a `:`, so this layout can't exist there. Each group names its files
+with `path` or `paths`; the config is refused otherwise.
+
+`pcap_reader.hpp` reads classic pcap (micro- or nanosecond, either byte order) and pcapng itself, over
+Ethernet (802.1Q tags are understood) or raw IP, and keeps only whole IPv4 UDP datagrams, so IGMP and
+fragments in a capture are skipped. `.zst` and `.gz` files are decompressed in the sim with libzstd and
+zlib; without those two libraries a build leaves pcap replay out.
 
 Finding the groups of a channel is up to you. On CME, in the `tradedaily` captures we have seen that
 channel 310's incremental feed A is `224.0.31.1:14310`, its **MBP** snapshot is `224.0.31.22:14310`,
@@ -126,6 +130,10 @@ change, and about once a second while the feed is `LOADING`, `SYNCING` or `REPLA
 it and starts when it gets there. It is ignored once the replay has started, and in `FINISHED` or
 `ERROR`, where the status already says why nothing will come. The replay is shared: the first `START`
 from any client begins it for every client. Any other message disconnects the client.
+
+**From the [CLI](cli.md).** `tools/slick_sim_cli.py replay` does the same for every loaded feed at once,
+so nobody has to connect to each control port, and `status` reports each feed's state. A feed is the
+target `pcap/<venue>/<feed>`, so `pcap/cme replay` starts only the CME ones.
 
 **What `START` changes.** Until it arrives the publisher holds back market data on the multicast
 groups. The venue may still send its static traffic, such as instrument definitions or a channel reset.

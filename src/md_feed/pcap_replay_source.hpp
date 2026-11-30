@@ -42,6 +42,7 @@ struct PcapLine {
 /// one file per group per day. A day's file starts in the evening before its date, so the
 /// dates from the day before `begin_ns` to the day after `end_ns` (UTC) are all candidates.
 /// Days with no file are skipped; the packets inside a file are filtered by timestamp.
+/// Those `:` names can't exist on Windows, where a feed must list its files (parse_pcap_lines).
 [[nodiscard]] inline std::vector<std::string> resolve_pcap_files(const std::string &root, const std::string &address,
                                                                    uint16_t port, uint64_t begin_ns,
                                                                    uint64_t end_ns) {
@@ -52,10 +53,9 @@ struct PcapLine {
     const int64_t first_day = static_cast<int64_t>(begin_ns / 1'000'000'000ull) / DAY_S - 1;
     const int64_t last_day = static_cast<int64_t>(end_ns / 1'000'000'000ull) / DAY_S + 1;
     for (int64_t day = first_day; day <= last_day; ++day) {
-        const std::time_t t = static_cast<std::time_t>(day * DAY_S);
-        std::tm tm{};
-        gmtime_r(&t, &tm);
-        const fs::path dir = fs::path(root) / std::format("{:04}-{:02}-{:02}", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday) / group;
+        const std::chrono::year_month_day date{std::chrono::sys_days{std::chrono::days{day}}};
+        const fs::path dir = fs::path(root) /
+            std::format("{:04}-{:02}-{:02}", int(date.year()), unsigned(date.month()), unsigned(date.day())) / group;
         for (const char *ext : {".pcap.zst", ".pcap.gz", ".pcap"}) {
             const fs::path file = dir / (group + ext);
             std::error_code ec;

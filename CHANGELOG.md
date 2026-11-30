@@ -1,3 +1,31 @@
+# v0.9.0 - 11-29-2026
+
+## Added
+
+- CLI `replay` starts every loaded pcap feed at once, instead of a `START` on each feed's control
+  port. `status` reports each feed's state, progress, capture time and window. A feed is the target
+  `pcap/<venue>/<feed>`, so `pcap/cme replay` starts only CME's, and the client's bare `replay` or
+  `status` means `pcap`. Each feed serves them on its control channel's thread. Only a feed whose
+  channel failed to start answers from the exchange thread, at one queue check per poll.
+  `MDFeed::cliEndpoint()` and `Exchange::feedCliEndpoints()` expose a feed's endpoint.
+- The docs now cover a pcap feed's `name`, which logs, `FEED_STATUS` and the CLI target use. Two of a
+  venue's feeds need different names, and a name over 23 characters makes the target longer than a
+  request can carry.
+
+## Changed
+
+- `CliServer` takes a command's name from `to_string()` instead of a fixed range of values, so a new
+  `CliCommandType` that has a name there is no longer refused as unknown.
+- pcap replay now builds on Windows. `PcapReader` parses pcap and pcapng itself (either byte order,
+  any pcapng timestamp resolution, several interfaces) and decompresses `.zst` and `.gz` in process,
+  so libpcap and the `zstd`/`gzip` child processes are gone. A pcap build needs zstd and zlib instead.
+  On Windows each group must list its files in `path` or `paths`, since `<address>:<port>` can't be a
+  file name there.
+- `begin` and `end` of a pcap feed are refused above year 9999. Parsing them with `std::chrono` would
+  otherwise wrap a typo like `67562-11-06` into a valid 2026 date.
+- CI installs zstd on the Linux, macOS and Windows build jobs and the sanitizer job, so the pcap feed
+  tests now run there.
+
 # v0.8.0 - 11-23-2026
 
 ## Added

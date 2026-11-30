@@ -21,6 +21,18 @@ inline std::string instance_path(std::string_view venue, std::string_view instan
     return path;
 }
 
+/// `pcap/<venue>/<feed>`, the venue lowercased (`CME` -> `cme`). Every pcap feed is under
+/// `pcap`, so a venue's own targets still reach only its gateways.
+inline std::string pcap_feed_path(std::string_view venue, std::string_view feed) {
+    std::string path("pcap/");
+    for (char c : venue) {
+        path += (c >= 'A' && c <= 'Z') ? static_cast<char>(c - 'A' + 'a') : c;
+    }
+    path += '/';
+    path += feed;
+    return path;
+}
+
 /// One command, as the CLI server hands it to the thread that runs it.
 struct Command {
     uint64_t ticket;          ///< The server's id for the request, echoed in the reply.
@@ -30,6 +42,13 @@ struct Command {
 
     [[nodiscard]] std::string_view arg_view() const noexcept { return {arg, strnlen(arg, sizeof(arg))}; }
 };
+
+/// A handler's answer to a command it doesn't serve: says so in `out`, false.
+inline bool refuse_unserved(const Command &command, std::string &out) {
+    out = to_string(command.command);
+    out += " is not served here";
+    return false;
+}
 
 /// Where the CLI server's commands reach a thread that owns some state (the main
 /// thread, or a venue's order gateway), and where that thread's answers come back.

@@ -2,8 +2,9 @@
 
 A command port for changing a running simulator. A small TCP server on its own thread takes each
 command and hands it over a lock-free queue to the thread that owns what it changes: the main thread
-for `sim` commands, and a venue's order gateway threads for that venue's, so the matching loop never
-handles a command.
+for `sim` commands, a venue's order gateway threads for that venue's, and each pcap feed's control
+channel thread for `pcap`. So the matching loop sees a command only when a pcap feed's control channel
+failed to start.
 
 ## Config
 
@@ -34,10 +35,13 @@ tools/slick_sim_cli.py --port 17400 ice reject-new-orders off GW1 GW2
 tools/slick_sim_cli.py --port 17400 cme rejects
 tools/slick_sim_cli.py --port 17400 sim log-level debug
 tools/slick_sim_cli.py --port 17400 sim shutdown
+tools/slick_sim_cli.py --port 17400 replay     # every loaded pcap feed; same as `pcap replay`
+tools/slick_sim_cli.py --port 17400 pcap/cme status
 tools/slick_sim_cli.py --port 17400            # a prompt taking the same commands
 ```
 
-Each ID goes as a request of its own. The exit code is 1 if any reply failed.
+Each ID goes as a request of its own. `replay` and `status` without a target go to `pcap`. The exit
+code is 1 if any reply failed.
 
 ## Targets
 
@@ -46,6 +50,7 @@ Each ID goes as a request of its own. The exit code is 1 if any reply failed.
 | `sim` | The main thread |
 | `<venue>` | Everything built from that venue's config key: `cme` is every segment's gateway |
 | `<venue>/<instance>[/...]` | What is under that path: `cme/<segment>`, `ice/<silo>`, `ice/<silo>/bgw0` |
+| `pcap` | Every loaded pcap feed. `pcap/<venue>`, lowercase (`pcap/cme`), is that venue's; `pcap/<venue>/<feed>` is one feed, by its [`name`](pcap-replay.md#configuration) |
 
 A venue configured without a list of instances has one, named after the venue, so its path is plain
 `cme`. `targets` lists what the running process has. A command sent to several endpoints is answered
@@ -60,9 +65,12 @@ once, a line per endpoint, and fails if any of them failed.
 | `rejects` | CME, ICE | Lists both. |
 | `log-level [level]` | `sim` | Sets the log level, or reports it. |
 | `shutdown` | `sim` | Stops the simulator, as Ctrl+C does. |
+| `replay` | `pcap` | Starts each feed's replay, as a control-channel `START` does: now at `READY`, or once it gets there. A feed already replaying or finished says so and is OK. One in `ERROR` fails. |
+| `status` | `pcap` | Each feed's state, progress, capture time, window and speed, and the reason in `ERROR`. Answers OK even for a feed in `ERROR`; `replay` is what fails there. |
 
-The CME and ICE commands need slick-sim-cme or slick-sim-ice 0.5.0 or later built in. Without a venue
-that serves them, there are only `targets`, `log-level` and `shutdown`.
+The CME and ICE commands need slick-sim-cme or slick-sim-ice 0.5.0 or later built in. `pcap` needs a
+pcap feed configured. Without a venue that serves them, there are only `targets`, `log-level` and
+`shutdown`.
 
 IDs are `FIRM:SESSION` for CME and the gateway ID for ICE. Both lists start from the venue's
 `reject_logon` and `reject_new_orders` config. Changes aren't saved, so a restart goes back to the
@@ -84,7 +92,7 @@ Little-endian and packed, framed like the [pcap control channel](pcap-replay.md#
 |---|---|---|
 | `header` | 3 bytes | |
 | `request_id` | u32 | Echoed in the reply |
-| `command` | u8 | 1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects |
+| `command` | u8 | 1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status |
 | `flag` | u8 | 1 on, 0 off |
 | `target` | char[32] | NUL-padded |
 | `arg` | char[64] | The ID or level, NUL-padded |
@@ -105,4 +113,7 @@ more until it answers.
 A venue returns its endpoints from `Exchange::cliEndpoints()` (`cli/cli_endpoint.hpp`), names each one
 `<venue>/<instance>[/...]`, and has the thread that owns the state call `CliEndpoint::serve()` from its
 loop. CME and ICE do it in their gateways' `on_poll()`, with `cli::serve_rejects`
-(`cli/reject_commands.hpp`). New command codes go at the end of `CliCommandType`.
+(`cli/reject_commands.hpp`). A feed returns its endpoint from `MDFeed::cliEndpoint()`; `PcapFeedBase`
+serves its own on the control channel's thread, or from `poll()` if that channel failed to start. A new
+command code goes at the end of `CliCommandType` with a name in its `to_string()`; without one, the
+server refuses it as unknown.

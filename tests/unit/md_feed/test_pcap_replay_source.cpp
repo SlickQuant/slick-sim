@@ -95,6 +95,9 @@ TEST(PcapReplaySourceTest, OnlyTheWindowIsReplayedAndOtherGroupsAreIgnored) {
 }
 
 TEST(PcapReplaySourceTest, ResolvesDailyFilesAndDropsTheOverlapBetweenThem) {
+#ifdef _WIN32
+    GTEST_SKIP() << "the <address>:<port> layout can't exist on Windows, where feeds list their files";
+#else
     TempDir dir;
     // 2026-11-06 00:00:00 UTC.
     const uint64_t day = 1'793'923'200ull;
@@ -112,6 +115,7 @@ TEST(PcapReplaySourceTest, ResolvesDailyFilesAndDropsTheOverlapBetweenThem) {
     ASSERT_EQ(got.size(), 5u - 1u);  // the 23:00 packet appears in both files and replays once
     EXPECT_EQ(got[0].tag, 1);
     EXPECT_EQ(got[3].tag, 4);
+#endif
 }
 
 TEST(PcapReplaySourceTest, CountsTheFramesTheReaderCouldNotUse) {

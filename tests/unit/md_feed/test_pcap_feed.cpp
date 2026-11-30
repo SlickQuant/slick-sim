@@ -3,7 +3,9 @@
 #include <md_feed/pcap_feed.hpp>
 
 #include "pcap_test_util.hpp"
+#include "unit/cli/cli_test_util.hpp"
 
+#include <atomic>
 #include <chrono>
 #include <cstring>
 #include <functional>
@@ -13,6 +15,7 @@
 using namespace slick::sim;
 using namespace slick::sim::md_feed;
 using namespace slick::sim::md_feed::test;
+using slick::sim::test::cli_call;
 
 namespace {
 
@@ -212,6 +215,98 @@ TEST(PcapFeedTest, AnythingButStartDisconnectsTheClient) {
     EXPECT_TRUE(h.client->closed());
 }
 
+TEST(PcapFeedCliTest, TheEndpointIsUnderPcapAndTheVenue) {
+    Harness h(/*speed=*/0);
+    ASSERT_NE(h.feed->cliEndpoint(), nullptr);
+    EXPECT_EQ(h.feed->cliEndpoint()->name(), "pcap/cme/fake");
+}
+
+TEST(PcapFeedCliTest, ReplayAtReadyStartsItAsStartDoes) {
+    Harness h(/*speed=*/0);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    const auto answer = cli_call(*h.feed->cliEndpoint(), CliCommandType::START_REPLAY);
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::OK) << answer->text;
+    EXPECT_TRUE(answer->text.starts_with("starting; READY")) << answer->text;
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_EQ(h.feed->seen.size(), 7u);
+    EXPECT_TRUE(h.gate->is_open());
+
+    // Again once finished: nothing to start, and not a failure.
+    const auto again = cli_call(*h.feed->cliEndpoint(), CliCommandType::START_REPLAY);
+    ASSERT_TRUE(again);
+    EXPECT_EQ(again->status, CliStatus::OK);
+    EXPECT_TRUE(again->text.starts_with("already finished; FINISHED 100.0%")) << again->text;
+}
+
+TEST(PcapFeedCliTest, ReplayBeforeReadyStartsItOnceReady) {
+    Harness h(/*speed=*/0);
+    // Not polled yet, so still loading.
+    const auto answer = cli_call(*h.feed->cliEndpoint(), CliCommandType::START_REPLAY);
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::OK);
+    EXPECT_TRUE(answer->text.starts_with("starts once READY; LOADING")) << answer->text;
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_EQ(h.feed->seen.size(), 7u);
+}
+
+TEST(PcapFeedCliTest, StatusReportsTheStateAndChangesNothing) {
+    Harness h(/*speed=*/0);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    const auto answer = cli_call(*h.feed->cliEndpoint(), CliCommandType::PCAP_STATUS);
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::OK);
+    // The sync ends at the snapshot marker, t=11.5s of a 0..1000s window.
+    EXPECT_EQ(answer->text, "READY 1.1%, capture 1970-01-01T00:00:11.500Z, window 1970-01-01T00:00:00.000Z.."
+                            "1970-01-01T00:16:40.000Z, speed 0");
+    h.pump([] { return false; }, std::chrono::milliseconds(50));
+    EXPECT_EQ(h.feed->state(), FeedState::READY);
+    EXPECT_FALSE(h.gate->is_open());
+}
+
+TEST(PcapFeedCliTest, OtherCommandsAreRefused) {
+    Harness h(/*speed=*/0);
+    const auto answer = cli_call(*h.feed->cliEndpoint(), CliCommandType::REJECT_LOGON, 1, "X");
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::FAILED);
+    EXPECT_EQ(answer->text, "reject_logon is not served here");
+}
+
+// A port already taken leaves no control thread, so the exchange thread answers: unanswered,
+// the commands would time out and, 16 of them later, keep `pcap` busy for good.
+TEST(PcapFeedCliTest, AFeedWhoseControlChannelFailedStillAnswers) {
+    const PortHolder taken;
+    ASSERT_NE(taken.port(), 0);
+    TempDir dir;
+    PcapFeedConfig config;
+    config.root = dir.path();
+    config.end_ns = 100 * SEC;
+    config.control_port = taken.port();
+    FakeFeed feed("taken", Venue::CME, config, {{0, "224.0.31.1", 14310, {}}}, std::make_shared<ReplayGate>());
+    feed.start();
+    ASSERT_EQ(feed.state(), FeedState::ERROR);
+
+    std::atomic_bool run{true};
+    std::thread exchange([&] {
+        while (run.load()) {
+            feed.poll(wall_ns());
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+    });
+    const auto replay = cli_call(*feed.cliEndpoint(), CliCommandType::START_REPLAY);
+    const auto status = cli_call(*feed.cliEndpoint(), CliCommandType::PCAP_STATUS);
+    run = false;
+    exchange.join();
+    ASSERT_TRUE(replay);
+    EXPECT_EQ(replay->status, CliStatus::FAILED);
+    EXPECT_TRUE(replay->text.starts_with("cannot start; ERROR")) << replay->text;
+    EXPECT_NE(replay->text.find("the control channel could not be started"), std::string::npos) << replay->text;
+    ASSERT_TRUE(status);
+    EXPECT_EQ(status->status, CliStatus::OK);
+    EXPECT_TRUE(status->text.starts_with("ERROR")) << status->text;
+    feed.stop();
+}
+
 TEST(PcapFeedTest, CaptureEndingBeforeTheBookIsBuiltIsAnError) {
     TempDir dir;
     write_pcap(dir.path() + "/inc.pcap", {{10 * SEC, "224.0.31.1", 14310, {1}}});
@@ -245,6 +340,13 @@ TEST(PcapFeedTest, MissingFilesAreAnError) {
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
     EXPECT_EQ(feed.state(), FeedState::ERROR);
+
+    // The CLI can't start it, and says why.
+    const auto answer = cli_call(*feed.cliEndpoint(), CliCommandType::START_REPLAY);
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::FAILED);
+    EXPECT_TRUE(answer->text.starts_with("cannot start; ERROR")) << answer->text;
+    EXPECT_NE(answer->text.find(" - "), std::string::npos) << answer->text;
     feed.stop();
 }
 
@@ -256,6 +358,8 @@ TEST(PcapFeedConfigTest, ParsesTimesAndRejectsBadConfig) {
     EXPECT_THROW((void)parse_utc_time_ns("2026-02-31T14:00:00Z"), std::runtime_error);   // impossible date
     EXPECT_THROW((void)parse_utc_time_ns("2026-11-06T10:-5:00Z"), std::runtime_error);
     EXPECT_THROW((void)parse_utc_time_ns("1969-12-31T23:00:00Z"), std::runtime_error);
+    EXPECT_THROW((void)parse_utc_time_ns("67562-11-06T14:00:00Z"), std::runtime_error);   // 2026 + 65536
+    EXPECT_THROW((void)parse_utc_time_ns("2600-01-01T00:00:00Z"), std::runtime_error);    // past the ns count
 
     nlohmann::json ok = {{"begin", "2026-11-06T14:00:00Z"}, {"end", "2026-11-06T15:00:00Z"},
                          {"control_channel", {{"port", 7000}}}};
@@ -278,6 +382,19 @@ TEST(PcapFeedConfigTest, ParsesTimesAndRejectsBadConfig) {
     auto negative = ok;
     negative["speed"] = -1;
     EXPECT_THROW((void)PcapFeedConfig::from_json(negative, "f"), std::runtime_error);
+}
+
+TEST(PcapFeedConfigTest, GroupsListTheirFilesOnWindows) {
+    const nlohmann::json config = {{"live", {{"address", "224.0.31.1"}, {"port", 14310}}}};
+    const std::pair<const char *, uint8_t> keys[] = {{"live", 0}};
+#ifdef _WIN32
+    EXPECT_THROW((void)parse_pcap_lines(config, keys), std::runtime_error);
+#else
+    EXPECT_TRUE(parse_pcap_lines(config, keys).front().paths.empty());   // found under pcap_root
+#endif
+    auto listed = config;
+    listed["live"]["path"] = "a.pcap.zst";
+    EXPECT_EQ(parse_pcap_lines(listed, keys).front().paths.size(), 1u);
 }
 
 TEST(PcapFeedTest, StartOpensTheGateEvenWhenTheSyncConsumedTheLastPacket) {

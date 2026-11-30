@@ -267,6 +267,39 @@ TEST(CliServerTest, AGroupFansOutAndIsAnsweredOnce) {
     server->stop();
 }
 
+// main.cpp adds the pcap feeds with no group: they're reached under `pcap` by their names,
+// and the venue's own key still reaches only its gateways. `replay` and `status` must count
+// as known commands: a bound at LIST_REJECTS used to refuse them before any endpoint saw them.
+TEST(CliServerTest, PcapFeedsAreReachedByTheirNamesAloneWithReplayAndStatus) {
+    Served gateway("cme/a"), cme_feed(cli::pcap_feed_path("CME", "f1")), ice_feed(cli::pcap_feed_path("ICE", "f2"));
+    gateway.serve();
+    cme_feed.serve();
+    ice_feed.serve();
+    auto server = make_server();
+    server->add_endpoints("cme", {&gateway.endpoint});
+    server->add_endpoints({}, {&cme_feed.endpoint, &ice_feed.endpoint});
+    ASSERT_TRUE(server->start());
+    Client client(server->listen_port());
+
+    auto reply = client.call("", CliCommandType::LIST_TARGETS);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->text, "cme\ncme/a\npcap (2 endpoints)\npcap/cme\npcap/cme/f1\npcap/ice\npcap/ice/f2");
+
+    reply = client.call("pcap", CliCommandType::START_REPLAY);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->status, CliStatus::OK);
+    EXPECT_EQ(reply->text, "pcap/cme/f1: replay 0 \npcap/ice/f2: replay 0 ");
+
+    reply = client.call("pcap/ice", CliCommandType::PCAP_STATUS);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->text, "pcap/ice/f2: status 0 ");
+
+    reply = client.call("cme", CliCommandType::LIST_REJECTS);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->text, "cme/a: rejects 0 ");
+    server->stop();
+}
+
 TEST(CliServerTest, AnUnknownTargetOrCommandIsRefusedAndTheConnectionKept) {
     Served sim("sim");
     sim.serve();

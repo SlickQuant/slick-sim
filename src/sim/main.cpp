@@ -77,8 +77,7 @@ namespace
             out = "stopping";
             return true;
         default:
-            out = std::format("{} is not served here", to_string(command.command));
-            return false;
+            return cli::refuse_unserved(command, out);
         }
     }
 }
@@ -166,6 +165,8 @@ int main(int argc, char *argv[])
     std::vector<std::unique_ptr<Exchange>> exchanges;
     // The CLI endpoints of each venue config key's exchanges, which that key addresses.
     std::vector<std::pair<std::string, std::vector<cli::CliEndpoint *>>> cli_groups;
+    // The feeds' endpoints (`pcap/<venue>/<feed>`), addressed only by their names.
+    std::vector<cli::CliEndpoint *> feed_endpoints;
     for (auto it = exch_coinfig.begin(); it != exch_coinfig.end(); ++it)
     {
         // Checked BEFORE the registry lookup, deliberately: the committed sample
@@ -209,6 +210,8 @@ int main(int argc, char *argv[])
         for (auto &exchange : created)
         {
             exchanges.emplace_back(std::move(exchange));
+            auto feeds = exchanges.back()->feedCliEndpoints();   // before start(), see there
+            feed_endpoints.insert(feed_endpoints.end(), feeds.begin(), feeds.end());
             exchanges.back()->start();
             auto endpoints = exchanges.back()->cliEndpoints();
             group.insert(group.end(), endpoints.begin(), endpoints.end());
@@ -237,6 +240,8 @@ int main(int argc, char *argv[])
         {
             cli_server->add_endpoints(key, endpoints);
         }
+        // No group: `pcap`, `pcap/cme` and so on come from the names, and `cme` stays the gateways'.
+        cli_server->add_endpoints({}, feed_endpoints);
         if (!cli_server->start())
         {
             std::cerr << "CLI failed to start on port " << tcp.port << "\n";

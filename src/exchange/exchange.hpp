@@ -55,6 +55,10 @@ public:
     /// for the exchange's lifetime.
     virtual std::vector<cli::CliEndpoint *> cliEndpoints() { return {}; }
 
+    /// The CLI endpoints of md_feed_ and md_feeds_ (a pcap feed's `pcap/<venue>/<feed>`).
+    /// Call before start(): a venue may add feeds on the exchange thread once it runs.
+    [[nodiscard]] std::vector<cli::CliEndpoint *> feedCliEndpoints() const;
+
 protected:
     // Venue admission check for new and modify requests, run again when a queued
     // request reaches the book. Cancels and session recovery skip it.

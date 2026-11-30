@@ -14,8 +14,8 @@
 #include <unordered_map>
 
 /// What a venue's exchange instance (CME segment, ICE silo) does for a pcap feed, the
-/// same way for every venue. None of it needs libpcap: a config that names a pcap feed has
-/// to be understood, and refused, in every build.
+/// same way for every venue. None of it needs pcap support (zstd, zlib): a config that names
+/// a pcap feed has to be understood, and refused, in every build.
 namespace slick::sim::exch {
 
 /// True for a `md_feeds` entry of `type` that is not disabled.

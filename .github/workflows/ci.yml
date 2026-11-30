@@ -129,6 +129,7 @@ jobs:
           slick-object-pool \
           coinbase-advanced-cpp \
           slickquant-hyperliquid-cpp \
+          zstd \
           "uwebsockets[core,ssl,zlib]"
 
     - name: Configure CMake

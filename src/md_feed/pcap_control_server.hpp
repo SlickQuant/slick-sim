@@ -4,6 +4,13 @@
 #include <common/control_stream.hpp>
 #include <slick/queue.hpp>
 #include <slick/socket/tcp_server.h>
+// windows.h, which slick-socket's Windows server brings in after control_messages.hpp undid
+// it, defines ERROR again, turning FeedState::ERROR into FeedState::0.
+#ifdef ERROR
+#undef ERROR
+#endif
+// After slick-socket, so the logger this brings in leaves slick-socket's logging here as it was.
+#include <cli/cli_endpoint.hpp>
 #include <atomic>
 #include <cstdint>
 #include <optional>
@@ -21,6 +28,10 @@ namespace slick::sim::md_feed {
 /// is ControlHeader (common/control_messages.hpp). A client that sends anything else is
 /// disconnected.
 ///
+/// The CLI reaches it too, through cli(): `replay` starts the replay as START does, and
+/// `status` reports the last status. The server thread serves both; when it never started,
+/// the exchange thread does, through serve_unstarted().
+///
 /// Threads: the server thread owns the sockets and parses what arrives; the exchange
 /// thread calls publish_status() and take_start(). Status goes through a lock-free
 /// slick::queue, which overwrites the oldest entry if the server thread falls
@@ -31,7 +42,8 @@ class PcapControlServer : public slick::socket::TCPServerBase<PcapControlServer>
     using Server = slick::socket::TCPServerBase<PcapControlServer>;
 
 public:
-    PcapControlServer(std::string name, const slick::socket::TCPServerConfig &config);
+    /// `cli_name` is the CLI endpoint's (cli::pcap_feed_path).
+    PcapControlServer(std::string name, const slick::socket::TCPServerConfig &config, std::string cli_name);
     ~PcapControlServer();
 
     /// False when the port could not be bound.
@@ -48,6 +60,13 @@ public:
     /// True once, after a client has sent START. Exchange thread.
     [[nodiscard]] bool take_start() noexcept { return start_requested_.exchange(false, std::memory_order_acq_rel); }
 
+    /// The feed's CLI endpoint, served on the server thread while it runs.
+    [[nodiscard]] cli::CliEndpoint &cli() noexcept { return cli_; }
+
+    /// After start() failed, so no server thread exists: serves the CLI from the calling
+    /// thread, which then owns the server thread's state. Each command sees the ERROR.
+    void serve_unstarted() { onPoll(); }
+
     // slick::socket::TCPServerBase callbacks. Server thread only.
     void onClientConnected(int client_id, const std::string &client_address);
     void onClientDisconnected(int client_id);
@@ -61,9 +80,15 @@ private:
         uint8_t bytes[sizeof(FeedStatusMessage)];
     };
 
+    void request_start() noexcept { start_requested_.store(true, std::memory_order_release); }
+    /// Sends the queued statuses to the clients and keeps the last.
+    void deliver();
+    bool serve_cli(const cli::Command &command, std::string &out);
+
     std::string name_;
     slick::queue<StatusSlot> outbox_{QUEUE_SLOTS};   // exchange thread -> server thread
     std::atomic<bool> start_requested_{false};       // server thread -> exchange thread
+    cli::CliEndpoint cli_;                           // CLI server thread <-> server thread
 
     // Server thread only.
     uint64_t outbox_cursor_ = 0;

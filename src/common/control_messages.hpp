@@ -49,6 +49,8 @@ enum class CliCommandType : uint8_t {
     REJECT_LOGON = 4,       ///< A venue. `flag` 1 refuses the logons of ID `arg` from now on, 0 stops.
     REJECT_NEW_ORDERS = 5,  ///< A venue. `flag` 1 rejects every new order of ID `arg`, 0 stops.
     LIST_REJECTS = 6,       ///< A venue. The IDs both of the above apply to.
+    START_REPLAY = 7,       ///< `pcap`. Starts each feed's replay, as a control-channel START does.
+    PCAP_STATUS = 8,        ///< `pcap`. Each feed's state, progress and window.
 };
 
 /// The command's name, as the CLI client spells it.
@@ -60,6 +62,8 @@ enum class CliCommandType : uint8_t {
     case CliCommandType::REJECT_LOGON: return "reject_logon";
     case CliCommandType::REJECT_NEW_ORDERS: return "reject_new_orders";
     case CliCommandType::LIST_REJECTS: return "rejects";
+    case CliCommandType::START_REPLAY: return "replay";
+    case CliCommandType::PCAP_STATUS: return "status";
     }
     return "unknown";
 }

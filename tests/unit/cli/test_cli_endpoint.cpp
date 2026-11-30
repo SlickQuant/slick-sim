@@ -134,6 +134,17 @@ TEST(CliEndpointTest, InstancePathLeavesOutAVenuesLoneInstance) {
     EXPECT_EQ(cli::instance_path("cme", "equity"), "cme/equity");
 }
 
+TEST(CliEndpointTest, PcapFeedPathLowercasesTheVenue) {
+    EXPECT_EQ(cli::pcap_feed_path("CME", "224.0.31.1:14310"), "pcap/cme/224.0.31.1:14310");
+    EXPECT_EQ(cli::pcap_feed_path("ice", "Silo-A"), "pcap/ice/Silo-A");
+}
+
+TEST(CliEndpointTest, AnUnservedCommandIsRefusedByName) {
+    std::string out;
+    EXPECT_FALSE(cli::refuse_unserved(cli_command(1, CliCommandType::START_REPLAY), out));
+    EXPECT_EQ(out, "replay is not served here");
+}
+
 TEST(CliRejectCommandsTest, AnIdIsSwitchedOnAndOff) {
     Ids ids;
     std::string out;

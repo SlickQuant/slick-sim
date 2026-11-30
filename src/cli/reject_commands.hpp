@@ -74,8 +74,7 @@ bool serve_rejects(const Command &command, Set &reject_logon, Set &reject_new_or
         list_ids(reject_new_orders, to_string(CliCommandType::REJECT_NEW_ORDERS), out);
         return true;
     default:
-        out = std::format("{} is not served here", to_string(command.command));
-        return false;
+        return refuse_unserved(command, out);
     }
 }
 

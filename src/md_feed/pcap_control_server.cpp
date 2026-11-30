@@ -1,12 +1,47 @@
 #include "pcap_control_server.hpp"
 #include <slick/logger.hpp>
+#include <utils/timestamp.hpp>
+#include <chrono>
 #include <cstring>
+#include <format>
+#include <iterator>
+#include <string_view>
 
 namespace slick::sim::md_feed {
 
-PcapControlServer::PcapControlServer(std::string name, const slick::socket::TCPServerConfig &config)
+namespace {
+
+std::string utc(uint64_t ns) {
+    // Not the uint64_t overload: it guesses the unit from the magnitude.
+    return utils::format_timestamp_iso8601(std::chrono::system_clock::time_point(
+        std::chrono::duration_cast<std::chrono::system_clock::duration>(std::chrono::nanoseconds(ns))));
+}
+
+/// Appends `status` as one line: state, progress, capture time, window, speed, message.
+void describe(const FeedStatusMessage &status, std::string &out) {
+    // Copies: a packed field cannot bind to std::format's references.
+    const FeedState state = status.state;
+    const unsigned permille = status.progress_permille;
+    const uint64_t current_ns = status.current_ns;
+    const uint64_t begin_ns = status.begin_ns;
+    const uint64_t end_ns = status.end_ns;
+    const double speed = status.speed;
+    const std::string_view message(status.message, strnlen(status.message, sizeof(status.message)));
+    std::format_to(std::back_inserter(out), "{} {}.{}%, capture {}, window {}..{}, speed {}", to_string(state),
+                   permille / 10, permille % 10, utc(current_ns), utc(begin_ns), utc(end_ns), speed);
+    if (!message.empty()) {
+        out += " - ";
+        out += message;
+    }
+}
+
+}   // namespace
+
+PcapControlServer::PcapControlServer(std::string name, const slick::socket::TCPServerConfig &config,
+                                     std::string cli_name)
     : Server(name, config)
     , name_(std::move(name))
+    , cli_(std::move(cli_name))
 {
 }
 
@@ -37,7 +72,7 @@ void PcapControlServer::onClientConnected(int client_id, const std::string &clie
     LOG_INFO("{} control channel: connection {} from {}", name_, client_id, client_address);
     // Deliver what is queued to the clients already here, so that last_status_ is current
     // and this client is not sent a stale state followed by the newer ones.
-    onPoll();
+    deliver();
     clients_.insert(client_id);
     if (last_status_) {
         Server::send_data(client_id, last_status_->bytes, sizeof(last_status_->bytes));
@@ -55,7 +90,7 @@ void PcapControlServer::onClientData(int client_id, const uint8_t *data, size_t 
         if (header.type != ControlMessageType::START || header.length != sizeof(StartMessage)) {
             return false;
         }
-        start_requested_.store(true, std::memory_order_release);
+        request_start();
         return true;
     });
     if (!ok) {
@@ -65,6 +100,11 @@ void PcapControlServer::onClientData(int client_id, const uint8_t *data, size_t 
 }
 
 void PcapControlServer::onPoll() {
+    deliver();
+    cli_.serve([this](const cli::Command &command, std::string &out) { return serve_cli(command, out); });
+}
+
+void PcapControlServer::deliver() {
     for (;;) {
         auto [slot, size] = outbox_.read(outbox_cursor_);
         if (slot == nullptr) {
@@ -74,6 +114,39 @@ void PcapControlServer::onPoll() {
         for (int client : clients_) {
             Server::send_data(client, slot->bytes, sizeof(slot->bytes));
         }
+    }
+}
+
+bool PcapControlServer::serve_cli(const cli::Command &command, std::string &out) {
+    // Again, now that the command is in: a status published before it was posted is
+    // visible from here on, so the answer is never older than the command.
+    deliver();
+    // Zero is IDLE, for the moment before the first status.
+    FeedStatusMessage status{};
+    if (last_status_) {
+        std::memcpy(&status, last_status_->bytes, sizeof(status));
+    }
+    switch (command.command) {
+    case CliCommandType::PCAP_STATUS:
+        describe(status, out);
+        return true;
+    case CliCommandType::START_REPLAY:
+        switch (status.state) {
+        case FeedState::ERROR:
+            out = "cannot start; ";
+            describe(status, out);
+            return false;
+        case FeedState::READY: out = "starting; "; break;
+        case FeedState::REPLAYING: out = "already replaying; "; break;
+        case FeedState::FINISHED: out = "already finished; "; break;
+        default: out = "starts once READY; "; break;
+        }
+        // Even once started: the exchange thread ignores it then, as it does a second START.
+        request_start();
+        describe(status, out);
+        return true;
+    default:
+        return cli::refuse_unserved(command, out);
     }
 }
 

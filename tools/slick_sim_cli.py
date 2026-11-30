@@ -9,12 +9,15 @@ Runs the command on the command line, or with none, reads commands from a prompt
     tools/slick_sim_cli.py --port 17400 cme rejects
     tools/slick_sim_cli.py --port 17400 sim log-level debug
     tools/slick_sim_cli.py --port 17400 sim shutdown
+    tools/slick_sim_cli.py --port 17400 replay
+    tools/slick_sim_cli.py --port 17400 pcap/cme status
     tools/slick_sim_cli.py --port 17400
 
 A target is `sim`, a venue's config key (`cme` is every segment) or a path under it
-(`cme/<segment>`, `ice/<silo>`, `ice/<silo>/bgw0`); `targets` lists them. IDs are
-FIRM:SESSION for CME and the gateway ID for ICE, one request each. Exits 1 if any
-reply failed.
+(`cme/<segment>`, `ice/<silo>`, `ice/<silo>/bgw0`); `targets` lists them. The pcap
+feeds are under `pcap` (`pcap/cme/<feed>`), and a bare `replay` or `status` goes to all
+of them. IDs are FIRM:SESSION for CME and the gateway ID for ICE, one request each.
+Exits 1 if any reply failed.
 
 The wire format is in slick-sim's docs/cli.md (common/control_messages.hpp).
 """
@@ -27,7 +30,7 @@ import sys
 REQUEST = struct.Struct("<HBIBB32s64s")   # length, type, request id, command, flag, target, arg
 REPLY = struct.Struct("<HBIB")            # length, type, request id, status; then the text
 CLI_REQUEST, CLI_REPLY = 3, 4
-TARGETS, LOG_LEVEL, SHUTDOWN, REJECT_LOGON, REJECT_NEW_ORDERS, REJECTS = range(1, 7)
+TARGETS, LOG_LEVEL, SHUTDOWN, REJECT_LOGON, REJECT_NEW_ORDERS, REJECTS, REPLAY, STATUS = range(1, 9)
 # name: (command, takes on|off, IDs: "+" one or more, "?" at most one, "" none)
 COMMANDS = {
     "reject-logon": (REJECT_LOGON, True, "+"),
@@ -35,8 +38,13 @@ COMMANDS = {
     "rejects": (REJECTS, False, ""),
     "log-level": (LOG_LEVEL, False, "?"),
     "shutdown": (SHUTDOWN, False, ""),
+    "replay": (REPLAY, False, ""),
+    "status": (STATUS, False, ""),
 }
-USAGE = f"<target> <command> [on|off] [ID ...], or targets. Commands: {', '.join(COMMANDS)}"
+# Commands that may leave out the target, and the one they go to then.
+DEFAULT_TARGETS = {"replay": "pcap", "status": "pcap"}
+USAGE = (f"<target> <command> [on|off] [ID ...], targets, or {' or '.join(DEFAULT_TARGETS)} alone. "
+         f"Commands: {', '.join(COMMANDS)}")
 
 
 class Cli:
@@ -82,6 +90,8 @@ def parse(words):
     """The requests one command line makes, as (target, command, flag, arg)."""
     if words == ["targets"]:
         return [("", TARGETS, 0, "")]
+    if len(words) == 1 and words[0] in DEFAULT_TARGETS:
+        words = [DEFAULT_TARGETS[words[0]], words[0]]
     if len(words) < 2:
         raise ValueError(USAGE)
     target, name, rest = words[0], words[1], words[2:]

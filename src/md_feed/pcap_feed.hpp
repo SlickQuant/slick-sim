@@ -95,6 +95,9 @@ public:
     [[nodiscard]] const std::string &name() const noexcept { return name_; }
     /// The listening port of the control channel (0 before start()).
     [[nodiscard]] uint16_t control_port() const noexcept { return control_.listen_port(); }
+    /// `pcap/<venue>/<feed>`: `replay` and `status`, served on the control channel's thread
+    /// (by poll() if that never started).
+    cli::CliEndpoint *cliEndpoint() noexcept override { return &control_.cli(); }
 
     /// Wall time to stamp on the events of the packet being handled. Meant to be read
     /// from the on_packet() callbacks the handler makes.
@@ -130,6 +133,9 @@ private:
     ReplayPacer pacer_;
 
     bool start_requested_ = false;
+    /// The control channel failed to start, so poll() answers the CLI. Not !is_running(): stop()
+    /// clears that while the server thread may still be in onPoll(), on the same queues.
+    bool control_down_ = false;
     FeedState state_ = FeedState::IDLE;
     std::string message_;
     uint64_t current_capture_ns_ = 0;

@@ -101,6 +101,24 @@ void Exchange::start()
         } });
 }
 
+std::vector<slick::sim::cli::CliEndpoint *> Exchange::feedCliEndpoints() const
+{
+    std::vector<cli::CliEndpoint *> out;
+    auto add = [&out](const std::shared_ptr<md_feed::MDFeed> &feed)
+    {
+        if (auto *endpoint = feed ? feed->cliEndpoint() : nullptr)
+        {
+            out.push_back(endpoint);
+        }
+    };
+    add(md_feed_);
+    for (const auto &feed : md_feeds_)
+    {
+        add(feed);
+    }
+    return out;
+}
+
 void Exchange::stop()
 {
     // main() and ~Exchange() both call stop(). Guard the whole operation because
