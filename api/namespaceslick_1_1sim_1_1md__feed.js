@@ -1,5 +1,6 @@
 var namespaceslick_1_1sim_1_1md__feed =
 [
+    [ "detail", "namespaceslick_1_1sim_1_1md__feed_1_1detail.html", "namespaceslick_1_1sim_1_1md__feed_1_1detail" ],
     [ "MDFeed", "classslick_1_1sim_1_1md__feed_1_1MDFeed.html", "classslick_1_1sim_1_1md__feed_1_1MDFeed" ],
     [ "packet_feed_traits", "structslick_1_1sim_1_1md__feed_1_1packet__feed__traits.html", "structslick_1_1sim_1_1md__feed_1_1packet__feed__traits" ],
     [ "MulticastPacketFeed", "classslick_1_1sim_1_1md__feed_1_1MulticastPacketFeed.html", "classslick_1_1sim_1_1md__feed_1_1MulticastPacketFeed" ],

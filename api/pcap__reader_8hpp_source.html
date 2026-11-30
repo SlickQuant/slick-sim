@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.8.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -94,259 +94,700 @@ $(function(){initNavTree('pcap__reader_8hpp_source.html','',''); });
 <div class="contents">
 <a href="pcap__reader_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;pcap/pcap.h&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;fcntl.h&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;spawn.h&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;sys/wait.h&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;cstdio&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;format&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">extern</span> <span class="keywordtype">char</span> **<a class="code hl_variable" href="pcap__reader_8hpp.html#aa006daaf11f1e2e45a6ababaf463212b">environ</a>;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a> {</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">   22</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">PcapPacket</a> {</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#acb20e18eb50f24dac4317bf1c7ec4d51">   23</a></span>    uint64_t <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#acb20e18eb50f24dac4317bf1c7ec4d51">ts_ns</a> = 0;       </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c">   24</a></span>    uint32_t <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c">dst_addr</a> = 0;    </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#ad5b22d15b361c457cd8cebdbed6b254c">   25</a></span>    uint16_t <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#ad5b22d15b361c457cd8cebdbed6b254c">dst_port</a> = 0;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#aeec887d12e2088da24e36b469eaaf24e">   26</a></span>    <span class="keyword">const</span> uint8_t *<a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#aeec887d12e2088da24e36b469eaaf24e">data</a> = <span class="keyword">nullptr</span>;  </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a2981b52e523b038c909bb4ce13937791">   27</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a2981b52e523b038c909bb4ce13937791">size</a> = 0;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>};</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;zlib.h&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;zstd.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;share.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;bit&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;cerrno&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;charconv&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;cstdio&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;format&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;new&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;system_error&gt;</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">PcapPacket</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#acb20e18eb50f24dac4317bf1c7ec4d51">   30</a></span>    uint64_t <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#acb20e18eb50f24dac4317bf1c7ec4d51">ts_ns</a> = 0;       </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c">   31</a></span>    uint32_t <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c">dst_addr</a> = 0;    </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#ad5b22d15b361c457cd8cebdbed6b254c">   32</a></span>    uint16_t <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#ad5b22d15b361c457cd8cebdbed6b254c">dst_port</a> = 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#aeec887d12e2088da24e36b469eaaf24e">   33</a></span>    <span class="keyword">const</span> uint8_t *<a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#aeec887d12e2088da24e36b469eaaf24e">data</a> = <span class="keyword">nullptr</span>;  </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a2981b52e523b038c909bb4ce13937791">   34</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a2981b52e523b038c909bb4ce13937791">size</a> = 0;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
 </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
-<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d">   32</a></span>[[nodiscard]] <span class="keyword">inline</span> uint32_t <a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d">parse_ipv4</a>(<span class="keyword">const</span> std::string &amp;text) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordtype">unsigned</span> a = 0, b = 0, c = 0, d = 0;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">char</span> tail = 0;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">if</span> (std::sscanf(text.c_str(), <span class="stringliteral">&quot;%u.%u.%u.%u%c&quot;</span>, &amp;a, &amp;b, &amp;c, &amp;d, &amp;tail) != 4 || a &gt; 255 || b &gt; 255 || c &gt; 255 ||</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        d &gt; 255) {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;&#39;{}&#39; is not an IPv4 address&quot;</span>, text));</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    }</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">return</span> (a &lt;&lt; 24) | (b &lt;&lt; 16) | (c &lt;&lt; 8) | d;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="}">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d">   39</a></span>[[nodiscard]] <span class="keyword">inline</span> uint32_t <a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d">parse_ipv4</a>(<span class="keyword">const</span> std::string &amp;text) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    uint32_t address = 0;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *p = text.data();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *end = p + text.size();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 4; ++i) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordtype">unsigned</span> octet = 0;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">const</span> <span class="keyword">auto</span> [next, ec] = std::from_chars(p, end, octet);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">if</span> (ec != std::errc() || octet &gt; 255 || (i &lt; 3 ? next == end || *next != <span class="charliteral">&#39;.&#39;</span> : next != end)) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;&#39;{}&#39; is not an IPv4 address&quot;</span>, text));</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        address = (address &lt;&lt; 8) | octet;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        p = next + 1;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">return</span> address;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
 </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
-<div class="foldopen" id="foldopen00053" data-start="{" data-end="};">
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html">   53</a></span><span class="keyword">class </span><a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> {</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">   56</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a>(<span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>) : path_(<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>) {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordtype">char</span> errbuf[PCAP_ERRBUF_SIZE] = {};</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        FILE *file = open_stream(<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>);</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="comment">// pcap takes ownership of `file` and closes it with pcap_close().</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        pcap_ = pcap_fopen_offline_with_tstamp_precision(file, PCAP_TSTAMP_PRECISION_NANO, errbuf);</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">if</span> (pcap_ == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            std::fclose(file);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            reap();</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: {}&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>, errbuf));</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        }</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        link_type_ = pcap_datalink(pcap_);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">if</span> (link_type_ != DLT_EN10MB &amp;&amp; link_type_ != DLT_RAW &amp;&amp; link_type_ != DLT_IPV4) {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            close();</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: unsupported link type {}&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>, link_type_));</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        }</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html">   55</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html">detail</a> {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#aacbc36a901fcca09fd42a92bb0fbd19b">   58</a></span><span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#aacbc36a901fcca09fd42a92bb0fbd19b">has_suffix</a>(std::string_view path, std::string_view suffix) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (path.size() &lt; suffix.size()) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    path.remove_prefix(path.size() - suffix.size());</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; suffix.size(); ++i) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">const</span> <span class="keywordtype">char</span> c = path[i];</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">if</span> ((c &gt;= <span class="charliteral">&#39;A&#39;</span> &amp;&amp; c &lt;= <span class="charliteral">&#39;Z&#39;</span> ? <span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(c - <span class="charliteral">&#39;A&#39;</span> + <span class="charliteral">&#39;a&#39;</span>) : c) != suffix[i]) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
 </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a6d8dbee5074aa43d5bad037fbaf02441">   73</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a6d8dbee5074aa43d5bad037fbaf02441">~PcapReader</a>() { close(); }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a915c09b83031504d0b615ffcac5a9202">   75</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a915c09b83031504d0b615ffcac5a9202">PcapReader</a>(<span class="keyword">const</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> &amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a22134a0f15f099ce46ff479547b50b59">   76</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a22134a0f15f099ce46ff479547b50b59">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> &amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
-<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a978d6916fa908091f3b22884114e444b">   80</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a978d6916fa908091f3b22884114e444b">next</a>(<a class="code hl_struct" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">PcapPacket</a> &amp;out) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">while</span> (pcap_ != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            pcap_pkthdr *header = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            <span class="keyword">const</span> u_char *frame = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> rc = pcap_next_ex(pcap_, &amp;header, &amp;frame);</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            <span class="keywordflow">if</span> (rc == 1) {</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                <span class="keywordflow">if</span> (parse(*header, frame, out)) {</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                }</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            }</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            <span class="keywordflow">if</span> (rc == PCAP_ERROR) {</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                error_ = pcap_geterr(pcap_);</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="comment">// PCAP_ERROR_BREAK (-2) is the end of the file. For a decompressed one, that is</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            <span class="comment">// only a clean end if the decompressor says so: a truncated or corrupt archive</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            <span class="comment">// that stops on a packet boundary reads the same to libpcap.</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            <span class="keywordflow">if</span> (rc == PCAP_ERROR_BREAK &amp;&amp; child_ &gt; 0 &amp;&amp; error_.empty()) {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>                <span class="keywordtype">int</span> status = 0;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                ::waitpid(child_, &amp;status, 0);</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>                child_ = -1;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>                <span class="keywordflow">if</span> (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                    error_ = WIFEXITED(status)</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                        ? std::format(<span class="stringliteral">&quot;decompressor exited with status {}; the file is truncated or corrupt&quot;</span>, WEXITSTATUS(status))</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                        : std::string(<span class="stringliteral">&quot;decompressor was killed; the file is truncated or corrupt&quot;</span>);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                }</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            }</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#af77d7041728cc3289ef705499e25271e">   73</a></span><span class="keyword">inline</span> std::string <a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#af77d7041728cc3289ef705499e25271e">errno_text</a>(<span class="keywordtype">int</span> error) { <span class="keywordflow">return</span> std::generic_category().message(error); }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#a28ae56626796b60e0ed317f8f489551f">   76</a></span><span class="keyword">inline</span> std::FILE *<a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#a28ae56626796b60e0ed317f8f489551f">open_shared</a>(<span class="keyword">const</span> std::string &amp;path) {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="preprocessor">#ifdef _WIN32</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    return ::_fsopen(path.c_str(), <span class="stringliteral">&quot;rb&quot;</span>, _SH_DENYNO);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">return</span> std::fopen(path.c_str(), <span class="stringliteral">&quot;rb&quot;</span>);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
+</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>}   <span class="comment">// namespace detail</span></div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceslick_1_1sim_1_1detail.html">detail</a> {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="};">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html">   90</a></span><span class="keyword">class </span><a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a3ddcd332e6704a02c49082a87130ba80">CaptureStream</a> {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a3ddcd332e6704a02c49082a87130ba80">   93</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a3ddcd332e6704a02c49082a87130ba80">CaptureStream</a>(<span class="keyword">const</span> std::string &amp;path) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        file_ = <a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#a28ae56626796b60e0ed317f8f489551f">open_shared</a>(path);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordflow">if</span> (file_ == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: {}&quot;</span>, path, <a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#af77d7041728cc3289ef705499e25271e">errno_text</a>(errno)));</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#aacbc36a901fcca09fd42a92bb0fbd19b">has_suffix</a>(path, <span class="stringliteral">&quot;.zst&quot;</span>)) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            codec_ = Codec::ZSTD;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            zstd_ = ZSTD_createDCtx();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#aacbc36a901fcca09fd42a92bb0fbd19b">has_suffix</a>(path, <span class="stringliteral">&quot;.gz&quot;</span>)) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            codec_ = Codec::GZIP;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>            gzip_ready_ = inflateInit2(&amp;gzip_, 15 + 16) == Z_OK;   <span class="comment">// 16: a gzip wrapper, not zlib&#39;s</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">if</span> ((codec_ == Codec::ZSTD &amp;&amp; zstd_ == <span class="keyword">nullptr</span>) || (codec_ == Codec::GZIP &amp;&amp; !gzip_ready_)) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            std::fclose(file_);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="keywordflow">throw</span> std::bad_alloc();</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        }</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">if</span> (codec_ != Codec::NONE) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            in_.resize(IN_BYTES);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    }</div>
 </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a380fe187965c8ceb5903433f884b312d">  114</a></span>    [[nodiscard]] <span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a380fe187965c8ceb5903433f884b312d">error</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> error_; }</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">  115</a></span>    [[nodiscard]] <span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> path_; }</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#adaefb17bf5b1cf5e3b4835079668578d">  118</a></span>    [[nodiscard]] uint64_t <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#adaefb17bf5b1cf5e3b4835079668578d">truncated</a>() const noexcept { <span class="keywordflow">return</span> truncated_; }</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">bool</span> cut_short() noexcept {</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        ++truncated_;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">bool</span> parse(<span class="keyword">const</span> pcap_pkthdr &amp;header, <span class="keyword">const</span> u_char *frame, PcapPacket &amp;out) {</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keyword">const</span> uint8_t *p = frame;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordtype">size_t</span> left = header.caplen;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">if</span> (link_type_ == DLT_EN10MB) {</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            <span class="keywordflow">if</span> (left &lt; 14) {</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>                <span class="keywordflow">return</span> cut_short();</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>            }</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            uint16_t type = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>((p[12] &lt;&lt; 8) | p[13]);</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            p += 14;</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            left -= 14;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>            <span class="keywordflow">while</span> ((type == 0x8100 || type == 0x88a8) &amp;&amp; left &gt;= 4) {</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>                type = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>((p[2] &lt;&lt; 8) | p[3]);</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                p += 4;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>                left -= 4;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>            }</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            <span class="keywordflow">if</span> (type != 0x0800) {</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            }</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        }</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="keywordflow">if</span> (left &lt; 20) {</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <span class="keywordflow">return</span> cut_short();</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        }</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">if</span> ((p[0] &gt;&gt; 4) != 4) {</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        }</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> ihl = <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(p[0] &amp; 0x0f) * 4;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> total = <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>((p[2] &lt;&lt; 8) | p[3]);</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keyword">const</span> uint16_t frag = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>(((p[6] &lt;&lt; 8) | p[7]) &amp; 0x3fff);  <span class="comment">// MF flag + offset</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="comment">// Only whole datagrams: a fragment has no UDP header to read, or no end.</span></div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keywordflow">if</span> (p[9] != 17 || frag != 0) {</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        }</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keywordflow">if</span> (ihl &lt; 20 || left &lt; ihl + 8 || total &lt; ihl + 8) {</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            <span class="keywordflow">return</span> cut_short();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="foldopen" id="foldopen00114" data-start="{" data-end="}">
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a56f5b1d260c22ac72c6fe4230c81e2e5">  114</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a56f5b1d260c22ac72c6fe4230c81e2e5">~CaptureStream</a>() {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">if</span> (zstd_ != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            ZSTD_freeDCtx(zstd_);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <span class="keywordflow">if</span> (gzip_ready_) {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            inflateEnd(&amp;gzip_);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        std::fclose(file_);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    }</div>
+</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a7abd904012f7c182347c11c0429163d0">  124</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a7abd904012f7c182347c11c0429163d0">CaptureStream</a>(<span class="keyword">const</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a3ddcd332e6704a02c49082a87130ba80">CaptureStream</a> &amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#abef72a9d6529ff7c72b00917c56519ca">  125</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a3ddcd332e6704a02c49082a87130ba80">CaptureStream</a> &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#abef72a9d6529ff7c72b00917c56519ca">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a3ddcd332e6704a02c49082a87130ba80">CaptureStream</a> &amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
+<div class="foldopen" id="foldopen00129" data-start="{" data-end="}">
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a06f7bea2cf8dd9d037d100dd9ab30e92">  129</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a06f7bea2cf8dd9d037d100dd9ab30e92">read</a>(uint8_t *dst, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">if</span> (!error_.empty()) {</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keywordflow">switch</span> (codec_) {</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        <span class="keywordflow">case</span> Codec::ZSTD: <span class="keywordflow">return</span> read_zstd(dst, size);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordflow">case</span> Codec::GZIP: <span class="keywordflow">return</span> read_gzip(dst, size);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordflow">case</span> Codec::NONE: <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        }</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <span class="keywordflow">return</span> read_file(dst, size);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    }</div>
+</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a0137c73a18b55c782769893e2c13145b">  142</a></span>    [[nodiscard]] <span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a0137c73a18b55c782769893e2c13145b">error</a>() const noexcept { <span class="keywordflow">return</span> error_; }</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keyword">enum class</span> Codec : uint8_t { <a class="code hl_enumvalue" href="namespaceslick_1_1sim.html#a0a9f0bd1a7d704fe4599a7420d34e1d3a85f539001467e885c9539c6d39233b4f">NONE</a>, ZSTD, GZIP };</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> IN_BYTES = 1u &lt;&lt; 18;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordtype">size_t</span> read_file(uint8_t *dst, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> got = std::fread(dst, 1, size, file_);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <span class="keywordflow">if</span> (got &lt; size &amp;&amp; std::ferror(file_)) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            error_ = std::format(<span class="stringliteral">&quot;read failed: {}&quot;</span>, <a class="code hl_function" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#af77d7041728cc3289ef705499e25271e">errno_text</a>(errno));</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        }</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keywordflow">return</span> got;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    }</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">bool</span> refill() {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keywordflow">if</span> (in_pos_ &lt; in_len_) {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        }</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keyword">const</span> uint8_t *udp = p + ihl;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> udp_len = <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>((udp[4] &lt;&lt; 8) | udp[5]);</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keywordflow">if</span> (udp_len &lt; 8) {</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="keywordflow">return</span> cut_short();</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        }</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        <span class="comment">// A capture can cut a frame short; trust no more than was recorded.</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        <span class="keywordtype">size_t</span> payload = udp_len - 8;</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keywordflow">if</span> (payload &gt; left - ihl - 8) {</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            <span class="keywordflow">return</span> cut_short();</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        }</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="comment">// The reader asked libpcap for nanosecond precision, so tv_usec holds nanoseconds.</span></div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        out.ts_ns = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(header.ts.tv_sec) * 1&#39;000&#39;000&#39;000ull + <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(header.ts.tv_usec);</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        out.dst_addr = (uint32_t(p[16]) &lt;&lt; 24) | (uint32_t(p[17]) &lt;&lt; 16) | (uint32_t(p[18]) &lt;&lt; 8) | p[19];</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        out.dst_port = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>((udp[2] &lt;&lt; 8) | udp[3]);</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        out.data = udp + 8;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        out.size = payload;</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    }</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span></div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    FILE *open_stream(<span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>) {</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <span class="comment">// Fail with the real reason here; a decompressor handed a missing file only</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        <span class="comment">// produces an empty stream, which libpcap reports as a bad capture.</span></div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <span class="keywordflow">if</span> (::access(<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>.c_str(), R_OK) != 0) {</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: {}&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>, std::strerror(errno)));</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        }</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keyword">const</span> <span class="keywordtype">char</span> *tool = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>.ends_with(<span class="stringliteral">&quot;.zst&quot;</span>)) {</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            tool = <span class="stringliteral">&quot;zstd&quot;</span>;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>.ends_with(<span class="stringliteral">&quot;.gz&quot;</span>)) {</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>            tool = <span class="stringliteral">&quot;gzip&quot;</span>;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        }</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        <span class="keywordflow">if</span> (tool == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            FILE *file = std::fopen(<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>.c_str(), <span class="stringliteral">&quot;rb&quot;</span>);</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            <span class="keywordflow">if</span> (file == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>                <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: {}&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>, std::strerror(errno)));</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>            }</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            <span class="keywordflow">return</span> file;</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        }</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <span class="comment">// Spawned directly, not through popen: pcap_close() closes the FILE* itself, and a</span></div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        <span class="comment">// popen stream must be pclose()d. The child is reaped by reap() instead.</span></div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <span class="keywordtype">int</span> fds[2];</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="keywordflow">if</span> (::pipe2(fds, O_CLOEXEC) != 0) {</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: pipe: {}&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>, std::strerror(errno)));</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        }</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        posix_spawn_file_actions_t actions;</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        posix_spawn_file_actions_init(&amp;actions);</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        posix_spawn_file_actions_adddup2(&amp;actions, fds[1], STDOUT_FILENO);</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        posix_spawn_file_actions_addopen(&amp;actions, STDIN_FILENO, <span class="stringliteral">&quot;/dev/null&quot;</span>, O_RDONLY, 0);</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        <span class="keyword">const</span> <span class="keywordtype">char</span> *argv[] = {tool, <span class="stringliteral">&quot;-dc&quot;</span>, <span class="stringliteral">&quot;--&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>.c_str(), <span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> rc = ::posix_spawnp(&amp;child_, tool, &amp;actions, <span class="keyword">nullptr</span>, <span class="keyword">const_cast&lt;</span><span class="keywordtype">char</span> *<span class="keyword">const </span>*<span class="keyword">&gt;</span>(argv), <a class="code hl_variable" href="pcap__reader_8hpp.html#aa006daaf11f1e2e45a6ababaf463212b">environ</a>);</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        posix_spawn_file_actions_destroy(&amp;actions);</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        ::close(fds[1]);</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keywordflow">if</span> (rc != 0) {</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>            ::close(fds[0]);</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>            child_ = -1;</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: cannot run {}: {}&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>, tool, std::strerror(rc)));</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        }</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        FILE *file = ::fdopen(fds[0], <span class="stringliteral">&quot;rb&quot;</span>);</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        <span class="keywordflow">if</span> (file == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            ::close(fds[0]);</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>            reap();</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: fdopen: {}&quot;</span>, <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>, std::strerror(errno)));</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        }</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="keywordflow">return</span> file;</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    }</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordtype">void</span> close() {</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordflow">if</span> (pcap_ != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>            pcap_close(pcap_);  <span class="comment">// also closes the stream, which stops a decompressor still writing</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            pcap_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        }</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        reap();</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keywordtype">void</span> reap() {</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        <span class="keywordflow">if</span> (child_ &gt; 0) {</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>            ::waitpid(child_, <span class="keyword">nullptr</span>, 0);</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            child_ = -1;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    }</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    std::string path_;</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    pcap_t *pcap_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordtype">int</span> link_type_ = 0;</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    pid_t child_ = -1;</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    std::string error_;</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    uint64_t truncated_ = 0;</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>};</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        in_pos_ = 0;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        in_len_ = read_file(in_.data(), in_.size());</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        <span class="keywordflow">return</span> in_len_ &gt; 0;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    }</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordtype">size_t</span> read_zstd(uint8_t *dst, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        ZSTD_outBuffer out{dst, size, 0};</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keywordflow">while</span> (out.pos &lt; out.size) {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            <span class="keyword">const</span> <span class="keywordtype">bool</span> input = refill();</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            <span class="keywordflow">if</span> (!error_.empty() || (!input &amp;&amp; !open_)) {</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                <span class="keywordflow">break</span>;   <span class="comment">// the end, and every frame was whole</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>            <span class="comment">// Called without input too: a full output may have left decoded bytes to flush.</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            ZSTD_inBuffer in{in_.data(), in_len_, in_pos_};</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            <span class="keyword">const</span> <span class="keywordtype">size_t</span> out_before = out.pos;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            <span class="keyword">const</span> <span class="keywordtype">size_t</span> in_before = in_pos_;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            <span class="keyword">const</span> <span class="keywordtype">size_t</span> hint = ZSTD_decompressStream(zstd_, &amp;out, &amp;in);</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>            in_pos_ = in.pos;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>            <span class="keywordflow">if</span> (ZSTD_isError(hint)) {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>                error_ = std::format(<span class="stringliteral">&quot;zstd: {}; the file is corrupt&quot;</span>, ZSTD_getErrorName(hint));</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>            open_ = hint != 0;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>            <span class="keywordflow">if</span> (out.pos == out_before &amp;&amp; in_pos_ == in_before) {</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>                <span class="comment">// Without input, a frame cut short. With it, a decoder that stopped moving,</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>                <span class="comment">// which would otherwise spin here.</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                error_ = input ? <span class="stringliteral">&quot;zstd stopped making progress; the file is corrupt&quot;</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                               : <span class="stringliteral">&quot;the zstd stream ends inside a frame; the file is truncated&quot;</span>;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>            }</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        }</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="keywordflow">return</span> out.pos;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordtype">size_t</span> read_gzip(uint8_t *dst, <span class="keywordtype">size_t</span> size) {</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        gzip_.next_out = dst;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        gzip_.avail_out = <span class="keyword">static_cast&lt;</span>uInt<span class="keyword">&gt;</span>(size);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordflow">while</span> (gzip_.avail_out &gt; 0) {</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            <span class="keyword">const</span> <span class="keywordtype">bool</span> input = refill();</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            <span class="keywordflow">if</span> (!error_.empty() || (!input &amp;&amp; !open_)) {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                <span class="keywordflow">break</span>;   <span class="comment">// the end, and every member was whole</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>            }</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>            <span class="keywordflow">if</span> (input &amp;&amp; !open_) {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>                <span class="comment">// Another member follows, as `cat a.gz b.gz` makes.</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                <span class="keywordflow">if</span> (members_++ &gt; 0) {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>                    inflateReset(&amp;gzip_);</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>                }</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>                open_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>            }</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            gzip_.next_in = in_.data() + in_pos_;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>            gzip_.avail_in = <span class="keyword">static_cast&lt;</span>uInt<span class="keyword">&gt;</span>(in_len_ - in_pos_);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>            <span class="keyword">const</span> uInt out_before = gzip_.avail_out;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            <span class="keyword">const</span> uInt in_before = gzip_.avail_in;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> rc = inflate(&amp;gzip_, Z_NO_FLUSH);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>            in_pos_ = in_len_ - gzip_.avail_in;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>            <span class="keywordflow">if</span> (rc == Z_STREAM_END) {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>                open_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (rc != Z_OK &amp;&amp; rc != Z_BUF_ERROR) {</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>                error_ = std::format(<span class="stringliteral">&quot;gzip: {}; the file is corrupt&quot;</span>, gzip_.msg != <span class="keyword">nullptr</span> ? gzip_.msg : zError(rc));</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (gzip_.avail_out == out_before &amp;&amp; gzip_.avail_in == in_before) {</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>                <span class="comment">// As for zstd: cut short without input, stalled with it.</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>                error_ = input ? <span class="stringliteral">&quot;gzip stopped making progress; the file is corrupt&quot;</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>                               : <span class="stringliteral">&quot;the gzip stream ends inside a member; the file is truncated&quot;</span>;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>            }</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        }</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordflow">return</span> size - gzip_.avail_out;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    }</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    std::FILE *file_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    Codec codec_ = Codec::NONE;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    ZSTD_DCtx *zstd_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    z_stream gzip_{};</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keywordtype">bool</span> gzip_ready_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    uint64_t members_ = 0;   </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keywordtype">bool</span> open_ = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    std::vector&lt;uint8_t&gt; in_;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keywordtype">size_t</span> in_pos_ = 0;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keywordtype">size_t</span> in_len_ = 0;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    std::string error_;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>};</div>
 </div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>}   <span class="comment">// namespace slick::sim::md_feed</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>}   <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="foldopen" id="foldopen00258" data-start="{" data-end="};">
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html">  258</a></span><span class="keyword">class </span><a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> {</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00261" data-start="{" data-end="}">
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">  261</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a>(<span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>) : path_(<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>), stream_(<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>) {</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        buffer_.resize(BUFFER_BYTES);</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keywordflow">if</span> (!fill(4)) {</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>            fail(stream_.error().empty() ? <span class="stringliteral">&quot;not a pcap or pcapng capture&quot;</span> : stream_.error());</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        }</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        uint32_t magic = 0;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        std::memcpy(&amp;magic, data(), <span class="keyword">sizeof</span>(magic));</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="keywordflow">if</span> (magic == PCAPNG_SECTION) {</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            pcapng_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>            <span class="comment">// Read up to the first interface, so a link type that can&#39;t be read fails here.</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            Block block;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>            <span class="keywordflow">while</span> (interfaces_.empty()) {</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>                <span class="keywordflow">if</span> (!next_block(block)) {</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>                    fail(error_.empty() ? <span class="stringliteral">&quot;a pcapng capture with no interface&quot;</span> : error_);</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>                }</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>                <span class="keywordflow">if</span> (block.type == PCAPNG_ENHANCED || block.type == PCAPNG_SIMPLE || block.type == PCAPNG_OBSOLETE) {</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>                    fail(<span class="stringliteral">&quot;a pcapng packet comes before any interface is described&quot;</span>);</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>                }</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            }</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        }</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        open_pcap(magic);</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    }</div>
+</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a915c09b83031504d0b615ffcac5a9202">  285</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a915c09b83031504d0b615ffcac5a9202">PcapReader</a>(<span class="keyword">const</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> &amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a22134a0f15f099ce46ff479547b50b59">  286</a></span>    <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a22134a0f15f099ce46ff479547b50b59">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">PcapReader</a> &amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span></div>
+<div class="foldopen" id="foldopen00290" data-start="{" data-end="}">
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a978d6916fa908091f3b22884114e444b">  290</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a978d6916fa908091f3b22884114e444b">next</a>(<a class="code hl_struct" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">PcapPacket</a> &amp;out) {</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        <span class="keywordflow">if</span> (!error_.empty()) {</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        }</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keywordflow">return</span> pcapng_ ? next_pcapng(out) : next_pcap(out);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    }</div>
+</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span></div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a380fe187965c8ceb5903433f884b312d">  299</a></span>    [[nodiscard]] <span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a380fe187965c8ceb5903433f884b312d">error</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> error_; }</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">  300</a></span>    [[nodiscard]] <span class="keyword">const</span> std::string &amp;<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">path</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> path_; }</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#adaefb17bf5b1cf5e3b4835079668578d">  303</a></span>    [[nodiscard]] uint64_t <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#adaefb17bf5b1cf5e3b4835079668578d">truncated</a>() const noexcept { <span class="keywordflow">return</span> truncated_; }</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span> </div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">size_t</span> BUFFER_BYTES = 1u &lt;&lt; 20;</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t MAX_RECORD_BYTES = 16u &lt;&lt; 20;</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAP_MICRO = 0xa1b2c3d4;</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAP_NANO = 0xa1b23c4d;</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAPNG_SECTION = 0x0a0d0d0a;   <span class="comment">// the same in either byte order</span></div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAPNG_BYTE_ORDER = 0x1a2b3c4d;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAPNG_INTERFACE = 1;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAPNG_OBSOLETE = 2;   <span class="comment">// the old Packet Block</span></div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAPNG_SIMPLE = 3;</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t PCAPNG_ENHANCED = 6;</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span> </div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> uint16_t LINK_ETHERNET = 1;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span></div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> readable(uint32_t link_type) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        <span class="keywordflow">return</span> link_type == LINK_ETHERNET || link_type == 101 || link_type == 12 || link_type == 14 ||</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>               link_type == 228;</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    }</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span></div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keyword">struct </span>Interface {</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>        uint16_t link_type = 0;</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        uint32_t snaplen = 0;</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        <span class="keywordtype">bool</span> binary = <span class="keyword">false</span>;     </div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        uint8_t exponent = 6;    </div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        int64_t offset_s = 0;    </div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        [[nodiscard]] uint64_t to_ns(uint64_t ts) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>            uint64_t ns = 0;</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>            <span class="keywordflow">if</span> (binary) {</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>                <span class="keyword">const</span> uint8_t e = exponent;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                <span class="keyword">const</span> uint64_t seconds = ts &gt;&gt; e;</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>                <span class="keyword">const</span> uint64_t fraction = ts &amp; ((uint64_t(1) &lt;&lt; e) - 1);</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>                uint64_t scaled = (fraction &amp; 0xffffffff) * 1&#39;000&#39;000&#39;000ull;</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>                <span class="keywordflow">if</span> (e &gt; 32) {</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>                    <span class="comment">// fraction * 1e9 can pass 64 bits, so by halves: every bit counts until the last shift.</span></div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                    scaled = ((fraction &gt;&gt; 32) * 1&#39;000&#39;000&#39;000ull + (scaled &gt;&gt; 32)) &gt;&gt; (e - 32);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>                    scaled &gt;&gt;= e;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>                }</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>                ns = seconds * 1&#39;000&#39;000&#39;000ull + scaled;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (exponent &lt;= 9) {</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>                ns = ts * pow10(9 - exponent);</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>                ns = ts / pow10(exponent - 9);</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>            }</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>            <span class="keywordflow">if</span> (offset_s &lt; 0) {</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>                <span class="comment">// Negated in unsigned arithmetic, so even INT64_MIN has a magnitude.</span></div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>                <span class="keyword">const</span> uint64_t back = (uint64_t(0) - <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(offset_s)) * 1&#39;000&#39;000&#39;000ull;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>                <span class="keywordflow">return</span> ns &gt; back ? ns - back : 0;   <span class="comment">// before the epoch: 0, which no replay window reaches</span></div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>            }</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>            <span class="keywordflow">return</span> ns + <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(offset_s) * 1&#39;000&#39;000&#39;000ull;</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        }</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span> </div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        <span class="keyword">static</span> <span class="keyword">constexpr</span> uint64_t pow10(<span class="keywordtype">unsigned</span> n) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>            uint64_t v = 1;</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>            <span class="keywordflow">while</span> (n-- &gt; 0) {</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>                v *= 10;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>            }</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>            <span class="keywordflow">return</span> v;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        }</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    };</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span></div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="keyword">struct </span>Block {</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        uint32_t type = 0;</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        <span class="keyword">const</span> uint8_t *body = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="keywordtype">size_t</span> size = 0;</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    };</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    [[noreturn]] <span class="keywordtype">void</span> fail(<span class="keyword">const</span> std::string &amp;why)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        <span class="keywordflow">throw</span> std::runtime_error(std::format(<span class="stringliteral">&quot;{}: {}&quot;</span>, path_, why));</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    }</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    <span class="keywordtype">void</span> open_pcap(uint32_t magic) {</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        <span class="keywordflow">if</span> (magic == std::byteswap(PCAP_MICRO) || magic == std::byteswap(PCAP_NANO)) {</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>            swapped_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>            magic = std::byteswap(magic);</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>        }</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>        <span class="keywordflow">if</span> (magic != PCAP_MICRO &amp;&amp; magic != PCAP_NANO) {</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>            fail(stream_.error().empty() ? <span class="stringliteral">&quot;not a pcap or pcapng capture&quot;</span> : stream_.error());</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        }</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>        nano_ = magic == PCAP_NANO;</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        <span class="keywordflow">if</span> (!fill(24)) {</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>            fail(stream_.error().empty() ? <span class="stringliteral">&quot;the pcap header is cut short&quot;</span> : stream_.error());</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>        }</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>        <span class="keywordflow">if</span> (<span class="keyword">const</span> uint16_t major = u16(data() + 4); major != 2) {</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>            fail(std::format(<span class="stringliteral">&quot;pcap version {} is not read&quot;</span>, major));</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        }</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        link_type_ = u32(data() + 20) &amp; 0xffff;   <span class="comment">// the upper bits can carry FCS details</span></div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>        <span class="keywordflow">if</span> (!readable(link_type_)) {</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>            fail(std::format(<span class="stringliteral">&quot;unsupported link type {}&quot;</span>, link_type_));</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        }</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>        consume(24);</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    }</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span> </div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keywordtype">bool</span> next_pcap(PcapPacket &amp;out) {</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>        <span class="keywordflow">for</span> (;;) {</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>            <span class="keywordflow">if</span> (!fill(16)) {</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>                <span class="keywordflow">return</span> end_of_stream();</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>            }</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>            <span class="keyword">const</span> uint32_t caplen = u32(data() + 8);</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>            <span class="keywordflow">if</span> (caplen &gt; MAX_RECORD_BYTES) {</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>                error_ = std::format(<span class="stringliteral">&quot;a record claims {} captured bytes; the file is corrupt&quot;</span>, caplen);</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>            }</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>            <span class="keywordflow">if</span> (!fill(16 + <span class="keywordtype">size_t</span>(caplen))) {</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>                <span class="keywordflow">return</span> end_of_stream();</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>            }</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>            <span class="keyword">const</span> uint8_t *record = data();</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>            consume(16 + <span class="keywordtype">size_t</span>(caplen));</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>            <span class="keyword">const</span> uint64_t fraction = u32(record + 4);</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>            <span class="keyword">const</span> uint64_t ts_ns = uint64_t(u32(record)) * 1&#39;000&#39;000&#39;000ull + (nano_ ? fraction : fraction * 1000);</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>            <span class="keywordflow">if</span> (parse(link_type_, record + 16, caplen, ts_ns, out)) {</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>            }</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>        }</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    }</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span> </div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    <span class="keywordtype">bool</span> next_pcapng(PcapPacket &amp;out) {</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>        Block block;</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>        <span class="keywordflow">while</span> (next_block(block)) {</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>            uint32_t if_id = 0;   <span class="comment">// not `interface`, which windows.h defines as a macro</span></div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>            uint64_t ts = 0;</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>            <span class="keywordtype">size_t</span> caplen = 0;</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>            <span class="keyword">const</span> uint8_t *frame = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>            <span class="keywordflow">if</span> (block.type == PCAPNG_ENHANCED || block.type == PCAPNG_OBSOLETE) {</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>                <span class="keywordflow">if</span> (block.size &lt; 20) {</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>                    <span class="keywordflow">return</span> malformed(<span class="stringliteral">&quot;packet&quot;</span>);</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>                }</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>                if_id = block.type == PCAPNG_ENHANCED ? u32(block.body) : u16(block.body);</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>                ts = (uint64_t(u32(block.body + 4)) &lt;&lt; 32) | u32(block.body + 8);</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>                caplen = u32(block.body + 12);</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span>                frame = block.body + 20;</div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>                <span class="keywordflow">if</span> (caplen &gt; block.size - 20) {</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>                    <span class="keywordflow">return</span> malformed(<span class="stringliteral">&quot;packet&quot;</span>);</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>                }</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (block.type == PCAPNG_SIMPLE) {</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>                <span class="keywordflow">if</span> (block.size &lt; 4) {</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>                    <span class="keywordflow">return</span> malformed(<span class="stringliteral">&quot;simple packet&quot;</span>);</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>                }</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>                <span class="comment">// No captured length: the original one, cut to the block (and the snaplen below).</span></div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>                caplen = std::min&lt;size_t&gt;(u32(block.body), block.size - 4);</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>                frame = block.body + 4;</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>                <span class="keywordflow">continue</span>;   <span class="comment">// statistics, name resolution, custom blocks</span></div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>            }</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>            <span class="keywordflow">if</span> (if_id &gt;= interfaces_.size()) {</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>                error_ = std::format(<span class="stringliteral">&quot;a packet names interface {}, which is not described&quot;</span>, if_id);</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>            }</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>            <span class="keyword">const</span> Interface &amp;described = interfaces_[if_id];</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>            <span class="keywordflow">if</span> (block.type == PCAPNG_SIMPLE &amp;&amp; described.snaplen != 0) {</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>                caplen = std::min&lt;size_t&gt;(caplen, described.snaplen);</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>            }</div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span>            <span class="comment">// A simple packet has no timestamp, so libpcap&#39;s 0 stands, which no replay window reaches.</span></div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>            <span class="keyword">const</span> uint64_t ts_ns = block.type == PCAPNG_SIMPLE ? 0 : described.to_ns(ts);</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>            <span class="keywordflow">if</span> (parse(described.link_type, frame, caplen, ts_ns, out)) {</div>
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>                <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>            }</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>        }</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>    }</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span></div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>    <span class="keywordtype">bool</span> next_block(Block &amp;block) {</div>
+<div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span>        <span class="keywordflow">if</span> (!fill(12)) {</div>
+<div class="line"><a id="l00478" name="l00478"></a><span class="lineno">  478</span>            <span class="keywordflow">return</span> end_of_stream();</div>
+<div class="line"><a id="l00479" name="l00479"></a><span class="lineno">  479</span>        }</div>
+<div class="line"><a id="l00480" name="l00480"></a><span class="lineno">  480</span>        uint32_t type = 0;</div>
+<div class="line"><a id="l00481" name="l00481"></a><span class="lineno">  481</span>        std::memcpy(&amp;type, data(), <span class="keyword">sizeof</span>(type));</div>
+<div class="line"><a id="l00482" name="l00482"></a><span class="lineno">  482</span>        <span class="keywordflow">if</span> (type == PCAPNG_SECTION) {</div>
+<div class="line"><a id="l00483" name="l00483"></a><span class="lineno">  483</span>            uint32_t order = 0;</div>
+<div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>            std::memcpy(&amp;order, data() + 8, <span class="keyword">sizeof</span>(order));</div>
+<div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span>            <span class="keywordflow">if</span> (order != PCAPNG_BYTE_ORDER &amp;&amp; order != std::byteswap(PCAPNG_BYTE_ORDER)) {</div>
+<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>                error_ = <span class="stringliteral">&quot;a pcapng section without its byte-order magic; the file is corrupt&quot;</span>;</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>            }</div>
+<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>            swapped_ = order != PCAPNG_BYTE_ORDER;</div>
+<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>            interfaces_.clear();   <span class="comment">// a new section describes its own</span></div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>        }</div>
+<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>        type = u32(data());</div>
+<div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span>        <span class="keyword">const</span> uint32_t length = u32(data() + 4);</div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>        <span class="keywordflow">if</span> (length &lt; 12 || length % 4 != 0 || length &gt; MAX_RECORD_BYTES) {</div>
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>            error_ = std::format(<span class="stringliteral">&quot;a pcapng block claims {} bytes; the file is corrupt&quot;</span>, length);</div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>        }</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>        <span class="keywordflow">if</span> (!fill(length)) {</div>
+<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>            <span class="keywordflow">return</span> end_of_stream();</div>
+<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>        }</div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>        <span class="comment">// The length is at both ends; a block that disagrees with itself is where the damage is.</span></div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>        <span class="keywordflow">if</span> (<span class="keyword">const</span> uint32_t trailing = u32(data() + length - 4); trailing != length) {</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>            error_ = std::format(<span class="stringliteral">&quot;a pcapng block of type {} says {} bytes at its start, {} at its end; the file is corrupt&quot;</span>,</div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>                                 type, length, trailing);</div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>        }</div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>        block = {type, data() + 8, length - 12};</div>
+<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>        consume(length);</div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>        <span class="keywordflow">if</span> (type == PCAPNG_SECTION) {</div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>            <span class="keywordflow">if</span> (block.size &lt; 16) {</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>                <span class="keywordflow">return</span> malformed(<span class="stringliteral">&quot;section header&quot;</span>);</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>            }</div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>            <span class="keywordflow">if</span> (<span class="keyword">const</span> uint16_t major = u16(block.body + 4); major != 1) {</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>                error_ = std::format(<span class="stringliteral">&quot;pcapng version {} is not read&quot;</span>, major);</div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>            }</div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (type == PCAPNG_INTERFACE) {</div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>            <span class="keywordflow">return</span> describe_interface(block);</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>        }</div>
+<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>    }</div>
+<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span> </div>
+<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>    <span class="keywordtype">bool</span> describe_interface(<span class="keyword">const</span> Block &amp;block) {</div>
+<div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>        <span class="keywordflow">if</span> (block.size &lt; 8) {</div>
+<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>            <span class="keywordflow">return</span> malformed(<span class="stringliteral">&quot;interface description&quot;</span>);</div>
+<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>        }</div>
+<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>        Interface described;</div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>        described.link_type = u16(block.body);</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>        described.snaplen = u32(block.body + 4);</div>
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>        <span class="keyword">const</span> uint8_t *option = block.body + 8;</div>
+<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>        <span class="keyword">const</span> uint8_t *end = block.body + block.size;</div>
+<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>        <span class="keywordflow">while</span> (end - option &gt;= 4) {</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>            <span class="keyword">const</span> uint16_t code = u16(option);</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>            <span class="keyword">const</span> uint16_t length = u16(option + 2);</div>
+<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>            option += 4;</div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>            <span class="keywordflow">if</span> (code == 0 || <span class="keywordtype">size_t</span>(end - option) &lt; length) {   <span class="comment">// opt_endofopt, or cut short</span></div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>            }</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>            <span class="keywordflow">if</span> (code == 9 &amp;&amp; length &gt;= 1) {   <span class="comment">// if_tsresol</span></div>
+<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>                described.binary = (option[0] &amp; 0x80) != 0;</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>                described.exponent = <span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(option[0] &amp; 0x7f);</div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (code == 14 &amp;&amp; length &gt;= 8) {   <span class="comment">// if_tsoffset</span></div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>                described.offset_s = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(u64(option));</div>
+<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>            }</div>
+<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>            option += std::min&lt;size_t&gt;((<span class="keywordtype">size_t</span>(length) + 3) &amp; ~<span class="keywordtype">size_t</span>(3), <span class="keywordtype">size_t</span>(end - option));</div>
+<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>        }</div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> index = interfaces_.size();</div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span>        interfaces_.push_back(described);</div>
+<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>        <span class="keywordflow">if</span> (!readable(described.link_type)) {</div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>            error_ = std::format(<span class="stringliteral">&quot;unsupported link type {} on interface {}&quot;</span>, described.link_type, index);</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>        }</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>        <span class="keywordflow">if</span> (described.exponent &gt; (described.binary ? 63 : 19)) {</div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>            error_ = std::format(<span class="stringliteral">&quot;interface {} has a timestamp resolution this reader can&#39;t use&quot;</span>, index);</div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>        }</div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    }</div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span> </div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>    <span class="keywordtype">bool</span> malformed(<span class="keyword">const</span> <span class="keywordtype">char</span> *what) {</div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>        error_ = std::format(<span class="stringliteral">&quot;a pcapng {} block is malformed; the file is corrupt&quot;</span>, what);</div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>    }</div>
+<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span></div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>    <span class="keywordtype">bool</span> end_of_stream() {</div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>        <span class="keywordflow">if</span> (error_.empty()) {</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>            <span class="keywordflow">if</span> (!stream_.error().empty()) {</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>                error_ = stream_.error();</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (end_ &gt; begin_) {</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>                error_ = std::format(<span class="stringliteral">&quot;the capture ends {} bytes into a record; the file is truncated&quot;</span>, end_ - begin_);</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>            }</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        }</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>    }</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span> </div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>    <span class="keywordtype">bool</span> cut_short() noexcept {</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>        ++truncated_;</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>    }</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span> </div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>    <span class="keywordtype">bool</span> parse(uint32_t link_type, <span class="keyword">const</span> uint8_t *frame, <span class="keywordtype">size_t</span> caplen, uint64_t ts_ns, PcapPacket &amp;out) {</div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>        <span class="keyword">const</span> uint8_t *p = frame;</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>        <span class="keywordtype">size_t</span> left = caplen;</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>        <span class="keywordflow">if</span> (link_type == LINK_ETHERNET) {</div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>            <span class="keywordflow">if</span> (left &lt; 14) {</div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>                <span class="keywordflow">return</span> cut_short();</div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>            }</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>            uint16_t type = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>((p[12] &lt;&lt; 8) | p[13]);</div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>            p += 14;</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>            left -= 14;</div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>            <span class="keywordflow">while</span> ((type == 0x8100 || type == 0x88a8) &amp;&amp; left &gt;= 4) {</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>                type = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>((p[2] &lt;&lt; 8) | p[3]);</div>
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>                p += 4;</div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>                left -= 4;</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>            }</div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>            <span class="keywordflow">if</span> (type == 0x8100 || type == 0x88a8) {</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>                <span class="keywordflow">return</span> cut_short();   <span class="comment">// a VLAN tag the capture cut off</span></div>
+<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>            }</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>            <span class="keywordflow">if</span> (type != 0x0800) {</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>            }</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>        }</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>        <span class="keywordflow">if</span> (left &lt; 20) {</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>            <span class="keywordflow">return</span> cut_short();</div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>        }</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>        <span class="keywordflow">if</span> ((p[0] &gt;&gt; 4) != 4) {</div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>        }</div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> ihl = <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(p[0] &amp; 0x0f) * 4;</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> total = <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>((p[2] &lt;&lt; 8) | p[3]);</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>        <span class="keyword">const</span> uint16_t frag = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>(((p[6] &lt;&lt; 8) | p[7]) &amp; 0x3fff);  <span class="comment">// MF flag + offset</span></div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        <span class="comment">// Only whole datagrams: a fragment has no UDP header to read, or no end.</span></div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>        <span class="keywordflow">if</span> (p[9] != 17 || frag != 0) {</div>
+<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        }</div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>        <span class="keywordflow">if</span> (ihl &lt; 20 || left &lt; ihl + 8 || total &lt; ihl + 8) {</div>
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>            <span class="keywordflow">return</span> cut_short();</div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>        }</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>        <span class="keyword">const</span> uint8_t *udp = p + ihl;</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>        <span class="keyword">const</span> <span class="keywordtype">size_t</span> udp_len = <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>((udp[4] &lt;&lt; 8) | udp[5]);</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>        <span class="keywordflow">if</span> (udp_len &lt; 8) {</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>            <span class="keywordflow">return</span> cut_short();</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>        }</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>        <span class="comment">// A capture can cut a frame short; trust no more than was recorded.</span></div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>        <span class="keywordtype">size_t</span> payload = udp_len - 8;</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>        <span class="keywordflow">if</span> (payload &gt; left - ihl - 8) {</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>            <span class="keywordflow">return</span> cut_short();</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>        }</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>        out.ts_ns = ts_ns;</div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>        out.dst_addr = (uint32_t(p[16]) &lt;&lt; 24) | (uint32_t(p[17]) &lt;&lt; 16) | (uint32_t(p[18]) &lt;&lt; 8) | p[19];</div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>        out.dst_port = <span class="keyword">static_cast&lt;</span>uint16_t<span class="keyword">&gt;</span>((udp[2] &lt;&lt; 8) | udp[3]);</div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>        out.data = udp + 8;</div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>        out.size = payload;</div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>    }</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span></div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>    <span class="keywordtype">bool</span> fill(<span class="keywordtype">size_t</span> n) {</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>        <span class="keywordflow">if</span> (end_ - begin_ &gt;= n) {</div>
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>        }</div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>        <span class="keywordflow">if</span> (begin_ &gt; 0) {</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>            std::memmove(buffer_.data(), buffer_.data() + begin_, end_ - begin_);</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>            end_ -= begin_;</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>            begin_ = 0;</div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>        }</div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>        <span class="keywordflow">if</span> (n &gt; buffer_.size()) {</div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>            buffer_.resize(std::bit_ceil(n));   <span class="comment">// a record larger than the buffer</span></div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>        }</div>
+<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>        <span class="keywordflow">while</span> (end_ &lt; n) {</div>
+<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>            <span class="keyword">const</span> <span class="keywordtype">size_t</span> got = stream_.read(buffer_.data() + end_, buffer_.size() - end_);</div>
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>            <span class="keywordflow">if</span> (got == 0) {</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>            }</div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>            end_ += got;</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>        }</div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>    }</div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span> </div>
+<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>    [[nodiscard]] <span class="keyword">const</span> uint8_t *data() const noexcept { <span class="keywordflow">return</span> buffer_.data() + begin_; }</div>
+<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>    <span class="keywordtype">void</span> consume(<span class="keywordtype">size_t</span> n) <span class="keyword">noexcept</span> { begin_ += n; }</div>
+<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span> </div>
+<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>    [[nodiscard]] T load(<span class="keyword">const</span> uint8_t *p) <span class="keyword">const</span> <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>        T v;</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>        std::memcpy(&amp;v, p, <span class="keyword">sizeof</span>(v));</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>        <span class="keywordflow">return</span> swapped_ ? std::byteswap(v) : v;</div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>    }</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>    [[nodiscard]] uint16_t u16(<span class="keyword">const</span> uint8_t *p) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> load&lt;uint16_t&gt;(p); }</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>    [[nodiscard]] uint32_t u32(<span class="keyword">const</span> uint8_t *p) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> load&lt;uint32_t&gt;(p); }</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>    [[nodiscard]] uint64_t u64(<span class="keyword">const</span> uint8_t *p) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> load&lt;uint64_t&gt;(p); }</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span> </div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>    std::string path_;</div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>    detail::CaptureStream stream_;</div>
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>    std::vector&lt;uint8_t&gt; buffer_;</div>
+<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>    <span class="keywordtype">size_t</span> begin_ = 0;   </div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>    <span class="keywordtype">size_t</span> end_ = 0;     </div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>    <span class="keywordtype">bool</span> pcapng_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>    <span class="keywordtype">bool</span> swapped_ = <span class="keyword">false</span>;   </div>
+<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>    <span class="keywordtype">bool</span> nano_ = <span class="keyword">false</span>;      </div>
+<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>    uint32_t link_type_ = 0;   </div>
+<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>    std::vector&lt;Interface&gt; interfaces_;   </div>
+<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>    std::string error_;</div>
+<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>    uint64_t truncated_ = 0;</div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>};</div>
+</div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span> </div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>}   <span class="comment">// namespace slick::sim::md_feed</span></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a22134a0f15f099ce46ff479547b50b59"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a22134a0f15f099ce46ff479547b50b59">slick::sim::md_feed::PcapReader::operator=</a></div><div class="ttdeci">PcapReader &amp; operator=(const PcapReader &amp;)=delete</div></div>
-<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a380fe187965c8ceb5903433f884b312d"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a380fe187965c8ceb5903433f884b312d">slick::sim::md_feed::PcapReader::error</a></div><div class="ttdeci">const std::string &amp; error() const</div><div class="ttdoc">Empty after a clean end of file; otherwise what stopped the read, for example a capture truncated mid...</div><div class="ttdef"><b>Definition</b> <a href="#l00114">pcap_reader.hpp:114</a></div></div>
-<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a6d8dbee5074aa43d5bad037fbaf02441"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a6d8dbee5074aa43d5bad037fbaf02441">slick::sim::md_feed::PcapReader::~PcapReader</a></div><div class="ttdeci">~PcapReader()</div><div class="ttdef"><b>Definition</b> <a href="#l00073">pcap_reader.hpp:73</a></div></div>
-<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a7a26dd01cf42a68887763a7099da11e0"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">slick::sim::md_feed::PcapReader::path</a></div><div class="ttdeci">const std::string &amp; path() const</div><div class="ttdef"><b>Definition</b> <a href="#l00115">pcap_reader.hpp:115</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a380fe187965c8ceb5903433f884b312d"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a380fe187965c8ceb5903433f884b312d">slick::sim::md_feed::PcapReader::error</a></div><div class="ttdeci">const std::string &amp; error() const</div><div class="ttdoc">Empty after a clean end of file; otherwise what stopped the read, for example a capture truncated mid...</div><div class="ttdef"><b>Definition</b> <a href="#l00299">pcap_reader.hpp:299</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a7a26dd01cf42a68887763a7099da11e0"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a7a26dd01cf42a68887763a7099da11e0">slick::sim::md_feed::PcapReader::path</a></div><div class="ttdeci">const std::string &amp; path() const</div><div class="ttdef"><b>Definition</b> <a href="#l00300">pcap_reader.hpp:300</a></div></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a915c09b83031504d0b615ffcac5a9202"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a915c09b83031504d0b615ffcac5a9202">slick::sim::md_feed::PcapReader::PcapReader</a></div><div class="ttdeci">PcapReader(const PcapReader &amp;)=delete</div></div>
-<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a978d6916fa908091f3b22884114e444b"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a978d6916fa908091f3b22884114e444b">slick::sim::md_feed::PcapReader::next</a></div><div class="ttdeci">bool next(PcapPacket &amp;out)</div><div class="ttdoc">Reads the next UDP datagram.</div><div class="ttdef"><b>Definition</b> <a href="#l00080">pcap_reader.hpp:80</a></div></div>
-<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_adaefb17bf5b1cf5e3b4835079668578d"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#adaefb17bf5b1cf5e3b4835079668578d">slick::sim::md_feed::PcapReader::truncated</a></div><div class="ttdeci">uint64_t truncated() const noexcept</div><div class="ttdoc">Frames skipped so far for being cut short or malformed - not those that are simply not UDP (IGMP,...</div><div class="ttdef"><b>Definition</b> <a href="#l00118">pcap_reader.hpp:118</a></div></div>
-<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_aee57cefd287120370f9f11430b6e68f5"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">slick::sim::md_feed::PcapReader::PcapReader</a></div><div class="ttdeci">PcapReader(const std::string &amp;path)</div><div class="ttdoc">Opens path. Throws std::runtime_error when it cannot be opened or read as a capture.</div><div class="ttdef"><b>Definition</b> <a href="#l00056">pcap_reader.hpp:56</a></div></div>
-<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a></div><div class="ttdef"><b>Definition</b> <a href="md__feed_8hpp_source.html#l00003">md_feed.hpp:3</a></div></div>
-<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_html_acd933d2c94703a30d78b87d656962a7d"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d">slick::sim::md_feed::parse_ipv4</a></div><div class="ttdeci">uint32_t parse_ipv4(const std::string &amp;text)</div><div class="ttdoc">Packs a dotted quad such as &quot;224.0.31.1&quot; into host byte order, the form PcapPacket::dst_addr uses.</div><div class="ttdef"><b>Definition</b> <a href="#l00032">pcap_reader.hpp:32</a></div></div>
-<div class="ttc" id="apcap__reader_8hpp_html_aa006daaf11f1e2e45a6ababaf463212b"><div class="ttname"><a href="pcap__reader_8hpp.html#aa006daaf11f1e2e45a6ababaf463212b">environ</a></div><div class="ttdeci">char ** environ</div></div>
-<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">slick::sim::md_feed::PcapPacket</a></div><div class="ttdoc">One UDP datagram read from a capture.</div><div class="ttdef"><b>Definition</b> <a href="#l00022">pcap_reader.hpp:22</a></div></div>
-<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_a2981b52e523b038c909bb4ce13937791"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a2981b52e523b038c909bb4ce13937791">slick::sim::md_feed::PcapPacket::size</a></div><div class="ttdeci">size_t size</div><div class="ttdef"><b>Definition</b> <a href="#l00027">pcap_reader.hpp:27</a></div></div>
-<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_a45f476181ab47787b3f735a8a4959f6c"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c">slick::sim::md_feed::PcapPacket::dst_addr</a></div><div class="ttdeci">uint32_t dst_addr</div><div class="ttdoc">IPv4 destination, host byte order.</div><div class="ttdef"><b>Definition</b> <a href="#l00024">pcap_reader.hpp:24</a></div></div>
-<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_acb20e18eb50f24dac4317bf1c7ec4d51"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#acb20e18eb50f24dac4317bf1c7ec4d51">slick::sim::md_feed::PcapPacket::ts_ns</a></div><div class="ttdeci">uint64_t ts_ns</div><div class="ttdoc">Capture time, nanoseconds since the epoch.</div><div class="ttdef"><b>Definition</b> <a href="#l00023">pcap_reader.hpp:23</a></div></div>
-<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_ad5b22d15b361c457cd8cebdbed6b254c"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#ad5b22d15b361c457cd8cebdbed6b254c">slick::sim::md_feed::PcapPacket::dst_port</a></div><div class="ttdeci">uint16_t dst_port</div><div class="ttdef"><b>Definition</b> <a href="#l00025">pcap_reader.hpp:25</a></div></div>
-<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_aeec887d12e2088da24e36b469eaaf24e"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#aeec887d12e2088da24e36b469eaaf24e">slick::sim::md_feed::PcapPacket::data</a></div><div class="ttdeci">const uint8_t * data</div><div class="ttdoc">UDP payload.</div><div class="ttdef"><b>Definition</b> <a href="#l00026">pcap_reader.hpp:26</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_a978d6916fa908091f3b22884114e444b"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#a978d6916fa908091f3b22884114e444b">slick::sim::md_feed::PcapReader::next</a></div><div class="ttdeci">bool next(PcapPacket &amp;out)</div><div class="ttdoc">Reads the next UDP datagram.</div><div class="ttdef"><b>Definition</b> <a href="#l00290">pcap_reader.hpp:290</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_adaefb17bf5b1cf5e3b4835079668578d"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#adaefb17bf5b1cf5e3b4835079668578d">slick::sim::md_feed::PcapReader::truncated</a></div><div class="ttdeci">uint64_t truncated() const noexcept</div><div class="ttdoc">Frames skipped so far for being cut short or malformed - not those that are simply not UDP (IGMP,...</div><div class="ttdef"><b>Definition</b> <a href="#l00303">pcap_reader.hpp:303</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapReader_html_aee57cefd287120370f9f11430b6e68f5"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#aee57cefd287120370f9f11430b6e68f5">slick::sim::md_feed::PcapReader::PcapReader</a></div><div class="ttdeci">PcapReader(const std::string &amp;path)</div><div class="ttdoc">Opens path. Throws std::runtime_error when it cannot be opened or read as a capture.</div><div class="ttdef"><b>Definition</b> <a href="#l00261">pcap_reader.hpp:261</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream_html_a0137c73a18b55c782769893e2c13145b"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a0137c73a18b55c782769893e2c13145b">slick::sim::md_feed::detail::CaptureStream::error</a></div><div class="ttdeci">const std::string &amp; error() const noexcept</div><div class="ttdoc">Empty unless reading or decompressing failed: a truncated or corrupt archive.</div><div class="ttdef"><b>Definition</b> <a href="#l00142">pcap_reader.hpp:142</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream_html_a06f7bea2cf8dd9d037d100dd9ab30e92"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a06f7bea2cf8dd9d037d100dd9ab30e92">slick::sim::md_feed::detail::CaptureStream::read</a></div><div class="ttdeci">size_t read(uint8_t *dst, size_t size)</div><div class="ttdoc">Fills dst with up to size bytes, short only at the end of the stream or on an error,...</div><div class="ttdef"><b>Definition</b> <a href="#l00129">pcap_reader.hpp:129</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream_html_a3ddcd332e6704a02c49082a87130ba80"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a3ddcd332e6704a02c49082a87130ba80">slick::sim::md_feed::detail::CaptureStream::CaptureStream</a></div><div class="ttdeci">CaptureStream(const std::string &amp;path)</div><div class="ttdoc">Throws std::runtime_error when the file cannot be opened.</div><div class="ttdef"><b>Definition</b> <a href="#l00093">pcap_reader.hpp:93</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream_html_a56f5b1d260c22ac72c6fe4230c81e2e5"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a56f5b1d260c22ac72c6fe4230c81e2e5">slick::sim::md_feed::detail::CaptureStream::~CaptureStream</a></div><div class="ttdeci">~CaptureStream()</div><div class="ttdef"><b>Definition</b> <a href="#l00114">pcap_reader.hpp:114</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream_html_a7abd904012f7c182347c11c0429163d0"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a7abd904012f7c182347c11c0429163d0">slick::sim::md_feed::detail::CaptureStream::CaptureStream</a></div><div class="ttdeci">CaptureStream(const CaptureStream &amp;)=delete</div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream_html_abef72a9d6529ff7c72b00917c56519ca"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#abef72a9d6529ff7c72b00917c56519ca">slick::sim::md_feed::detail::CaptureStream::operator=</a></div><div class="ttdeci">CaptureStream &amp; operator=(const CaptureStream &amp;)=delete</div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1detail_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1detail.html">slick::sim::detail</a></div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00110">types.hpp:110</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_1_1detail_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html">slick::sim::md_feed::detail</a></div><div class="ttdef"><b>Definition</b> <a href="#l00055">pcap_reader.hpp:55</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_1_1detail_html_a28ae56626796b60e0ed317f8f489551f"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#a28ae56626796b60e0ed317f8f489551f">slick::sim::md_feed::detail::open_shared</a></div><div class="ttdeci">std::FILE * open_shared(const std::string &amp;path)</div><div class="ttdoc">Opens for reading, shared: two readers may hold one capture (fopen_s would lock it).</div><div class="ttdef"><b>Definition</b> <a href="#l00076">pcap_reader.hpp:76</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_1_1detail_html_aacbc36a901fcca09fd42a92bb0fbd19b"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#aacbc36a901fcca09fd42a92bb0fbd19b">slick::sim::md_feed::detail::has_suffix</a></div><div class="ttdeci">bool has_suffix(std::string_view path, std::string_view suffix) noexcept</div><div class="ttdoc">path ends in the lowercase suffix, in any case: a.PCAP.ZST is zstd too.</div><div class="ttdef"><b>Definition</b> <a href="#l00058">pcap_reader.hpp:58</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_1_1detail_html_af77d7041728cc3289ef705499e25271e"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#af77d7041728cc3289ef705499e25271e">slick::sim::md_feed::detail::errno_text</a></div><div class="ttdeci">std::string errno_text(int error)</div><div class="ttdoc">errno&#39;s text, without strerror&#39;s thread-safety warning on MSVC.</div><div class="ttdef"><b>Definition</b> <a href="#l00073">pcap_reader.hpp:73</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a></div><div class="ttdef"><b>Definition</b> <a href="md__feed_8hpp_source.html#l00007">md_feed.hpp:7</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_html_acd933d2c94703a30d78b87d656962a7d"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d">slick::sim::md_feed::parse_ipv4</a></div><div class="ttdeci">uint32_t parse_ipv4(const std::string &amp;text)</div><div class="ttdoc">Packs a dotted quad such as &quot;224.0.31.1&quot; into host byte order, the form PcapPacket::dst_addr uses.</div><div class="ttdef"><b>Definition</b> <a href="#l00039">pcap_reader.hpp:39</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_html_a0a9f0bd1a7d704fe4599a7420d34e1d3a85f539001467e885c9539c6d39233b4f"><div class="ttname"><a href="namespaceslick_1_1sim.html#a0a9f0bd1a7d704fe4599a7420d34e1d3a85f539001467e885c9539c6d39233b4f">slick::sim::NONE</a></div><div class="ttdeci">@ NONE</div><div class="ttdef"><b>Definition</b> <a href="market__data_8hpp_source.html#l00128">market_data.hpp:128</a></div></div>
+<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">slick::sim::md_feed::PcapPacket</a></div><div class="ttdoc">One UDP datagram read from a capture.</div><div class="ttdef"><b>Definition</b> <a href="#l00029">pcap_reader.hpp:29</a></div></div>
+<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_a2981b52e523b038c909bb4ce13937791"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a2981b52e523b038c909bb4ce13937791">slick::sim::md_feed::PcapPacket::size</a></div><div class="ttdeci">size_t size</div><div class="ttdef"><b>Definition</b> <a href="#l00034">pcap_reader.hpp:34</a></div></div>
+<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_a45f476181ab47787b3f735a8a4959f6c"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c">slick::sim::md_feed::PcapPacket::dst_addr</a></div><div class="ttdeci">uint32_t dst_addr</div><div class="ttdoc">IPv4 destination, host byte order.</div><div class="ttdef"><b>Definition</b> <a href="#l00031">pcap_reader.hpp:31</a></div></div>
+<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_acb20e18eb50f24dac4317bf1c7ec4d51"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#acb20e18eb50f24dac4317bf1c7ec4d51">slick::sim::md_feed::PcapPacket::ts_ns</a></div><div class="ttdeci">uint64_t ts_ns</div><div class="ttdoc">Capture time, nanoseconds since the epoch.</div><div class="ttdef"><b>Definition</b> <a href="#l00030">pcap_reader.hpp:30</a></div></div>
+<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_ad5b22d15b361c457cd8cebdbed6b254c"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#ad5b22d15b361c457cd8cebdbed6b254c">slick::sim::md_feed::PcapPacket::dst_port</a></div><div class="ttdeci">uint16_t dst_port</div><div class="ttdef"><b>Definition</b> <a href="#l00032">pcap_reader.hpp:32</a></div></div>
+<div class="ttc" id="astructslick_1_1sim_1_1md__feed_1_1PcapPacket_html_aeec887d12e2088da24e36b469eaaf24e"><div class="ttname"><a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#aeec887d12e2088da24e36b469eaaf24e">slick::sim::md_feed::PcapPacket::data</a></div><div class="ttdeci">const uint8_t * data</div><div class="ttdoc">UDP payload.</div><div class="ttdef"><b>Definition</b> <a href="#l00033">pcap_reader.hpp:33</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

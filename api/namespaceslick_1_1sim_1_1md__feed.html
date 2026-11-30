@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.8.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -93,6 +93,10 @@ $(function(){initNavTree('namespaceslick_1_1sim_1_1md__feed.html','',''); });
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:detail" id="r_detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html">detail</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:MDFeed" id="r_MDFeed"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html">MDFeed</a></td></tr>
@@ -162,7 +166,7 @@ Functions</h2></td></tr>
 <p>Packs a dotted quad such as "224.0.31.1" into host byte order, the form <a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c" title="IPv4 destination, host byte order.">PcapPacket::dst_addr</a> uses. </p>
 <p>Throws on anything else. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__reader_8hpp_source.html#l00032">32</a> of file <a class="el" href="pcap__reader_8hpp_source.html">pcap_reader.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__reader_8hpp_source.html#l00039">39</a> of file <a class="el" href="pcap__reader_8hpp_source.html">pcap_reader.hpp</a>.</p>
 
 </div>
 </div>
@@ -195,7 +199,7 @@ Functions</h2></td></tr>
 
 <p>The multicast groups of a pcap feed's config: for each <span class="tt">{key, line}</span> that the config names, <span class="tt">{ "address", "port" }</span> and optionally <span class="tt">"path"</span> (one capture file, used instead of the root directory's layout) or <span class="tt">"paths"</span> (several, oldest first). </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00105">105</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00109">109</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00032">slick::sim::md_feed::PcapLine::address</a>, <a class="el" href="pcap__replay__source_8hpp_source.html#l00031">slick::sim::md_feed::PcapLine::line</a>, <a class="el" href="pcap__replay__source_8hpp_source.html#l00036">slick::sim::md_feed::PcapLine::paths</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00033">slick::sim::md_feed::PcapLine::port</a>.</p>
 
@@ -227,7 +231,7 @@ Functions</h2></td></tr>
 <p>Parses a UTC "YYYY-MM-DDTHH:MM:SS[.fraction][Z]" into nanoseconds since the epoch. </p>
 <p>Throws std::runtime_error when <span class="tt">text</span> is anything else. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00038">38</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00039">39</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
 </div>
 </div>
@@ -274,9 +278,9 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The capture files of group <span class="tt">address:port</span> that can hold packets in [begin_ns, end_ns]. </p>
-<p>The recorded layout is <span class="tt">&lt;root&gt;/&lt;YYYY-MM-DD&gt;/&lt;address&gt;:&lt;port&gt;/&lt;address&gt;:&lt;port&gt;.pcap.zst</span>, one file per group per day. A day's file starts in the evening before its date, so the dates from the day before <span class="tt">begin_ns</span> to the day after <span class="tt">end_ns</span> (UTC) are all candidates. Days with no file are skipped; the packets inside a file are filtered by timestamp. </p>
+<p>The recorded layout is <span class="tt">&lt;root&gt;/&lt;YYYY-MM-DD&gt;/&lt;address&gt;:&lt;port&gt;/&lt;address&gt;:&lt;port&gt;.pcap.zst</span>, one file per group per day. A day's file starts in the evening before its date, so the dates from the day before <span class="tt">begin_ns</span> to the day after <span class="tt">end_ns</span> (UTC) are all candidates. Days with no file are skipped; the packets inside a file are filtered by timestamp. Those <span class="tt">:</span> names can't exist on Windows, where a feed must list its files (parse_pcap_lines). </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00045">45</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00046">46</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>

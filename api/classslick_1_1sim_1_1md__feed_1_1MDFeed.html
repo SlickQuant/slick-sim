@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.8.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -97,12 +97,12 @@ $(function(){initNavTree('classslick_1_1sim_1_1md__feed_1_1MDFeed.html','','clas
 <div class="dynheader">
 Inheritance diagram for slick::sim::md_feed::MDFeed:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__inherit__graph.svg" width="590" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__inherit__graph.svg" width="590" height="595"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Collaboration diagram for slick::sim::md_feed::MDFeed:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__coll__graph.svg" width="148" height="146"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__coll__graph.svg" width="148" height="167"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -110,10 +110,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5ecef6d738974c4f107369a2cd845dbc" id="r_a5ecef6d738974c4f107369a2cd845dbc"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ecef6d738974c4f107369a2cd845dbc">~MDFeed</a> ()=default</td></tr>
 <tr class="memitem:aa8dcb80243a0fe18a775438f869e9a9c" id="r_aa8dcb80243a0fe18a775438f869e9a9c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8dcb80243a0fe18a775438f869e9a9c">start</a> ()=0</td></tr>
 <tr class="memitem:abed8173927c5afd791dd41c043731509" id="r_abed8173927c5afd791dd41c043731509"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abed8173927c5afd791dd41c043731509">stop</a> ()=0</td></tr>
+<tr class="memitem:ae15d9d0f259c5ba939b12d0107b800fb" id="r_ae15d9d0f259c5ba939b12d0107b800fb"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">cli::CliEndpoint</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae15d9d0f259c5ba939b12d0107b800fb">cliEndpoint</a> () noexcept</td></tr>
+<tr class="memdesc:ae15d9d0f259c5ba939b12d0107b800fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the CLI reaches the feed's own commands, named by the feed.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00005">5</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00009">9</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5ecef6d738974c4f107369a2cd845dbc" name="a5ecef6d738974c4f107369a2cd845dbc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ecef6d738974c4f107369a2cd845dbc">&#9670;&#160;</a></span>~MDFeed()</h2>
@@ -141,6 +143,38 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae15d9d0f259c5ba939b12d0107b800fb" name="ae15d9d0f259c5ba939b12d0107b800fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae15d9d0f259c5ba939b12d0107b800fb">&#9670;&#160;</a></span>cliEndpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">cli::CliEndpoint</a> * slick::sim::md_feed::MDFeed::cliEndpoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Where the CLI reaches the feed's own commands, named by the feed. </p>
+<p>Null for a feed with none. Valid for the feed's lifetime. </p>
+
+<p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a98348e5144b874a84e9f02b4c737cfe9">slick::sim::md_feed::PcapFeedBase</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00019">19</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
+
+</div>
+</div>
 <a id="aa8dcb80243a0fe18a775438f869e9a9c" name="aa8dcb80243a0fe18a775438f869e9a9c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa8dcb80243a0fe18a775438f869e9a9c">&#9670;&#160;</a></span>start()</h2>
 

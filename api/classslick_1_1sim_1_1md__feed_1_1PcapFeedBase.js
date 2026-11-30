@@ -2,6 +2,7 @@ var classslick_1_1sim_1_1md__feed_1_1PcapFeedBase =
 [
     [ "PcapFeedBase", "classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#af795ec6849b9808f63771e85ae6f77ed", null ],
     [ "~PcapFeedBase", "classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a401ef5a160e6ff711d646c3138d5dce9", null ],
+    [ "cliEndpoint", "classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a98348e5144b874a84e9f02b4c737cfe9", null ],
     [ "control_port", "classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a7954af8e19c83af374fb6488320fbeda", null ],
     [ "describe", "classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a99388d720a55d27e862913cbc1b4bc7c", null ],
     [ "event_time_ns", "classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a231b13ad700b4f1a189cf70b712aabcd", null ],

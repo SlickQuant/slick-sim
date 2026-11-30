@@ -4,6 +4,7 @@ var hierarchy =
     [ "slick::sim::engine::ProRataMatchingEngine::Allocation", "structslick_1_1sim_1_1engine_1_1ProRataMatchingEngine_1_1Allocation.html", null ],
     [ "slick::sim::BookSnapshot", "structslick_1_1sim_1_1BookSnapshot.html", null ],
     [ "slick::sim::CancelOrderMessage", "structslick_1_1sim_1_1CancelOrderMessage.html", null ],
+    [ "slick::sim::md_feed::detail::CaptureStream", "classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html", null ],
     [ "slick::sim::cli::CliEndpoint", "classslick_1_1sim_1_1cli_1_1CliEndpoint.html", null ],
     [ "slick::sim::CliReplyMessage", "structslick_1_1sim_1_1CliReplyMessage.html", null ],
     [ "slick::sim::CliRequestMessage", "structslick_1_1sim_1_1CliRequestMessage.html", null ],

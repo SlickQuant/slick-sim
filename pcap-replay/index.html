@@ -1159,6 +1159,11 @@ one config can be flipped between live and recorded.</p>
 <td><code>cme_mdp3_pcap</code> or <code>ice_impact_pcap</code></td>
 </tr>
 <tr>
+<td><code>name</code></td>
+<td><code>&lt;address&gt;:&lt;port&gt;</code> of <code>incremental_a</code> (CME) or <code>live</code> (ICE)</td>
+<td>In logs, <code>FEED_STATUS</code> and the <a href="../cli/">CLI</a> target <code>pcap/&lt;venue&gt;/&lt;name&gt;</code>. A venue's feeds need different names: a CME feed without <code>incremental_a</code> is plain <code>cme</code>. A name over 23 characters makes the target longer than a request can carry.</td>
+</tr>
+<tr>
 <td><code>begin</code>, <code>end</code></td>
 <td>required</td>
 <td>The window, UTC ISO 8601 (<code>2026-11-06T14:00:00Z</code>, fractions allowed) or integer nanoseconds since the epoch. <code>end</code> must be after <code>begin</code>.</td>
@@ -1166,7 +1171,7 @@ one config can be flipped between live and recorded.</p>
 <tr>
 <td><code>pcap_root</code></td>
 <td>—</td>
-<td>Directory of captures. Needed unless every group names its own file.</td>
+<td>Directory holding the <code>&lt;YYYY-MM-DD&gt;/&lt;address&gt;:&lt;port&gt;/</code> tree, used by the groups that don't name their own file. On Windows every group must name its files: those directory names can't exist there.</td>
 </tr>
 <tr>
 <td><code>speed</code></td>
@@ -1203,10 +1208,12 @@ the groups the sim itself publishes on, since it reads files, not the network.</
 its date. The dates from the day before <code>begin</code> to the day after <code>end</code> are candidates. The sim reads
 each candidate's first packet and skips the files a later file already covers, so a window late in the
 day does not decompress yesterday's capture. Days overlap, and the overlap is replayed once.</p>
-<p><code>pcap_reader.hpp</code> reads classic pcap (micro- or nanosecond) and pcapng, over Ethernet (802.1Q tags are
-understood) or raw IP, and keeps only whole IPv4 UDP datagrams, so IGMP and fragments in a capture are
-skipped. Compressed files are streamed through an external <code>zstd -dc</code> or <code>gzip -dc</code>, which must be on
-<code>PATH</code>.</p>
+<p>A Windows file name can't hold a <code>:</code>, so this layout can't exist there. Each group names its files
+with <code>path</code> or <code>paths</code>; the config is refused otherwise.</p>
+<p><code>pcap_reader.hpp</code> reads classic pcap (micro- or nanosecond, either byte order) and pcapng itself, over
+Ethernet (802.1Q tags are understood) or raw IP, and keeps only whole IPv4 UDP datagrams, so IGMP and
+fragments in a capture are skipped. <code>.zst</code> and <code>.gz</code> files are decompressed in the sim with libzstd and
+zlib; without those two libraries a build leaves pcap replay out.</p>
 <p>Finding the groups of a channel is up to you. On CME, in the <code>tradedaily</code> captures we have seen that
 channel 310's incremental feed A is <code>224.0.31.1:14310</code>, its <strong>MBP</strong> snapshot is <code>224.0.31.22:14310</code>,
 and its <strong>MBO</strong> snapshot, the one this feed needs, is <code>233.72.75.1:23310</code> (templates 52 and 53). The
@@ -1312,6 +1319,9 @@ change, and about once a second while the feed is <code>LOADING</code>, <code>SY
 it and starts when it gets there. It is ignored once the replay has started, and in <code>FINISHED</code> or
 <code>ERROR</code>, where the status already says why nothing will come. The replay is shared: the first <code>START</code>
 from any client begins it for every client. Any other message disconnects the client.</p>
+<p><strong>From the <a href="../cli/">CLI</a>.</strong> <code>tools/slick_sim_cli.py replay</code> does the same for every loaded feed at once,
+so nobody has to connect to each control port, and <code>status</code> reports each feed's state. A feed is the
+target <code>pcap/&lt;venue&gt;/&lt;feed&gt;</code>, so <code>pcap/cme replay</code> starts only the CME ones.</p>
 <p><strong>What <code>START</code> changes.</strong> Until it arrives the publisher holds back market data on the multicast
 groups. The venue may still send its static traffic, such as instrument definitions or a channel reset.
 The book and the publisher's own state for every instrument stay current regardless, so when the gate

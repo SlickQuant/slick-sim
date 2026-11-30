@@ -8,6 +8,7 @@ var classslick_1_1sim_1_1exch_1_1Exchange =
     [ "cliEndpoints", "classslick_1_1sim_1_1exch_1_1Exchange.html#ae2b148fe5c36fc8c7ae29e4e1292118d", null ],
     [ "clientIdFor", "classslick_1_1sim_1_1exch_1_1Exchange.html#aa8c35237fb44e488777b7756a7214d0b", null ],
     [ "configureMatching", "classslick_1_1sim_1_1exch_1_1Exchange.html#a339905a87d6f49bc24851664e81ba836", null ],
+    [ "feedCliEndpoints", "classslick_1_1sim_1_1exch_1_1Exchange.html#af3f1d39b94b06a11b57a6ecb1c457669", null ],
     [ "flushMarketDataCaches", "classslick_1_1sim_1_1exch_1_1Exchange.html#a24a008adaa4f3b989857fd5a03b92a72", null ],
     [ "flushMarketEvents", "classslick_1_1sim_1_1exch_1_1Exchange.html#aad299548bd3bfbf3157dd1c178fc4d7e", null ],
     [ "handleCancelOrderRequest", "classslick_1_1sim_1_1exch_1_1Exchange.html#aa6f1915b9c5f3edfaf6b22693e7b9223", null ],

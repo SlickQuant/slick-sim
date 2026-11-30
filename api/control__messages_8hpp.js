@@ -11,7 +11,9 @@ var control__messages_8hpp =
       [ "slick::sim::CliCommandType::SHUTDOWN", "namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2ab9984206799a7f9fe4bd1b6c18db8112", null ],
       [ "slick::sim::CliCommandType::REJECT_LOGON", "namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a0989b271f0bbc39b94ae01eeea700a5c", null ],
       [ "slick::sim::CliCommandType::REJECT_NEW_ORDERS", "namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a6e6d3a3ce01f2a7d05d0e1c11f83ba5f", null ],
-      [ "slick::sim::CliCommandType::LIST_REJECTS", "namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a58d45be3f3d555d48b7ccc88158536cf", null ]
+      [ "slick::sim::CliCommandType::LIST_REJECTS", "namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a58d45be3f3d555d48b7ccc88158536cf", null ],
+      [ "slick::sim::CliCommandType::START_REPLAY", "namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a2a6f124460559f9e18427b3aa5109d37", null ],
+      [ "slick::sim::CliCommandType::PCAP_STATUS", "namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2aa5c59ee5bff2704c21ac7100df0f7630", null ]
     ] ],
     [ "slick::sim::CliStatus", "namespaceslick_1_1sim.html#ae9032b4504f4da6b281e59c8dda15bb1", [
       [ "slick::sim::CliStatus::OK", "namespaceslick_1_1sim.html#ae9032b4504f4da6b281e59c8dda15bb1ae0aa021e21dddbd6d8cecec71e9cf564", null ],

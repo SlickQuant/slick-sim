@@ -56,7 +56,6 @@ var NAVTREE =
       [ "File Members", "globals.html", [
         [ "All", "globals.html", null ],
         [ "Functions", "globals_func.html", null ],
-        [ "Variables", "globals_vars.html", null ],
         [ "Typedefs", "globals_type.html", null ],
         [ "Macros", "globals_defs.html", null ]
       ] ]
@@ -68,15 +67,15 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html#a8da2a20b6d80b543ca9112b6f28a5f13",
-"classslick_1_1sim_1_1md__feed_1_1HyperliquidLiveWSFeed.html#af9489615ce3d0a58017af3c2b0377891",
-"classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html#aa6825097626d6665fc0e709d32339dff",
-"classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html#a61df67003246adf7311d24ae74ef65aa",
-"functions_vars_m.html",
-"namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8aa5daf7f2ebbba4975d61dab1c40188c7",
-"structslick_1_1sim_1_1AddOrderMessage.html#a7ff458a8a370cedd2719d6789ff9fd59",
-"structslick_1_1sim_1_1Order.html#a5ea7a6ec13d91272687effcf71f76a15",
-"structslick_1_1sim_1_1engine_1_1detail_1_1MatchContext.html#a93f28e8d132785f14d5fa3bfee1fb24e",
-"structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html"
+"classslick_1_1sim_1_1md__feed_1_1HyperliquidLiveWSFeed.html#ad64cccc8340ed4bec1233e7374febd26",
+"classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html#a100ac21165f97e9b3ac2c68026accc6c",
+"classslick_1_1sim_1_1order__gateway_1_1RetransmitRing.html#ac74853e930a5095df9237475bd91c224",
+"functions_n.html",
+"namespaceslick_1_1sim.html#a803d0095c5e6453f6609fb091f8b5562a115091447923528df56918f88c6f39c0",
+"price_8hpp.html",
+"structslick_1_1sim_1_1Order.html#a0968ac45299d875703dd16e5728b6abd",
+"structslick_1_1sim_1_1engine_1_1ProRataConfig.html#a60c3fb04777aedbd7f2a1f1d9942e5cb",
+"structslick_1_1sim_1_1md__publisher_1_1PerSocketData.html#a8db83b2774d5ac2fad4f977b7ba6a0fa"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

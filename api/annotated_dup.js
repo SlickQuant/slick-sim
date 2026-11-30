@@ -39,6 +39,9 @@ var annotated_dup =
           [ "ProRataMatchingEngine", "classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html", "classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine" ]
         ] ],
         [ "md_feed", "namespaceslick_1_1sim_1_1md__feed.html", [
+          [ "detail", "namespaceslick_1_1sim_1_1md__feed_1_1detail.html", [
+            [ "CaptureStream", "classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html", "classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream" ]
+          ] ],
           [ "MDFeed", "classslick_1_1sim_1_1md__feed_1_1MDFeed.html", "classslick_1_1sim_1_1md__feed_1_1MDFeed" ],
           [ "packet_feed_traits", "structslick_1_1sim_1_1md__feed_1_1packet__feed__traits.html", "structslick_1_1sim_1_1md__feed_1_1packet__feed__traits" ],
           [ "MulticastPacketFeed", "classslick_1_1sim_1_1md__feed_1_1MulticastPacketFeed.html", "classslick_1_1sim_1_1md__feed_1_1MulticastPacketFeed" ],

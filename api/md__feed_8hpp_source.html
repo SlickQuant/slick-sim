@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.8.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -94,28 +94,37 @@ $(function(){initNavTree('md__feed_8hpp_source.html','',''); });
 <div class="contents">
 <a href="md__feed_8hpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="foldopen" id="foldopen00003" data-start="{" data-end="}">
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed.html">    3</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a> {</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="foldopen" id="foldopen00005" data-start="{" data-end="};">
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html">    5</a></span><span class="keyword">class </span><a class="code hl_class" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html">MDFeed</a></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>{</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#a5ecef6d738974c4f107369a2cd845dbc">    8</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#a5ecef6d738974c4f107369a2cd845dbc">~MDFeed</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#aa8dcb80243a0fe18a775438f869e9a9c">   10</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#aa8dcb80243a0fe18a775438f869e9a9c">start</a>() = 0;</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#abed8173927c5afd791dd41c043731509">   11</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#abed8173927c5afd791dd41c043731509">stop</a>() = 0;</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>};</div>
-</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceslick_1_1sim_1_1cli.html">slick::sim::cli</a> {</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">class </span><a class="code hl_class" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">CliEndpoint</a>;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>}</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="namespaceslick_1_1sim_1_1md__feed.html">    7</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="};">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html">    9</a></span><span class="keyword">class </span><a class="code hl_class" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html">MDFeed</a></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>{</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#a5ecef6d738974c4f107369a2cd845dbc">   12</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#a5ecef6d738974c4f107369a2cd845dbc">~MDFeed</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>}   <span class="comment">// end namespace slick::sim::md_feed</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#aa8dcb80243a0fe18a775438f869e9a9c">   14</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#aa8dcb80243a0fe18a775438f869e9a9c">start</a>() = 0;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#abed8173927c5afd791dd41c043731509">   15</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#abed8173927c5afd791dd41c043731509">stop</a>() = 0;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#ae15d9d0f259c5ba939b12d0107b800fb">   19</a></span>    <span class="keyword">virtual</span> <a class="code hl_class" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">cli::CliEndpoint</a> *<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#ae15d9d0f259c5ba939b12d0107b800fb">cliEndpoint</a>() noexcept { <span class="keywordflow">return</span> <span class="keyword">nullptr</span>; }</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>};</div>
 </div>
-<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1MDFeed_html"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html">slick::sim::md_feed::MDFeed</a></div><div class="ttdef"><b>Definition</b> <a href="#l00005">md_feed.hpp:6</a></div></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}   <span class="comment">// end namespace slick::sim::md_feed</span></div>
+</div>
+<div class="ttc" id="aclassslick_1_1sim_1_1cli_1_1CliEndpoint_html"><div class="ttname"><a href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">slick::sim::cli::CliEndpoint</a></div><div class="ttdoc">Where the CLI server&#39;s commands reach a thread that owns some state (the main thread,...</div><div class="ttdef"><b>Definition</b> <a href="cli__endpoint_8hpp_source.html#l00062">cli_endpoint.hpp:62</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1MDFeed_html"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html">slick::sim::md_feed::MDFeed</a></div><div class="ttdef"><b>Definition</b> <a href="#l00009">md_feed.hpp:10</a></div></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1MDFeed_html_a5ecef6d738974c4f107369a2cd845dbc"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#a5ecef6d738974c4f107369a2cd845dbc">slick::sim::md_feed::MDFeed::~MDFeed</a></div><div class="ttdeci">virtual ~MDFeed()=default</div></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1MDFeed_html_aa8dcb80243a0fe18a775438f869e9a9c"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#aa8dcb80243a0fe18a775438f869e9a9c">slick::sim::md_feed::MDFeed::start</a></div><div class="ttdeci">virtual void start()=0</div></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1MDFeed_html_abed8173927c5afd791dd41c043731509"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#abed8173927c5afd791dd41c043731509">slick::sim::md_feed::MDFeed::stop</a></div><div class="ttdeci">virtual void stop()=0</div></div>
-<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a></div><div class="ttdef"><b>Definition</b> <a href="#l00003">md_feed.hpp:3</a></div></div>
+<div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1MDFeed_html_ae15d9d0f259c5ba939b12d0107b800fb"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#ae15d9d0f259c5ba939b12d0107b800fb">slick::sim::md_feed::MDFeed::cliEndpoint</a></div><div class="ttdeci">virtual cli::CliEndpoint * cliEndpoint() noexcept</div><div class="ttdoc">Where the CLI reaches the feed&#39;s own commands, named by the feed.</div><div class="ttdef"><b>Definition</b> <a href="#l00019">md_feed.hpp:19</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1cli_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1cli.html">slick::sim::cli</a></div><div class="ttdoc">The CLI commands that switch a gateway&#39;s business rejects per ID: REJECT_LOGON, REJECT_NEW_ORDERS and...</div><div class="ttdef"><b>Definition</b> <a href="cli__endpoint_8hpp_source.html#l00011">cli_endpoint.hpp:11</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1md__feed_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a></div><div class="ttdef"><b>Definition</b> <a href="#l00007">md_feed.hpp:7</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

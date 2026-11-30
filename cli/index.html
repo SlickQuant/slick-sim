@@ -1053,8 +1053,9 @@
 <h1 id="cli">CLI<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h1>
 <p>A command port for changing a running simulator. A small TCP server on its own thread takes each
 command and hands it over a lock-free queue to the thread that owns what it changes: the main thread
-for <code>sim</code> commands, and a venue's order gateway threads for that venue's, so the matching loop never
-handles a command.</p>
+for <code>sim</code> commands, a venue's order gateway threads for that venue's, and each pcap feed's control
+channel thread for <code>pcap</code>. So the matching loop sees a command only when a pcap feed's control channel
+failed to start.</p>
 <h2 id="config">Config<a class="headerlink" href="#config" title="Permanent link">&para;</a></h2>
 <p>A top-level <code>cli</code> block turns it on:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">"cli"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">17400</span><span class="w"> </span><span class="p">}</span>
@@ -1100,9 +1101,12 @@ a build with <code>SLICK_SIM_ENABLE_TCP_GATEWAY</code> (the default); without on
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>cme<span class="w"> </span>rejects
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>sim<span class="w"> </span>log-level<span class="w"> </span>debug
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>sim<span class="w"> </span>shutdown
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w">            </span><span class="c1"># a prompt taking the same commands</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>replay<span class="w">     </span><span class="c1"># every loaded pcap feed; same as `pcap replay`</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>pcap/cme<span class="w"> </span>status
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w">            </span><span class="c1"># a prompt taking the same commands</span>
 </code></pre></div>
-<p>Each ID goes as a request of its own. The exit code is 1 if any reply failed.</p>
+<p>Each ID goes as a request of its own. <code>replay</code> and <code>status</code> without a target go to <code>pcap</code>. The exit
+code is 1 if any reply failed.</p>
 <h2 id="targets">Targets<a class="headerlink" href="#targets" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1123,6 +1127,10 @@ a build with <code>SLICK_SIM_ENABLE_TCP_GATEWAY</code> (the default); without on
 <tr>
 <td><code>&lt;venue&gt;/&lt;instance&gt;[/...]</code></td>
 <td>What is under that path: <code>cme/&lt;segment&gt;</code>, <code>ice/&lt;silo&gt;</code>, <code>ice/&lt;silo&gt;/bgw0</code></td>
+</tr>
+<tr>
+<td><code>pcap</code></td>
+<td>Every loaded pcap feed. <code>pcap/&lt;venue&gt;</code>, lowercase (<code>pcap/cme</code>), is that venue's; <code>pcap/&lt;venue&gt;/&lt;feed&gt;</code> is one feed, by its <a href="../pcap-replay/#configuration"><code>name</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1164,10 +1172,21 @@ once, a line per endpoint, and fails if any of them failed.</p>
 <td><code>sim</code></td>
 <td>Stops the simulator, as Ctrl+C does.</td>
 </tr>
+<tr>
+<td><code>replay</code></td>
+<td><code>pcap</code></td>
+<td>Starts each feed's replay, as a control-channel <code>START</code> does: now at <code>READY</code>, or once it gets there. A feed already replaying or finished says so and is OK. One in <code>ERROR</code> fails.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>pcap</code></td>
+<td>Each feed's state, progress, capture time, window and speed, and the reason in <code>ERROR</code>. Answers OK even for a feed in <code>ERROR</code>; <code>replay</code> is what fails there.</td>
+</tr>
 </tbody>
 </table>
-<p>The CME and ICE commands need slick-sim-cme or slick-sim-ice 0.5.0 or later built in. Without a venue
-that serves them, there are only <code>targets</code>, <code>log-level</code> and <code>shutdown</code>.</p>
+<p>The CME and ICE commands need slick-sim-cme or slick-sim-ice 0.5.0 or later built in. <code>pcap</code> needs a
+pcap feed configured. Without a venue that serves them, there are only <code>targets</code>, <code>log-level</code> and
+<code>shutdown</code>.</p>
 <p>IDs are <code>FIRM:SESSION</code> for CME and the gateway ID for ICE. Both lists start from the venue's
 <code>reject_logon</code> and <code>reject_new_orders</code> config. Changes aren't saved, so a restart goes back to the
 config.</p>
@@ -1218,7 +1237,7 @@ config.</p>
 <tr>
 <td><code>command</code></td>
 <td>u8</td>
-<td>1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects</td>
+<td>1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status</td>
 </tr>
 <tr>
 <td><code>flag</code></td>
@@ -1250,7 +1269,10 @@ more until it answers.</p>
 <p>A venue returns its endpoints from <code>Exchange::cliEndpoints()</code> (<code>cli/cli_endpoint.hpp</code>), names each one
 <code>&lt;venue&gt;/&lt;instance&gt;[/...]</code>, and has the thread that owns the state call <code>CliEndpoint::serve()</code> from its
 loop. CME and ICE do it in their gateways' <code>on_poll()</code>, with <code>cli::serve_rejects</code>
-(<code>cli/reject_commands.hpp</code>). New command codes go at the end of <code>CliCommandType</code>.</p>
+(<code>cli/reject_commands.hpp</code>). A feed returns its endpoint from <code>MDFeed::cliEndpoint()</code>; <code>PcapFeedBase</code>
+serves its own on the control channel's thread, or from <code>poll()</code> if that channel failed to start. A new
+command code goes at the end of <code>CliCommandType</code> with a name in its <code>to_string()</code>; without one, the
+server refuses it as unknown.</p>
 
 
 

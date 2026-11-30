@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.8.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -109,6 +109,10 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a7f8a11d41533751d86043c3387924bdf" id="r_a7f8a11d41533751d86043c3387924bdf"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f8a11d41533751d86043c3387924bdf">instance_path</a> (std::string_view venue, std::string_view instance)</td></tr>
 <tr class="memdesc:a7f8a11d41533751d86043c3387924bdf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">&lt;venue&gt;/&lt;instance&gt;</span>, or <span class="tt">&lt;venue&gt;</span> alone for the one instance of a venue configured without a list of them, which <a class="el" href="namespaceslick_1_1sim_1_1exch.html#a4beedf3404a7bbaeb43a742c82c208c1" title="Expands a venue&#39;s config entry into one config per instance listed under list_key.">exch::expand_instances</a> names after the venue.  <br /></td></tr>
+<tr class="memitem:a64f3e60424402492ad87b925c3c5e92b" id="r_a64f3e60424402492ad87b925c3c5e92b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64f3e60424402492ad87b925c3c5e92b">pcap_feed_path</a> (std::string_view venue, std::string_view feed)</td></tr>
+<tr class="memdesc:a64f3e60424402492ad87b925c3c5e92b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">pcap/&lt;venue&gt;/&lt;feed&gt;</span>, the venue lowercased (<span class="tt"><a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04add68a698c3a2460fa94aa5afdabad041">CME</a></span> -&gt; <span class="tt">cme</span>).  <br /></td></tr>
+<tr class="memitem:a5f7bd601cdecce1aee23e8c0575c40b1" id="r_a5f7bd601cdecce1aee23e8c0575c40b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f7bd601cdecce1aee23e8c0575c40b1">refuse_unserved</a> (const <a class="el" href="structslick_1_1sim_1_1cli_1_1Command.html">Command</a> &amp;command, std::string &amp;out)</td></tr>
+<tr class="memdesc:a5f7bd601cdecce1aee23e8c0575c40b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">A handler's answer to a command it doesn't serve: says so in <span class="tt">out</span>, false.  <br /></td></tr>
 <tr class="memitem:ace76e40106646968fa51a576f4ea5c54" id="r_ace76e40106646968fa51a576f4ea5c54"><td class="memTemplParams" colspan="2">template&lt;typename Set&gt; </td></tr>
 <tr class="memitem:ace76e40106646968fa51a576f4ea5c54 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace76e40106646968fa51a576f4ea5c54">toggle_id</a> (Set &amp;ids, const <a class="el" href="structslick_1_1sim_1_1cli_1_1Command.html">Command</a> &amp;command, std::string &amp;out)</td></tr>
 <tr class="memdesc:ace76e40106646968fa51a576f4ea5c54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the command's ID to <span class="tt">ids</span> (flag 1) or removes it (flag 0), and says so in <span class="tt">out</span>.  <br /></td></tr>
@@ -190,6 +194,77 @@ template&lt;typename Set&gt; </div>
 
 </div>
 </div>
+<a id="a64f3e60424402492ad87b925c3c5e92b" name="a64f3e60424402492ad87b925c3c5e92b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64f3e60424402492ad87b925c3c5e92b">&#9670;&#160;</a></span>pcap_feed_path()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string slick::sim::cli::pcap_feed_path </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>venue</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>feed</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">pcap/&lt;venue&gt;/&lt;feed&gt;</span>, the venue lowercased (<span class="tt"><a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04add68a698c3a2460fa94aa5afdabad041">CME</a></span> -&gt; <span class="tt">cme</span>). </p>
+<p>Every pcap feed is under <span class="tt">pcap</span>, so a venue's own targets still reach only its gateways. </p>
+
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00026">26</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a5f7bd601cdecce1aee23e8c0575c40b1" name="a5f7bd601cdecce1aee23e8c0575c40b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f7bd601cdecce1aee23e8c0575c40b1">&#9670;&#160;</a></span>refuse_unserved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool slick::sim::cli::refuse_unserved </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structslick_1_1sim_1_1cli_1_1Command.html">Command</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>command</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A handler's answer to a command it doesn't serve: says so in <span class="tt">out</span>, false. </p>
+
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00047">47</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00039">slick::sim::cli::Command::command</a>, and <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="reject__commands_8hpp_source.html#l00060">serve_rejects()</a>.</p>
+
+</div>
+</div>
 <a id="a9c2b6e3316503741726588397cfad3a0" name="a9c2b6e3316503741726588397cfad3a0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9c2b6e3316503741726588397cfad3a0">&#9670;&#160;</a></span>serve_rejects()</h2>
 
@@ -231,7 +306,7 @@ template&lt;typename Set, typename OnNewOrders&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="reject__commands_8hpp_source.html#l00060">60</a> of file <a class="el" href="reject__commands_8hpp_source.html">reject_commands.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00031">slick::sim::cli::Command::arg_view()</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00027">slick::sim::cli::Command::command</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00028">slick::sim::cli::Command::flag</a>, <a class="el" href="reject__commands_8hpp_source.html#l00041">list_ids()</a>, <a class="el" href="control__messages_8hpp_source.html#l00051">slick::sim::LIST_REJECTS</a>, <a class="el" href="control__messages_8hpp_source.html#l00049">slick::sim::REJECT_LOGON</a>, <a class="el" href="control__messages_8hpp_source.html#l00050">slick::sim::REJECT_NEW_ORDERS</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, and <a class="el" href="reject__commands_8hpp_source.html#l00018">toggle_id()</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00043">slick::sim::cli::Command::arg_view()</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00039">slick::sim::cli::Command::command</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00040">slick::sim::cli::Command::flag</a>, <a class="el" href="reject__commands_8hpp_source.html#l00041">list_ids()</a>, <a class="el" href="control__messages_8hpp_source.html#l00051">slick::sim::LIST_REJECTS</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00047">refuse_unserved()</a>, <a class="el" href="control__messages_8hpp_source.html#l00049">slick::sim::REJECT_LOGON</a>, <a class="el" href="control__messages_8hpp_source.html#l00050">slick::sim::REJECT_NEW_ORDERS</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, and <a class="el" href="reject__commands_8hpp_source.html#l00018">toggle_id()</a>.</p>
 
 </div>
 </div>
@@ -266,7 +341,7 @@ template&lt;typename Set&gt; </div>
 
 <p class="definition">Definition at line <a class="el" href="reject__commands_8hpp_source.html#l00018">18</a> of file <a class="el" href="reject__commands_8hpp_source.html">reject_commands.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00031">slick::sim::cli::Command::arg_view()</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00027">slick::sim::cli::Command::command</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00028">slick::sim::cli::Command::flag</a>, and <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00043">slick::sim::cli::Command::arg_view()</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00039">slick::sim::cli::Command::command</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00040">slick::sim::cli::Command::flag</a>, and <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="reject__commands_8hpp_source.html#l00060">serve_rejects()</a>.</p>
 

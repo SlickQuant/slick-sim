@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.8.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -92,17 +92,21 @@ $(function(){initNavTree('pcap__reader_8hpp.html','',''); });
   <div class="headertitle"><div class="title">pcap_reader.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;pcap/pcap.h&gt;</code><br />
-<code>#include &lt;fcntl.h&gt;</code><br />
-<code>#include &lt;spawn.h&gt;</code><br />
-<code>#include &lt;sys/wait.h&gt;</code><br />
-<code>#include &lt;unistd.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;zlib.h&gt;</code><br />
+<code>#include &lt;zstd.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;bit&gt;</code><br />
+<code>#include &lt;cerrno&gt;</code><br />
+<code>#include &lt;charconv&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;cstdio&gt;</code><br />
 <code>#include &lt;cstring&gt;</code><br />
 <code>#include &lt;format&gt;</code><br />
+<code>#include &lt;new&gt;</code><br />
 <code>#include &lt;stdexcept&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;system_error&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for pcap_reader.hpp:</div>
@@ -121,6 +125,8 @@ This graph shows which files directly or indirectly include this file:</div>
 Classes</h2></td></tr>
 <tr class="memitem:slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3APcapPacket" id="r_slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3APcapPacket"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html">slick::sim::md_feed::PcapPacket</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One UDP datagram read from a capture.  <a href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#details">More...</a><br /></td></tr>
+<tr class="memitem:slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3Adetail_3A_3ACaptureStream" id="r_slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3Adetail_3A_3ACaptureStream"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html">slick::sim::md_feed::detail::CaptureStream</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A capture file's bytes: as stored, or decompressed on the fly from <span class="tt">.zst</span> (zstd) or <span class="tt">.gz</span> (gzip, members back to back included).  <a href="classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#details">More...</a><br /></td></tr>
 <tr class="memitem:slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3APcapReader" id="r_slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3APcapReader"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html">slick::sim::md_feed::PcapReader</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads UDP payloads, in capture order, out of one pcap or pcapng file.  <a href="classslick_1_1sim_1_1md__feed_1_1PcapReader.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -129,39 +135,19 @@ Namespaces</h2></td></tr>
 <tr class="memitem:slick" id="r_slick"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick.html">slick</a></td></tr>
 <tr class="memitem:slick_3A_3Asim" id="r_slick_3A_3Asim"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim.html">slick::sim</a></td></tr>
 <tr class="memitem:slick_3A_3Asim_3A_3Amd_5Ffeed" id="r_slick_3A_3Asim_3A_3Amd_5Ffeed"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a></td></tr>
+<tr class="memitem:slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3Adetail" id="r_slick_3A_3Asim_3A_3Amd_5Ffeed_3A_3Adetail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html">slick::sim::md_feed::detail</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:acd933d2c94703a30d78b87d656962a7d" id="r_acd933d2c94703a30d78b87d656962a7d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d">slick::sim::md_feed::parse_ipv4</a> (const std::string &amp;text)</td></tr>
 <tr class="memdesc:acd933d2c94703a30d78b87d656962a7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packs a dotted quad such as "224.0.31.1" into host byte order, the form <a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c" title="IPv4 destination, host byte order.">PcapPacket::dst_addr</a> uses.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:aa006daaf11f1e2e45a6ababaf463212b" id="r_aa006daaf11f1e2e45a6ababaf463212b"><td class="memItemLeft" align="right" valign="top">char **&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa006daaf11f1e2e45a6ababaf463212b">environ</a></td></tr>
+<tr class="memitem:aacbc36a901fcca09fd42a92bb0fbd19b" id="r_aacbc36a901fcca09fd42a92bb0fbd19b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#aacbc36a901fcca09fd42a92bb0fbd19b">slick::sim::md_feed::detail::has_suffix</a> (std::string_view path, std::string_view suffix) noexcept</td></tr>
+<tr class="memdesc:aacbc36a901fcca09fd42a92bb0fbd19b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">path</span> ends in the lowercase <span class="tt">suffix</span>, in any case: <span class="tt">a.PCAP.ZST</span> is zstd too.  <br /></td></tr>
+<tr class="memitem:af77d7041728cc3289ef705499e25271e" id="r_af77d7041728cc3289ef705499e25271e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#af77d7041728cc3289ef705499e25271e">slick::sim::md_feed::detail::errno_text</a> (int error)</td></tr>
+<tr class="memdesc:af77d7041728cc3289ef705499e25271e"><td class="mdescLeft">&#160;</td><td class="mdescRight">errno's text, without strerror's thread-safety warning on MSVC.  <br /></td></tr>
+<tr class="memitem:a28ae56626796b60e0ed317f8f489551f" id="r_a28ae56626796b60e0ed317f8f489551f"><td class="memItemLeft" align="right" valign="top">std::FILE *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed_1_1detail.html#a28ae56626796b60e0ed317f8f489551f">slick::sim::md_feed::detail::open_shared</a> (const std::string &amp;path)</td></tr>
+<tr class="memdesc:a28ae56626796b60e0ed317f8f489551f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens for reading, shared: two readers may hold one capture (fopen_s would lock it).  <br /></td></tr>
 </table>
-<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="aa006daaf11f1e2e45a6ababaf463212b" name="aa006daaf11f1e2e45a6ababaf463212b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa006daaf11f1e2e45a6ababaf463212b">&#9670;&#160;</a></span>environ</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">char** environ</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

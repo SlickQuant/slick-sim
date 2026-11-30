@@ -1580,7 +1580,7 @@ This path needs no locking.</p>
 <tr>
 <td><code>CliServer</code></td>
 <td>Its own slick-socket thread</td>
-<td>Passes each <a href="../cli/">CLI</a> command through a <code>CliEndpoint</code>'s lock-free queues to the thread that owns what it changes: the main thread for <code>sim</code>, a venue's gateway threads for its own</td>
+<td>Passes each <a href="../cli/">CLI</a> command through a <code>CliEndpoint</code>'s lock-free queues to the thread that owns what it changes: the main thread for <code>sim</code>, a venue's gateway threads for its own, a pcap feed's control channel thread for <code>pcap</code>, or the exchange thread when that channel never started</td>
 </tr>
 </tbody>
 </table>
