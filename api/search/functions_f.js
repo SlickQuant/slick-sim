@@ -32,7 +32,7 @@ var searchData=
   ['publish_5fmarket_5fdata_5fupdate_29',['publish_market_data_update',['../classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html#a5673cdef6d5585f66ff9db4e8f4daf5c',1,'slick::sim::md_publisher::WebsocketMarketDataPublisher']]],
   ['publish_5fprocessing_30',['publish_processing',['../classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html#af1d0e983ab1905a58d18ed4fabaf8c88',1,'slick::sim::md_publisher::WebsocketMarketDataPublisher']]],
   ['publish_5frequest_31',['publish_request',['../classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html#aca52d0fd2c84a621d03c53589da69b4a',1,'slick::sim::order_gateway::TcpOrderGateway']]],
-  ['publish_5fstatus_32',['publish_status',['../classslick_1_1sim_1_1md__feed_1_1PcapControlServer.html#a4841af26dc286c340e243699ba198503',1,'slick::sim::md_feed::PcapControlServer']]],
+  ['publish_5fstatus_32',['publish_status',['../classslick_1_1sim_1_1md__feed_1_1PcapControlServer.html#a22a3968147a291ac8fb0c5f444e6a8f0',1,'slick::sim::md_feed::PcapControlServer']]],
   ['publishing_33',['publishing',['../classslick_1_1sim_1_1md__feed_1_1ReplayGateView.html#a349831fadd00b7db549f6aacaa8438eb',1,'slick::sim::md_feed::ReplayGateView']]],
   ['publishlevelupdate_34',['publishLevelUpdate',['../classslick_1_1sim_1_1exch_1_1Exchange.html#a90d53d2814d4e2f2a77ca28ef2249218',1,'slick::sim::exch::Exchange']]],
   ['publishmdbookupdate_35',['publishMDBookUpdate',['../classslick_1_1sim_1_1exch_1_1Exchange.html#a441b828e07136f92897d64a02ab3d506',1,'slick::sim::exch::Exchange']]],

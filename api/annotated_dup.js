@@ -10,6 +10,7 @@ var annotated_dup =
         [ "exch", "namespaceslick_1_1sim_1_1exch.html", [
           [ "Exchange", "classslick_1_1sim_1_1exch_1_1Exchange.html", "classslick_1_1sim_1_1exch_1_1Exchange" ],
           [ "ExchangeRegistry", "classslick_1_1sim_1_1exch_1_1ExchangeRegistry.html", "classslick_1_1sim_1_1exch_1_1ExchangeRegistry" ],
+          [ "FeedInfo", "structslick_1_1sim_1_1exch_1_1FeedInfo.html", "structslick_1_1sim_1_1exch_1_1FeedInfo" ],
           [ "MarketOrderEvent", "structslick_1_1sim_1_1exch_1_1MarketOrderEvent.html", "structslick_1_1sim_1_1exch_1_1MarketOrderEvent" ],
           [ "MarketTradeEvent", "structslick_1_1sim_1_1exch_1_1MarketTradeEvent.html", "structslick_1_1sim_1_1exch_1_1MarketTradeEvent" ],
           [ "OrderBookObserver", "structslick_1_1sim_1_1exch_1_1OrderBookObserver.html", "structslick_1_1sim_1_1exch_1_1OrderBookObserver" ],

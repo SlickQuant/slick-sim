@@ -1543,6 +1543,9 @@ orders.</p>
 <a href="../architecture/#self-contained-a-conventional-exchange-simulator">self-contained</a>, matching clients
 against each other. Gate the feed-specific paths on a <code>use_live_feed_</code>-style flag the way both
 existing adapters do, so the same adapter serves both modes.</p>
+<p>The CLI lists a venue's feeds from <code>Exchange::enabledFeeds()</code>: those in <code>md_feed_</code> and <code>md_feeds_</code>
+once it is constructed, each live unless it overrides <code>feedKind()</code>. Override <code>enabledFeeds()</code> if the
+feeds are created later, as Coinbase does, and <code>feedName()</code> when one exchange has several.</p>
 <p>A <strong>historical replay</strong> feed implements this same interface — <code>start()</code> begins replaying recorded
 data and <code>stop()</code> halts it — and drives the book through exactly the same phantom-order calls
 described below. Nothing downstream needs to know the data is not live. CME and ICE have one, which

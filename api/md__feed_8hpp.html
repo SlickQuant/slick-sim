@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -92,10 +92,17 @@ $(function(){initNavTree('md__feed_8hpp.html','',''); });
   <div class="headertitle"><div class="title">md_feed.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><div class="dynheader">
+<div class="textblock"><code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include dependency graph for md_feed.hpp:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="md__feed_8hpp__incl.svg" width="179" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="md__feed_8hpp__dep__incl.svg" width="100%" height="563"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="md__feed_8hpp__dep__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="md__feed_8hpp_source.html">Go to the source code of this file.</a></p>
@@ -111,6 +118,18 @@ Namespaces</h2></td></tr>
 <tr class="memitem:slick_3A_3Asim_3A_3Acli" id="r_slick_3A_3Asim_3A_3Acli"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html">slick::sim::cli</a></td></tr>
 <tr class="memdesc:namespaceslick_1_1sim_1_1cli"><td class="mdescLeft">&#160;</td><td class="mdescRight">The CLI commands that switch a gateway's business rejects per ID: REJECT_LOGON, REJECT_NEW_ORDERS and LIST_REJECTS. <br /></td></tr>
 <tr class="memitem:slick_3A_3Asim_3A_3Amd_5Ffeed" id="r_slick_3A_3Asim_3A_3Amd_5Ffeed"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed.html">slick::sim::md_feed</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:afdb5bfe1ae8023d40caf48ad424345d1" id="r_afdb5bfe1ae8023d40caf48ad424345d1"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1">slick::sim::md_feed::FeedKind</a> : uint8_t { <a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1af35d25277cc50c27cf7b5d69181dd381">slick::sim::md_feed::LIVE</a>
+, <a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1ab78ade359b909dfbcece479f0ca495b8">slick::sim::md_feed::PCAP</a>
+ }</td></tr>
+<tr class="memdesc:afdb5bfe1ae8023d40caf48ad424345d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where a feed's market data comes from.  <a href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a93bb67d0b819ae74cf3ea71e9f06f50d" id="r_a93bb67d0b819ae74cf3ea71e9f06f50d"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#a93bb67d0b819ae74cf3ea71e9f06f50d">slick::sim::md_feed::kind_name</a> (<a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1">FeedKind</a> kind) noexcept</td></tr>
+<tr class="memdesc:a93bb67d0b819ae74cf3ea71e9f06f50d"><td class="mdescLeft">&#160;</td><td class="mdescRight">As the CLI lists it.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

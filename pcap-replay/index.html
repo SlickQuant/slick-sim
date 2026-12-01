@@ -1200,8 +1200,9 @@ one config can be flipped between live and recorded.</p>
 </tr>
 </tbody>
 </table>
-<p>A segment or silo has at most one pcap feed, and cannot mix it with a live feed. A pcap feed may name
-the groups the sim itself publishes on, since it reads files, not the network.</p>
+<p>A segment or silo has at most one pcap feed. An exchange's feeds are all live or all pcap, across
+its segments or silos: startup stops on a mix. Another exchange can be the other kind. A pcap feed
+may name the groups the sim itself publishes on, since it reads files, not the network.</p>
 <h3 id="where-the-captures-are">Where the captures are<a class="headerlink" href="#where-the-captures-are" title="Permanent link">&para;</a></h3>
 <p>Under <code>pcap_root</code> a group's file is <code>&lt;YYYY-MM-DD&gt;/&lt;address&gt;:&lt;port&gt;/&lt;address&gt;:&lt;port&gt;.pcap.zst</code>
 (<code>.pcap.gz</code> and <code>.pcap</code> are found too): one file per group per day, which starts the evening before
@@ -1311,7 +1312,7 @@ change, and about once a second while the feed is <code>LOADING</code>, <code>SY
 <tr>
 <td><code>message</code></td>
 <td>char[96]</td>
-<td>NUL-terminated; the reason in <code>ERROR</code></td>
+<td>NUL-terminated; the reason in <code>ERROR</code>. Cut at 95 bytes; the CLI's <code>status</code> reports up to 512</td>
 </tr>
 </tbody>
 </table>

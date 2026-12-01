@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -97,12 +97,12 @@ $(function(){initNavTree('classslick_1_1sim_1_1md__feed_1_1MDFeed.html','','clas
 <div class="dynheader">
 Inheritance diagram for slick::sim::md_feed::MDFeed:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__inherit__graph.svg" width="590" height="595"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__inherit__graph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Collaboration diagram for slick::sim::md_feed::MDFeed:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__coll__graph.svg" width="148" height="167"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1MDFeed__coll__graph.svg" width="148" height="212"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -110,12 +110,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5ecef6d738974c4f107369a2cd845dbc" id="r_a5ecef6d738974c4f107369a2cd845dbc"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ecef6d738974c4f107369a2cd845dbc">~MDFeed</a> ()=default</td></tr>
 <tr class="memitem:aa8dcb80243a0fe18a775438f869e9a9c" id="r_aa8dcb80243a0fe18a775438f869e9a9c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8dcb80243a0fe18a775438f869e9a9c">start</a> ()=0</td></tr>
 <tr class="memitem:abed8173927c5afd791dd41c043731509" id="r_abed8173927c5afd791dd41c043731509"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abed8173927c5afd791dd41c043731509">stop</a> ()=0</td></tr>
+<tr class="memitem:a711755daf56aa651a576aea0e9013b2d" id="r_a711755daf56aa651a576aea0e9013b2d"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1">FeedKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a711755daf56aa651a576aea0e9013b2d">feedKind</a> () const noexcept</td></tr>
+<tr class="memitem:a1355445f5a7d6459bba6741f58a08b9a" id="r_a1355445f5a7d6459bba6741f58a08b9a"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1355445f5a7d6459bba6741f58a08b9a">feedName</a> () const</td></tr>
+<tr class="memdesc:a1355445f5a7d6459bba6741f58a08b9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Its name, different from the venue's other feeds'. <a class="el" href="structslick_1_1sim_1_1Empty.html">Empty</a> for a feed without one.  <br /></td></tr>
 <tr class="memitem:ae15d9d0f259c5ba939b12d0107b800fb" id="r_ae15d9d0f259c5ba939b12d0107b800fb"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">cli::CliEndpoint</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae15d9d0f259c5ba939b12d0107b800fb">cliEndpoint</a> () noexcept</td></tr>
 <tr class="memdesc:ae15d9d0f259c5ba939b12d0107b800fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the CLI reaches the feed's own commands, named by the feed.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00009">9</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00023">23</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5ecef6d738974c4f107369a2cd845dbc" name="a5ecef6d738974c4f107369a2cd845dbc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ecef6d738974c4f107369a2cd845dbc">&#9670;&#160;</a></span>~MDFeed()</h2>
@@ -171,7 +174,75 @@ Public Member Functions</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a98348e5144b874a84e9f02b4c737cfe9">slick::sim::md_feed::PcapFeedBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00019">19</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00038">38</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00105">slick::sim::exch::Exchange::feedCliEndpoints()</a>.</p>
+
+</div>
+</div>
+<a id="a711755daf56aa651a576aea0e9013b2d" name="a711755daf56aa651a576aea0e9013b2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a711755daf56aa651a576aea0e9013b2d">&#9670;&#160;</a></span>feedKind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1">FeedKind</a> slick::sim::md_feed::MDFeed::feedKind </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#a0b3c5053716244d8f1b5dcf9b28dd139">slick::sim::md_feed::PcapFeedBase</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00031">31</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="md__feed_8hpp_source.html#l00014">slick::sim::md_feed::LIVE</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00116">slick::sim::exch::Exchange::enabledFeeds()</a>.</p>
+
+</div>
+</div>
+<a id="a1355445f5a7d6459bba6741f58a08b9a" name="a1355445f5a7d6459bba6741f58a08b9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1355445f5a7d6459bba6741f58a08b9a">&#9670;&#160;</a></span>feedName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string slick::sim::md_feed::MDFeed::feedName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Its name, different from the venue's other feeds'. <a class="el" href="structslick_1_1sim_1_1Empty.html">Empty</a> for a feed without one. </p>
+
+<p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1md__feed_1_1PcapFeedBase.html#ac6e13988c780f8fe00e808b154e4f686">slick::sim::md_feed::PcapFeedBase</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="md__feed_8hpp_source.html#l00034">34</a> of file <a class="el" href="md__feed_8hpp_source.html">md_feed.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00116">slick::sim::exch::Exchange::enabledFeeds()</a>.</p>
 
 </div>
 </div>

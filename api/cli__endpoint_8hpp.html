@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -130,10 +130,16 @@ Namespaces</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a7f8a11d41533751d86043c3387924bdf" id="r_a7f8a11d41533751d86043c3387924bdf"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a7f8a11d41533751d86043c3387924bdf">slick::sim::cli::instance_path</a> (std::string_view venue, std::string_view instance)</td></tr>
 <tr class="memdesc:a7f8a11d41533751d86043c3387924bdf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">&lt;venue&gt;/&lt;instance&gt;</span>, or <span class="tt">&lt;venue&gt;</span> alone for the one instance of a venue configured without a list of them, which <a class="el" href="namespaceslick_1_1sim_1_1exch.html#a4beedf3404a7bbaeb43a742c82c208c1" title="Expands a venue&#39;s config entry into one config per instance listed under list_key.">exch::expand_instances</a> names after the venue.  <br /></td></tr>
+<tr class="memitem:aa9647af8660cfa44112cf318a4a3bf55" id="r_aa9647af8660cfa44112cf318a4a3bf55"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#aa9647af8660cfa44112cf318a4a3bf55">slick::sim::cli::venue_path</a> (std::string_view venue, std::string_view rest={})</td></tr>
+<tr class="memdesc:aa9647af8660cfa44112cf318a4a3bf55"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">&lt;venue&gt;[/&lt;rest&gt;]</span>, the venue lowercased (<span class="tt"><a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04add68a698c3a2460fa94aa5afdabad041">CME</a></span> -&gt; <span class="tt">cme</span>).  <br /></td></tr>
 <tr class="memitem:a64f3e60424402492ad87b925c3c5e92b" id="r_a64f3e60424402492ad87b925c3c5e92b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a64f3e60424402492ad87b925c3c5e92b">slick::sim::cli::pcap_feed_path</a> (std::string_view venue, std::string_view feed)</td></tr>
-<tr class="memdesc:a64f3e60424402492ad87b925c3c5e92b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">pcap/&lt;venue&gt;/&lt;feed&gt;</span>, the venue lowercased (<span class="tt"><a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04add68a698c3a2460fa94aa5afdabad041">CME</a></span> -&gt; <span class="tt">cme</span>).  <br /></td></tr>
+<tr class="memdesc:a64f3e60424402492ad87b925c3c5e92b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">pcap/&lt;venue&gt;/&lt;feed&gt;</span>.  <br /></td></tr>
+<tr class="memitem:a9d44bbc43e79303671b0878f6e6b0cd1" id="r_a9d44bbc43e79303671b0878f6e6b0cd1"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a9d44bbc43e79303671b0878f6e6b0cd1">slick::sim::cli::cut_text</a> (std::string_view text, size_t size) noexcept</td></tr>
+<tr class="memdesc:a9d44bbc43e79303671b0878f6e6b0cd1"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">text</span> cut to <span class="tt">size</span> bytes, backing off up to 3 so as not to split a UTF-8 character.  <br /></td></tr>
 <tr class="memitem:a5f7bd601cdecce1aee23e8c0575c40b1" id="r_a5f7bd601cdecce1aee23e8c0575c40b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a5f7bd601cdecce1aee23e8c0575c40b1">slick::sim::cli::refuse_unserved</a> (const <a class="el" href="structslick_1_1sim_1_1cli_1_1Command.html">Command</a> &amp;command, std::string &amp;out)</td></tr>
 <tr class="memdesc:a5f7bd601cdecce1aee23e8c0575c40b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">A handler's answer to a command it doesn't serve: says so in <span class="tt">out</span>, false.  <br /></td></tr>
+<tr class="memitem:a8d7a5169ddb9058fe4a632636f02835e" id="r_a8d7a5169ddb9058fe4a632636f02835e"><td class="memItemLeft" align="right" valign="top">constexpr slick::logger::LogLevel&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a8d7a5169ddb9058fe4a632636f02835e">slick::sim::cli::log_level</a> (<a class="el" href="namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2">CliCommandType</a> command) noexcept</td></tr>
+<tr class="memdesc:a8d7a5169ddb9058fe4a632636f02835e"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a command and its answer are logged at: DEBUG for what clients poll.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

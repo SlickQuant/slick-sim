@@ -2,6 +2,7 @@ var classslick_1_1sim_1_1exch_1_1CoinbaseExchange =
 [
     [ "CoinbaseExchange", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#acf07610e31493d2c0b5f8e0009e6d88b", null ],
     [ "~CoinbaseExchange", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#a8df6b467494f2e4c3e2377a700db61f2", null ],
+    [ "enabledFeeds", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#adad15eacaf3d841dc424472b00675617", null ],
     [ "handleMdSubscription", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#adc01d383f6de4ee45d6747c4954fe78d", null ],
     [ "handleMdUnsubscription", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#a9759ea0bf080b0136c82972349761971", null ],
     [ "onCandles", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#a7cfe51ba4a4f76d9470c7cf2ac0cc21b", null ],

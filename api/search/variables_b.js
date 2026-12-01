@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['name_0',['name',['../structslick_1_1sim_1_1SymbolKey.html#a390108ceca6a909c06c71d6e02a98cb0',1,'slick::sim::SymbolKey']]],
+  ['name_0',['name',['../structslick_1_1sim_1_1SymbolKey.html#a390108ceca6a909c06c71d6e02a98cb0',1,'slick::sim::SymbolKey::name'],['../structslick_1_1sim_1_1exch_1_1FeedInfo.html#af3d4babc60b61a2aa64a0579b6ed4b6c',1,'slick::sim::exch::FeedInfo::name']]],
   ['new_5fprice_1',['new_price',['../structslick_1_1sim_1_1ModifyOrderMessage.html#a9077f26ad662bd715b30819fbf15488c',1,'slick::sim::ModifyOrderMessage']]],
   ['new_5fqty_2',['new_qty',['../structslick_1_1sim_1_1ModifyOrderMessage.html#aeb4cbad63cbfa53343a11817cfb52f1a',1,'slick::sim::ModifyOrderMessage::new_qty'],['../structslick_1_1sim_1_1exch_1_1Exchange_1_1PhantomReduction.html#ae6101ea9e137a3996b894e0b029d00b7',1,'slick::sim::exch::Exchange::PhantomReduction::new_qty']]],
   ['next_5fclient_5fid_5f_3',['next_client_id_',['../classslick_1_1sim_1_1exch_1_1Exchange.html#abcc534278a082a1d0001d2f2c34f7080',1,'slick::sim::exch::Exchange']]],

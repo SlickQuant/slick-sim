@@ -38,5 +38,6 @@ var searchData=
   ['createorderbook_35',['createOrderBook',['../structslick_1_1sim_1_1exch_1_1Symbol.html#a2269cb792fef5cd97fb4d2f704981146',1,'slick::sim::exch::Symbol']]],
   ['createsymbol_36',['createSymbol',['../classslick_1_1sim_1_1SymbolManager.html#a2ab024153a88318b3704d98ca489bf50',1,'slick::sim::SymbolManager']]],
   ['credittradedqty_37',['creditTradedQty',['../structslick_1_1sim_1_1exch_1_1Symbol.html#a0179ae5b92cdb05e5db6e1431e5b628e',1,'slick::sim::exch::Symbol']]],
-  ['cum_5fqty_5fdouble_38',['cum_qty_double',['../structslick_1_1sim_1_1Order.html#aec5df094af69fd9e546bfa3d9025d06c',1,'slick::sim::Order']]]
+  ['cum_5fqty_5fdouble_38',['cum_qty_double',['../structslick_1_1sim_1_1Order.html#aec5df094af69fd9e546bfa3d9025d06c',1,'slick::sim::Order']]],
+  ['cut_5ftext_39',['cut_text',['../namespaceslick_1_1sim_1_1cli.html#a9d44bbc43e79303671b0878f6e6b0cd1',1,'slick::sim::cli']]]
 ];

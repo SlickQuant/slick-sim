@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -111,15 +111,15 @@ Collaboration diagram for slick::sim::md_feed::PcapControlServer:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:afb785e07889273e19ed8590379754491" id="r_afb785e07889273e19ed8590379754491"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb785e07889273e19ed8590379754491">PcapControlServer</a> (std::string name, const slick::socket::TCPServerConfig &amp;config, std::string cli_name)</td></tr>
-<tr class="memdesc:afb785e07889273e19ed8590379754491"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">cli_name</span> is the CLI endpoint's (<a class="el" href="namespaceslick_1_1sim_1_1cli.html#a64f3e60424402492ad87b925c3c5e92b" title="pcap/&lt;venue&gt;/&lt;feed&gt;, the venue lowercased (CME -&gt; cme).">cli::pcap_feed_path</a>).  <br /></td></tr>
+<tr class="memdesc:afb785e07889273e19ed8590379754491"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">cli_name</span> is the CLI endpoint's (<a class="el" href="namespaceslick_1_1sim_1_1cli.html#a64f3e60424402492ad87b925c3c5e92b" title="pcap/&lt;venue&gt;/&lt;feed&gt;.">cli::pcap_feed_path</a>).  <br /></td></tr>
 <tr class="memitem:a6fa4c2a8197c41eae12e0babd318bcd9" id="r_a6fa4c2a8197c41eae12e0babd318bcd9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fa4c2a8197c41eae12e0babd318bcd9">~PcapControlServer</a> ()</td></tr>
 <tr class="memitem:aed94f6058dba39b42d09ba30b47f8a78" id="r_aed94f6058dba39b42d09ba30b47f8a78"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed94f6058dba39b42d09ba30b47f8a78">start</a> ()</td></tr>
 <tr class="memdesc:aed94f6058dba39b42d09ba30b47f8a78"><td class="mdescLeft">&#160;</td><td class="mdescRight">False when the port could not be bound.  <br /></td></tr>
 <tr class="memitem:a222051fc83eab9e80f7c4f864efee623" id="r_a222051fc83eab9e80f7c4f864efee623"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a222051fc83eab9e80f7c4f864efee623">stop</a> ()</td></tr>
 <tr class="memitem:a82ad55b1eb6b6faedd1197c5e52b79e3" id="r_a82ad55b1eb6b6faedd1197c5e52b79e3"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82ad55b1eb6b6faedd1197c5e52b79e3">listen_port</a> () const noexcept</td></tr>
 <tr class="memdesc:a82ad55b1eb6b6faedd1197c5e52b79e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bound port; with a configured port of 0, the one the OS assigned.  <br /></td></tr>
-<tr class="memitem:a4841af26dc286c340e243699ba198503" id="r_a4841af26dc286c340e243699ba198503"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4841af26dc286c340e243699ba198503">publish_status</a> (const <a class="el" href="structslick_1_1sim_1_1FeedStatusMessage.html">FeedStatusMessage</a> &amp;status)</td></tr>
-<tr class="memdesc:a4841af26dc286c340e243699ba198503"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends <span class="tt">status</span> to every client now connected, and to each one that connects before the next.  <br /></td></tr>
+<tr class="memitem:a22a3968147a291ac8fb0c5f444e6a8f0" id="r_a22a3968147a291ac8fb0c5f444e6a8f0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22a3968147a291ac8fb0c5f444e6a8f0">publish_status</a> (const <a class="el" href="structslick_1_1sim_1_1FeedStatusMessage.html">FeedStatusMessage</a> &amp;status, std::string_view message)</td></tr>
+<tr class="memdesc:a22a3968147a291ac8fb0c5f444e6a8f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends <span class="tt">status</span> to every client now connected, and to each one that connects before the next.  <br /></td></tr>
 <tr class="memitem:a774e56a2687b8cd4264cd16cc5f2a910" id="r_a774e56a2687b8cd4264cd16cc5f2a910"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a774e56a2687b8cd4264cd16cc5f2a910">take_start</a> () noexcept</td></tr>
 <tr class="memdesc:a774e56a2687b8cd4264cd16cc5f2a910"><td class="mdescLeft">&#160;</td><td class="mdescRight">True once, after a client has sent START. <a class="el" href="main_8cpp.html#ac60f8b1361d1ed0c465d2ea9bcbfaee8">Exchange</a> thread.  <br /></td></tr>
 <tr class="memitem:a074ef301d11718fd2837c13eff159e81" id="r_a074ef301d11718fd2837c13eff159e81"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">cli::CliEndpoint</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a074ef301d11718fd2837c13eff159e81">cli</a> () noexcept</td></tr>
@@ -130,15 +130,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a752a2481d1bf3d8187513692d8ed74d2" id="r_a752a2481d1bf3d8187513692d8ed74d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a752a2481d1bf3d8187513692d8ed74d2">onClientDisconnected</a> (int client_id)</td></tr>
 <tr class="memitem:ad1ac8dffef627c0d7a4ea1038fc0c4fb" id="r_ad1ac8dffef627c0d7a4ea1038fc0c4fb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1ac8dffef627c0d7a4ea1038fc0c4fb">onClientData</a> (int client_id, const uint8_t *data, size_t length)</td></tr>
 <tr class="memitem:a373053a420b420b737c1644be4e23b39" id="r_a373053a420b420b737c1644be4e23b39"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a373053a420b420b737c1644be4e23b39">onPoll</a> ()</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:af03126b5a9181fe00cdb1f1b98e99a49" id="r_af03126b5a9181fe00cdb1f1b98e99a49"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af03126b5a9181fe00cdb1f1b98e99a49">MAX_MESSAGE</a> = 512</td></tr>
+<tr class="memdesc:af03126b5a9181fe00cdb1f1b98e99a49"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much of a status's message the CLI reports.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The channel between a pcap replay and its clients, apart from the market data (multicast) and the orders (the TCP order gateway), neither of which can say that the book is still loading or ask for the replay to begin. </p>
 <p>A small TCP server. A client connects, is told the current <a class="el" href="structslick_1_1sim_1_1FeedStatusMessage.html" title="The replay feed&#39;s state.">FeedStatusMessage</a>, and is sent every later one; it sends START when it is ready for the market data. Framing is <a class="el" href="structslick_1_1sim_1_1ControlHeader.html" title="Every control message starts with this.">ControlHeader</a> (<a class="el" href="control__messages_8hpp.html">common/control_messages.hpp</a>). A client that sends anything else is disconnected.</p>
 <p>The CLI reaches it too, through <a class="el" href="#a074ef301d11718fd2837c13eff159e81" title="The feed&#39;s CLI endpoint, served on the server thread while it runs.">cli()</a>: <span class="tt">replay</span> starts the replay as START does, and <span class="tt">status</span> reports the last status. The server thread serves both; when it never started, the exchange thread does, through <a class="el" href="#a4baab19ec4c3f6ff7bf84c3c09a17236" title="After start() failed, so no server thread exists: serves the CLI from the calling thread,...">serve_unstarted()</a>.</p>
-<p>Threads: the server thread owns the sockets and parses what arrives; the exchange thread calls <a class="el" href="#a4841af26dc286c340e243699ba198503" title="Sends status to every client now connected, and to each one that connects before the next.">publish_status()</a> and <a class="el" href="#a774e56a2687b8cd4264cd16cc5f2a910" title="True once, after a client has sent START. Exchange thread.">take_start()</a>. Status goes through a lock-free slick::queue, which overwrites the oldest entry if the server thread falls QUEUE_SLOTS behind; START is an atomic flag.</p>
+<p>Threads: the server thread owns the sockets and parses what arrives; the exchange thread calls <a class="el" href="#a22a3968147a291ac8fb0c5f444e6a8f0" title="Sends status to every client now connected, and to each one that connects before the next.">publish_status()</a> and <a class="el" href="#a774e56a2687b8cd4264cd16cc5f2a910" title="True once, after a client has sent START. Exchange thread.">take_start()</a>. Status goes through a lock-free slick::queue, which overwrites the oldest entry if the server thread falls QUEUE_SLOTS behind; START is an atomic flag.</p>
 <p><a class="el" href="#a222051fc83eab9e80f7c4f864efee623">stop()</a> must run before destruction, as with TcpOrderGateway; the destructor does it. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00041">41</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00042">42</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afb785e07889273e19ed8590379754491" name="afb785e07889273e19ed8590379754491"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afb785e07889273e19ed8590379754491">&#9670;&#160;</a></span>PcapControlServer()</h2>
@@ -164,9 +169,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p><span class="tt">cli_name</span> is the CLI endpoint's (<a class="el" href="namespaceslick_1_1sim_1_1cli.html#a64f3e60424402492ad87b925c3c5e92b" title="pcap/&lt;venue&gt;/&lt;feed&gt;, the venue lowercased (CME -&gt; cme).">cli::pcap_feed_path</a>). </p>
+<p><span class="tt">cli_name</span> is the CLI endpoint's (<a class="el" href="namespaceslick_1_1sim_1_1cli.html#a64f3e60424402492ad87b925c3c5e92b" title="pcap/&lt;venue&gt;/&lt;feed&gt;.">cli::pcap_feed_path</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00040">40</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00038">38</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -185,9 +190,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00048">48</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00046">46</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00061">stop()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00059">stop()</a>.</p>
 
 </div>
 </div>
@@ -217,7 +222,7 @@ Public Member Functions</h2></td></tr>
 
 <p>The feed's CLI endpoint, served on the server thread while it runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00064">64</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00070">70</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
 </div>
 </div>
@@ -246,7 +251,7 @@ Public Member Functions</h2></td></tr>
 
 <p>The bound port; with a configured port of 0, the one the OS assigned. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00054">54</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00055">55</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
 </div>
 </div>
@@ -269,7 +274,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00071">71</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00072">72</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -297,9 +302,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00088">88</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00089">89</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00082">slick::sim::ControlHeader::length</a>, <a class="el" href="control__messages_8hpp_source.html#l00039">slick::sim::START</a>, and <a class="el" href="control__messages_8hpp_source.html#l00083">slick::sim::ControlHeader::type</a>.</p>
+<p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00084">slick::sim::ControlHeader::length</a>, <a class="el" href="control__messages_8hpp_source.html#l00039">slick::sim::START</a>, and <a class="el" href="control__messages_8hpp_source.html#l00085">slick::sim::ControlHeader::type</a>.</p>
 
 </div>
 </div>
@@ -318,7 +323,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00082">82</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00083">83</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -337,14 +342,14 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00102">102</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00103">103</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__control__server_8hpp_source.html#l00068">serve_unstarted()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__control__server_8hpp_source.html#l00074">serve_unstarted()</a>.</p>
 
 </div>
 </div>
-<a id="a4841af26dc286c340e243699ba198503" name="a4841af26dc286c340e243699ba198503"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4841af26dc286c340e243699ba198503">&#9670;&#160;</a></span>publish_status()</h2>
+<a id="a22a3968147a291ac8fb0c5f444e6a8f0" name="a22a3968147a291ac8fb0c5f444e6a8f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22a3968147a291ac8fb0c5f444e6a8f0">&#9670;&#160;</a></span>publish_status()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -352,16 +357,22 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void slick::sim::md_feed::PcapControlServer::publish_status </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structslick_1_1sim_1_1FeedStatusMessage.html">FeedStatusMessage</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>status</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structslick_1_1sim_1_1FeedStatusMessage.html">FeedStatusMessage</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>status</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>message</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Sends <span class="tt">status</span> to every client now connected, and to each one that connects before the next. </p>
-<p>The exchange thread (one producer at a time). </p>
+<p><span class="tt">message</span> is its message before it was cut to fit, for the CLI. The exchange thread (one producer at a time). </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00065">65</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00063">63</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00044">slick::sim::cli::cut_text()</a>.</p>
 
 </div>
 </div>
@@ -391,9 +402,9 @@ Public Member Functions</h2></td></tr>
 <p>After <a class="el" href="#aed94f6058dba39b42d09ba30b47f8a78" title="False when the port could not be bound.">start()</a> failed, so no server thread exists: serves the CLI from the calling thread, which then owns the server thread's state. </p>
 <p>Each command sees the ERROR. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00068">68</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00074">74</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00102">onPoll()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00103">onPoll()</a>.</p>
 
 </div>
 </div>
@@ -414,7 +425,7 @@ Public Member Functions</h2></td></tr>
 
 <p>False when the port could not be bound. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00052">52</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00050">50</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -433,9 +444,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00061">61</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00059">59</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__control__server_8cpp_source.html#l00048">~PcapControlServer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__control__server_8cpp_source.html#l00046">~PcapControlServer()</a>.</p>
 
 </div>
 </div>
@@ -464,7 +475,35 @@ Public Member Functions</h2></td></tr>
 
 <p>True once, after a client has sent START. <a class="el" href="main_8cpp.html#ac60f8b1361d1ed0c465d2ea9bcbfaee8">Exchange</a> thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00061">61</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00067">67</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="af03126b5a9181fe00cdb1f1b98e99a49" name="af03126b5a9181fe00cdb1f1b98e99a49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af03126b5a9181fe00cdb1f1b98e99a49">&#9670;&#160;</a></span>MAX_MESSAGE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t slick::sim::md_feed::PcapControlServer::MAX_MESSAGE = 512</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much of a status's message the CLI reports. </p>
+<p><span class="tt">FEED_STATUS</span> keeps its own field's size, since a longer one would break clients that read the message's length. </p>
+
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00059">59</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
 </div>
 </div>

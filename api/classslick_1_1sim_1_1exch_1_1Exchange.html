@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -123,9 +123,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae2b148fe5c36fc8c7ae29e4e1292118d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the CLI reaches this exchange's commands (<a class="el" href="cli__endpoint_8hpp.html">cli/cli_endpoint.hpp</a>), each named <span class="tt">&lt;venue&gt;/&lt;instance&gt;[/...]</span>, and served on whichever thread owns what they change (for CME and ICE, the order gateways').  <br /></td></tr>
 <tr class="memitem:af3f1d39b94b06a11b57a6ecb1c457669" id="r_af3f1d39b94b06a11b57a6ecb1c457669"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">cli::CliEndpoint</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3f1d39b94b06a11b57a6ecb1c457669">feedCliEndpoints</a> () const</td></tr>
 <tr class="memdesc:af3f1d39b94b06a11b57a6ecb1c457669"><td class="mdescLeft">&#160;</td><td class="mdescRight">The CLI endpoints of md_feed_ and md_feeds_ (a pcap feed's <span class="tt">pcap/&lt;venue&gt;/&lt;feed&gt;</span>).  <br /></td></tr>
+<tr class="memitem:aa629ce925180bb1882659cff328b8b95" id="r_aa629ce925180bb1882659cff328b8b95"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; <a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa629ce925180bb1882659cff328b8b95">enabledFeeds</a> () const</td></tr>
+<tr class="memdesc:aa629ce925180bb1882659cff328b8b95"><td class="mdescLeft">&#160;</td><td class="mdescRight">The market-data feeds the config enables: those in md_feed_ and md_feeds_.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:a0450f76be5e4bd7ececbe3d19877f41b" id="r_a0450f76be5e4bd7ececbe3d19877f41b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0450f76be5e4bd7ececbe3d19877f41b">feedInfo</a> (<a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1">md_feed::FeedKind</a> kind, std::string_view name={}) const</td></tr>
+<tr class="memdesc:a0450f76be5e4bd7ececbe3d19877f41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">This exchange's feed of <span class="tt">kind</span>, by the feed's <span class="tt">name</span> or, when empty, the exchange's own.  <br /></td></tr>
 <tr class="memitem:a9debdc4b86db91f037badbe8126bfd86" id="r_a9debdc4b86db91f037badbe8126bfd86"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337">OrdRejectReason</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9debdc4b86db91f037badbe8126bfd86">newOrderAdmission</a> () const noexcept</td></tr>
 <tr class="memitem:af4c6b812544b7568e57df4be92013736" id="r_af4c6b812544b7568e57df4be92013736"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4c6b812544b7568e57df4be92013736">processRequest</a> ()</td></tr>
 <tr class="memitem:a14867b5c0ddf53b3020408aef1c23618" id="r_a14867b5c0ddf53b3020408aef1c23618"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14867b5c0ddf53b3020408aef1c23618">handleNewOrderRequest</a> (const <a class="el" href="structslick_1_1sim_1_1Request.html">Request</a> &amp;request)</td></tr>
@@ -170,12 +174,17 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a08416af82a06a1e18f2cc26dc36eb51d" id="r_a08416af82a06a1e18f2cc26dc36eb51d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08416af82a06a1e18f2cc26dc36eb51d">handleMdUnsubscription</a> (const <a class="el" href="structslick_1_1sim_1_1Request.html">Request</a> &amp;)</td></tr>
 <tr class="memitem:a43fe926cfdaf3b774d1f69fce4b36012" id="r_a43fe926cfdaf3b774d1f69fce4b36012"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43fe926cfdaf3b774d1f69fce4b36012">poll</a> ()</td></tr>
 <tr class="memdesc:a43fe926cfdaf3b774d1f69fce4b36012"><td class="mdescLeft">&#160;</td><td class="mdescRight">One iteration of the exchange thread's loop, called continuously between <span class="tt"><a class="el" href="#a450557643509b6c8281337444730dea3">start()</a></span> and <span class="tt"><a class="el" href="#aea60ed859dda12087429935f03d436ad">stop()</a></span>.  <br /></td></tr>
+<tr class="memitem:a57d475986fd14eb42399a220e732b2d5" id="r_a57d475986fd14eb42399a220e732b2d5"><td class="memTemplParams" colspan="2">template&lt;typename Fn&gt; </td></tr>
+<tr class="memitem:a57d475986fd14eb42399a220e732b2d5 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57d475986fd14eb42399a220e732b2d5">forEachFeed</a> (Fn &amp;&amp;fn) const</td></tr>
+<tr class="memdesc:a57d475986fd14eb42399a220e732b2d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <span class="tt">fn(MDFeed &amp;)</span> on md_feed_ and each of md_feeds_.  <br /></td></tr>
 <tr class="memitem:a7174e31ebf1631b91e1fb61f6506ac2c" id="r_a7174e31ebf1631b91e1fb61f6506ac2c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7174e31ebf1631b91e1fb61f6506ac2c">restMarketOrder</a> (<a class="el" href="structslick_1_1sim_1_1exch_1_1Symbol.html">Symbol</a> *symbol, const <a class="el" href="structslick_1_1sim_1_1exch_1_1MarketOrderEvent.html">MarketOrderEvent</a> &amp;event)</td></tr>
 <tr class="memitem:a6793bd60ebc5c28e00cdbde152cf2c67" id="r_a6793bd60ebc5c28e00cdbde152cf2c67"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6793bd60ebc5c28e00cdbde152cf2c67">markMarketChanged</a> (<a class="el" href="structslick_1_1sim_1_1exch_1_1Symbol.html">Symbol</a> *symbol)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:a5a3fc6bccaf1054851431376c36436ad" id="r_a5a3fc6bccaf1054851431376c36436ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04">Venue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a3fc6bccaf1054851431376c36436ad">venue_</a></td></tr>
+<tr class="memitem:a676834b3fe21c034de02d50ddde11242" id="r_a676834b3fe21c034de02d50ddde11242"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a676834b3fe21c034de02d50ddde11242">instance_</a></td></tr>
+<tr class="memdesc:a676834b3fe21c034de02d50ddde11242"><td class="mdescLeft">&#160;</td><td class="mdescRight">The config's <span class="tt">name</span>, one per instance of a venue that has several. <a class="el" href="structslick_1_1sim_1_1Empty.html">Empty</a> without one.  <br /></td></tr>
 <tr class="memitem:a0318912f68846160b7e15c58f6b0579a" id="r_a0318912f68846160b7e15c58f6b0579a"><td class="memItemLeft" align="right" valign="top">queue&lt; <a class="el" href="structslick_1_1sim_1_1Request.html">Request</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0318912f68846160b7e15c58f6b0579a">request_queue_</a></td></tr>
 <tr class="memitem:ae99f7743f1b98b9cbb28000baee0b34b" id="r_ae99f7743f1b98b9cbb28000baee0b34b"><td class="memItemLeft" align="right" valign="top">queue&lt; <a class="el" href="structslick_1_1sim_1_1OrderResponse.html">OrderResponse</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae99f7743f1b98b9cbb28000baee0b34b">response_queue_</a></td></tr>
 <tr class="memitem:a509ae7a7a2800758a35020681dd49f02" id="r_a509ae7a7a2800758a35020681dd49f02"><td class="memItemLeft" align="right" valign="top">queue&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a509ae7a7a2800758a35020681dd49f02">md_queue_</a></td></tr>
@@ -208,7 +217,7 @@ Protected Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00031">31</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00034">34</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6e7f20119dc47d85605fd346d7b82501" name="a6e7f20119dc47d85605fd346d7b82501"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6e7f20119dc47d85605fd346d7b82501">&#9670;&#160;</a></span>Exchange()</h2>
@@ -229,9 +238,9 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00020">20</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00021">21</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00186">enabled_</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00170">request_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00197">enabled_</a>, <a class="el" href="exchange_8hpp_source.html#l00180">instance_</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00181">request_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, and <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>.</p>
 
@@ -260,9 +269,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00035">35</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00038">38</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -297,9 +306,9 @@ Protected Attributes</h2></td></tr>
 <p>Rests, changes or removes a market order as a phantom order. </p>
 <p>The venue's own book is never crossed, so a market order that would cross ours is crossing a client's order. It is matched first, filling the client, and rests with what is left. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00779">779</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00792">792</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__events_8hpp_source.html#l00033">slick::sim::exch::MarketOrderEvent::action</a>, <a class="el" href="market__data_8hpp_source.html#l00049">slick::sim::ACTION_CHANGE</a>, <a class="el" href="market__data_8hpp_source.html#l00050">slick::sim::ACTION_DELETE</a>, <a class="el" href="market__data_8hpp_source.html#l00048">slick::sim::ACTION_NEW</a>, <a class="el" href="market__events_8hpp_source.html#l00016">slick::sim::exch::MarketOrderEvent::book_order_id</a>, <a class="el" href="exchange_8cpp_source.html#l00871">markMarketChanged()</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__events_8hpp_source.html#l00025">slick::sim::exch::MarketOrderEvent::price</a>, <a class="el" href="market__events_8hpp_source.html#l00031">slick::sim::exch::MarketOrderEvent::qty</a>, <a class="el" href="market__events_8hpp_source.html#l00035">slick::sim::exch::MarketOrderEvent::requeue</a>, and <a class="el" href="exchange_8cpp_source.html#l00822">restMarketOrder()</a>.</p>
+<p class="reference">References <a class="el" href="market__events_8hpp_source.html#l00033">slick::sim::exch::MarketOrderEvent::action</a>, <a class="el" href="market__data_8hpp_source.html#l00049">slick::sim::ACTION_CHANGE</a>, <a class="el" href="market__data_8hpp_source.html#l00050">slick::sim::ACTION_DELETE</a>, <a class="el" href="market__data_8hpp_source.html#l00048">slick::sim::ACTION_NEW</a>, <a class="el" href="market__events_8hpp_source.html#l00016">slick::sim::exch::MarketOrderEvent::book_order_id</a>, <a class="el" href="exchange_8cpp_source.html#l00884">markMarketChanged()</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__events_8hpp_source.html#l00025">slick::sim::exch::MarketOrderEvent::price</a>, <a class="el" href="market__events_8hpp_source.html#l00031">slick::sim::exch::MarketOrderEvent::qty</a>, <a class="el" href="market__events_8hpp_source.html#l00035">slick::sim::exch::MarketOrderEvent::requeue</a>, and <a class="el" href="exchange_8cpp_source.html#l00835">restMarketOrder()</a>.</p>
 
 </div>
 </div>
@@ -328,9 +337,9 @@ Protected Attributes</h2></td></tr>
 
 <p>Points a new symbol at the venue's configured engine, creating the engine on first use, and stamps the venue's SMP mode on it. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00241">241</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00254">254</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matching__config_8cpp_source.html#l00090">slick::sim::engine::createMatchingEngine()</a>, <a class="el" href="exchange_8hpp_source.html#l00218">matching_</a>, <a class="el" href="symbol_8hpp_source.html#l00047">slick::sim::exch::Symbol::matching_engine_</a>, <a class="el" href="exchange_8hpp_source.html#l00183">matching_engines_</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00216">smp_mode_</a>, and <a class="el" href="symbol_8hpp_source.html#l00050">slick::sim::exch::Symbol::smp_mode_</a>.</p>
+<p class="reference">References <a class="el" href="matching__config_8cpp_source.html#l00090">slick::sim::engine::createMatchingEngine()</a>, <a class="el" href="exchange_8hpp_source.html#l00245">matching_</a>, <a class="el" href="symbol_8hpp_source.html#l00047">slick::sim::exch::Symbol::matching_engine_</a>, <a class="el" href="exchange_8hpp_source.html#l00194">matching_engines_</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00243">smp_mode_</a>, and <a class="el" href="symbol_8hpp_source.html#l00050">slick::sim::exch::Symbol::smp_mode_</a>.</p>
 
 </div>
 </div>
@@ -360,7 +369,7 @@ Protected Attributes</h2></td></tr>
 <p>Where the CLI reaches this exchange's commands (<a class="el" href="cli__endpoint_8hpp.html">cli/cli_endpoint.hpp</a>), each named <span class="tt">&lt;venue&gt;/&lt;instance&gt;[/...]</span>, and served on whichever thread owns what they change (for CME and ICE, the order gateways'). </p>
 <p><a class="el" href="structslick_1_1sim_1_1Empty.html">Empty</a> for a venue with no commands. Valid for the exchange's lifetime. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00056">56</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00059">59</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
 </div>
 </div>
@@ -390,11 +399,11 @@ Protected Attributes</h2></td></tr>
 <p>Resolves an order's <span class="tt">user_id</span> to the integer identity self-match prevention compares. </p>
 <p>Ids are assigned on first sight and stable for the life of the process; an empty <span class="tt">user_id</span> yields -1, which <span class="tt">isSelfMatch</span> treats as "no identity" and never matches, so an unauthenticated client is left out of SMP rather than being lumped in with every other one. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00208">208</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00221">221</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00226">client_ids_</a>, <a class="el" href="exchange_8hpp_source.html#l00227">next_client_id_</a>, and <a class="el" href="messages_8hpp_source.html#l00240">slick::sim::AddOrderMessage::user_id</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00253">client_ids_</a>, <a class="el" href="exchange_8hpp_source.html#l00254">next_client_id_</a>, and <a class="el" href="messages_8hpp_source.html#l00240">slick::sim::AddOrderMessage::user_id</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -424,9 +433,43 @@ Protected Attributes</h2></td></tr>
 <p>Reads <span class="tt">matching_algorithm</span> and <span class="tt">pro_rata</span> from the venue's config. </p>
 <p>Opt-in: only a venue that offers pro-rata calls it. Without it every symbol matches FIFO. Throws std::logic_error once a symbol has an engine, since that symbol would keep it. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00230">230</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00243">243</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="matching__config_8cpp_source.html#l00060">slick::sim::engine::MatchingConfig::from_json()</a>, <a class="el" href="exchange_8hpp_source.html#l00218">matching_</a>, <a class="el" href="exchange_8hpp_source.html#l00183">matching_engines_</a>, <a class="el" href="exchange_8hpp_source.html#l00221">matching_keys_unread_</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="matching__config_8cpp_source.html#l00060">slick::sim::engine::MatchingConfig::from_json()</a>, <a class="el" href="exchange_8hpp_source.html#l00245">matching_</a>, <a class="el" href="exchange_8hpp_source.html#l00194">matching_engines_</a>, <a class="el" href="exchange_8hpp_source.html#l00248">matching_keys_unread_</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
+
+</div>
+</div>
+<a id="aa629ce925180bb1882659cff328b8b95" name="aa629ce925180bb1882659cff328b8b95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa629ce925180bb1882659cff328b8b95">&#9670;&#160;</a></span>enabledFeeds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a> &gt; Exchange::enabledFeeds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The market-data feeds the config enables: those in md_feed_ and md_feeds_. </p>
+<p>A venue that creates its feeds later says what it will have. Call before <a class="el" href="#a450557643509b6c8281337444730dea3">start()</a>, as above. </p>
+
+<p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#adad15eacaf3d841dc424472b00675617">slick::sim::exch::CoinbaseExchange</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00116">116</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00197">enabled_</a>, <a class="el" href="exchange_8cpp_source.html#l00127">feedInfo()</a>, <a class="el" href="md__feed_8hpp_source.html#l00031">slick::sim::md_feed::MDFeed::feedKind()</a>, <a class="el" href="md__feed_8hpp_source.html#l00034">slick::sim::md_feed::MDFeed::feedName()</a>, and <a class="el" href="exchange_8hpp_source.html#l00200">forEachFeed()</a>.</p>
 
 </div>
 </div>
@@ -456,9 +499,46 @@ Protected Attributes</h2></td></tr>
 <p>The CLI endpoints of md_feed_ and md_feeds_ (a pcap feed's <span class="tt">pcap/&lt;venue&gt;/&lt;feed&gt;</span>). </p>
 <p>Call before <a class="el" href="#a450557643509b6c8281337444730dea3">start()</a>: a venue may add feeds on the exchange thread once it runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00104">104</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00105">105</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00173">md_feed_</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">md_feeds_</a>.</p>
+<p class="reference">References <a class="el" href="md__feed_8hpp_source.html#l00038">slick::sim::md_feed::MDFeed::cliEndpoint()</a>, and <a class="el" href="exchange_8hpp_source.html#l00200">forEachFeed()</a>.</p>
+
+</div>
+</div>
+<a id="a0450f76be5e4bd7ececbe3d19877f41b" name="a0450f76be5e4bd7ececbe3d19877f41b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0450f76be5e4bd7ececbe3d19877f41b">&#9670;&#160;</a></span>feedInfo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a> Exchange::feedInfo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1">md_feed::FeedKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>This exchange's feed of <span class="tt">kind</span>, by the feed's <span class="tt">name</span> or, when empty, the exchange's own. </p>
+
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00127">127</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00180">instance_</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00015">slick::sim::cli::instance_path()</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>, and <a class="el" href="cli__endpoint_8hpp_source.html#l00025">slick::sim::cli::venue_path()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00059">slick::sim::exch::CoinbaseExchange::enabledFeeds()</a>, and <a class="el" href="exchange_8cpp_source.html#l00116">enabledFeeds()</a>.</p>
 
 </div>
 </div>
@@ -488,11 +568,11 @@ Protected Attributes</h2></td></tr>
 <p>Publish and clear whatever market data the book produced while handling a request. </p>
 <p>Every path that can change the book has to end in this call &ndash; the caches are drained nowhere else, so an update left behind is not published late, it is published only when some <em>later</em> request happens to flush it, or never at all if none follows. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00546">546</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00559">559</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="symbol_8hpp_source.html#l00051">slick::sim::exch::Symbol::md_level_update_cache_</a>, <a class="el" href="symbol_8hpp_source.html#l00052">slick::sim::exch::Symbol::md_order_update_cache_</a>, <a class="el" href="exchange_8hpp_source.html#l00191">publish_order_updates_</a>, <a class="el" href="exchange_8cpp_source.html#l00566">publishLevelUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00580">publishMDOrderUpdate()</a>, and <a class="el" href="symbol_8hpp_source.html#l00046">slick::sim::exch::Symbol::symbol_</a>.</p>
+<p class="reference">References <a class="el" href="symbol_8hpp_source.html#l00051">slick::sim::exch::Symbol::md_level_update_cache_</a>, <a class="el" href="symbol_8hpp_source.html#l00052">slick::sim::exch::Symbol::md_order_update_cache_</a>, <a class="el" href="exchange_8hpp_source.html#l00218">publish_order_updates_</a>, <a class="el" href="exchange_8cpp_source.html#l00579">publishLevelUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00593">publishMDOrderUpdate()</a>, and <a class="el" href="symbol_8hpp_source.html#l00046">slick::sim::exch::Symbol::symbol_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00862">flushMarketEvents()</a>, <a class="el" href="exchange_8cpp_source.html#l00378">handleCancelOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00317">handleModifyOrderRequest()</a>, and <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00875">flushMarketEvents()</a>, <a class="el" href="exchange_8cpp_source.html#l00391">handleCancelOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00330">handleModifyOrderRequest()</a>, and <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -521,9 +601,44 @@ Protected Attributes</h2></td></tr>
 
 <p>Publishes every symbol a market event changed since the last call. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00862">862</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00875">875</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8cpp_source.html#l00546">flushMarketDataCaches()</a>, and <a class="el" href="exchange_8hpp_source.html#l00210">market_changed_symbols_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8cpp_source.html#l00559">flushMarketDataCaches()</a>, and <a class="el" href="exchange_8hpp_source.html#l00237">market_changed_symbols_</a>.</p>
+
+</div>
+</div>
+<a id="a57d475986fd14eb42399a220e732b2d5" name="a57d475986fd14eb42399a220e732b2d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57d475986fd14eb42399a220e732b2d5">&#9670;&#160;</a></span>forEachFeed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void slick::sim::exch::Exchange::forEachFeed </td>
+          <td>(</td>
+          <td class="paramtype">Fn &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>fn</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calls <span class="tt">fn(MDFeed &amp;)</span> on md_feed_ and each of md_feeds_. </p>
+
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00200">200</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00184">md_feed_</a>, and <a class="el" href="exchange_8hpp_source.html#l00189">md_feeds_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00116">enabledFeeds()</a>, and <a class="el" href="exchange_8cpp_source.html#l00105">feedCliEndpoints()</a>.</p>
 
 </div>
 </div>
@@ -550,11 +665,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00378">378</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00391">391</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00284">slick::sim::Request::cancel_order</a>, <a class="el" href="messages_8hpp_source.html#l00263">slick::sim::CancelOrderMessage::client_order_id</a>, <a class="el" href="exchange_8cpp_source.html#l00546">flushMarketDataCaches()</a>, <a class="el" href="messages_8hpp_source.html#l00262">slick::sim::CancelOrderMessage::order_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00156">slick::sim::PENDING_CANCEL</a>, <a class="el" href="exchange_8cpp_source.html#l00503">rejectCancelOrderRequest()</a>, <a class="el" href="common_2order_8hpp_source.html#l00304">slick::sim::Order::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8cpp_source.html#l00926">sendOrderCancelPending()</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, <a class="el" href="messages_8hpp_source.html#l00079">slick::sim::UNKNOWN_CONTRACT</a>, <a class="el" href="messages_8hpp_source.html#l00080">slick::sim::UNKNOWN_ORDER</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00284">slick::sim::Request::cancel_order</a>, <a class="el" href="messages_8hpp_source.html#l00263">slick::sim::CancelOrderMessage::client_order_id</a>, <a class="el" href="exchange_8cpp_source.html#l00559">flushMarketDataCaches()</a>, <a class="el" href="messages_8hpp_source.html#l00262">slick::sim::CancelOrderMessage::order_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00156">slick::sim::PENDING_CANCEL</a>, <a class="el" href="exchange_8cpp_source.html#l00516">rejectCancelOrderRequest()</a>, <a class="el" href="common_2order_8hpp_source.html#l00304">slick::sim::Order::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8cpp_source.html#l00939">sendOrderCancelPending()</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, <a class="el" href="messages_8hpp_source.html#l00079">slick::sim::UNKNOWN_CONTRACT</a>, <a class="el" href="messages_8hpp_source.html#l00080">slick::sim::UNKNOWN_ORDER</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>.</p>
 
 </div>
 </div>
@@ -583,9 +698,9 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#adc01d383f6de4ee45d6747c4954fe78d">slick::sim::exch::CoinbaseExchange</a>, and <a class="el" href="classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html#acf1e901e67ae3ae29e665680d56d5aa2">slick::sim::exch::HyperliquidExchange</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00154">154</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00163">163</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>.</p>
 
 </div>
 </div>
@@ -614,9 +729,9 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#a9759ea0bf080b0136c82972349761971">slick::sim::exch::CoinbaseExchange</a>, and <a class="el" href="classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html#aeb2d266ee4cf363a6f7c19b7925a0297">slick::sim::exch::HyperliquidExchange</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00155">155</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00164">164</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>.</p>
 
 </div>
 </div>
@@ -643,11 +758,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00317">317</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00330">330</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00255">slick::sim::ModifyOrderMessage::client_order_id</a>, <a class="el" href="exchange_8cpp_source.html#l00546">flushMarketDataCaches()</a>, <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="common_2order_8hpp_source.html#l00328">slick::sim::Order::last_update_time</a>, <a class="el" href="messages_8hpp_source.html#l00283">slick::sim::Request::modify_order</a>, <a class="el" href="messages_8hpp_source.html#l00256">slick::sim::ModifyOrderMessage::new_price</a>, <a class="el" href="messages_8hpp_source.html#l00257">slick::sim::ModifyOrderMessage::new_qty</a>, <a class="el" href="exchange_8hpp_source.html#l00065">newOrderAdmission()</a>, <a class="el" href="messages_8hpp_source.html#l00077">slick::sim::NONE</a>, <a class="el" href="messages_8hpp_source.html#l00254">slick::sim::ModifyOrderMessage::order_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00164">slick::sim::PENDING_REPLACE</a>, <a class="el" href="exchange_8cpp_source.html#l00594">publishTradeSummary()</a>, <a class="el" href="exchange_8cpp_source.html#l00474">rejectModifyOrderRequest()</a>, <a class="el" href="common_2order_8hpp_source.html#l00304">slick::sim::Order::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8cpp_source.html#l00905">sendOrderReplacePending()</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, <a class="el" href="messages_8hpp_source.html#l00079">slick::sim::UNKNOWN_CONTRACT</a>, <a class="el" href="messages_8hpp_source.html#l00080">slick::sim::UNKNOWN_ORDER</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00255">slick::sim::ModifyOrderMessage::client_order_id</a>, <a class="el" href="exchange_8cpp_source.html#l00559">flushMarketDataCaches()</a>, <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="common_2order_8hpp_source.html#l00328">slick::sim::Order::last_update_time</a>, <a class="el" href="messages_8hpp_source.html#l00283">slick::sim::Request::modify_order</a>, <a class="el" href="messages_8hpp_source.html#l00256">slick::sim::ModifyOrderMessage::new_price</a>, <a class="el" href="messages_8hpp_source.html#l00257">slick::sim::ModifyOrderMessage::new_qty</a>, <a class="el" href="exchange_8hpp_source.html#l00074">newOrderAdmission()</a>, <a class="el" href="messages_8hpp_source.html#l00077">slick::sim::NONE</a>, <a class="el" href="messages_8hpp_source.html#l00254">slick::sim::ModifyOrderMessage::order_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00164">slick::sim::PENDING_REPLACE</a>, <a class="el" href="exchange_8cpp_source.html#l00607">publishTradeSummary()</a>, <a class="el" href="exchange_8cpp_source.html#l00487">rejectModifyOrderRequest()</a>, <a class="el" href="common_2order_8hpp_source.html#l00304">slick::sim::Order::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8cpp_source.html#l00918">sendOrderReplacePending()</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, <a class="el" href="messages_8hpp_source.html#l00079">slick::sim::UNKNOWN_CONTRACT</a>, <a class="el" href="messages_8hpp_source.html#l00080">slick::sim::UNKNOWN_ORDER</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>.</p>
 
 </div>
 </div>
@@ -674,11 +789,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00255">255</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00268">268</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00282">slick::sim::Request::add_order</a>, <a class="el" href="common_2order_8hpp_source.html#l00326">slick::sim::Order::client_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00291">slick::sim::OrderIdentity::client_order_id</a>, <a class="el" href="messages_8hpp_source.html#l00097">slick::sim::CLIENT_ORDER_ID_ALREADY_EXISTS</a>, <a class="el" href="exchange_8cpp_source.html#l00208">clientIdFor()</a>, <a class="el" href="exchange_8cpp_source.html#l00546">flushMarketDataCaches()</a>, <a class="el" href="messages_8hpp_source.html#l00098">slick::sim::FOK_CANNOT_FILL</a>, <a class="el" href="exchange_8hpp_source.html#l00065">newOrderAdmission()</a>, <a class="el" href="messages_8hpp_source.html#l00077">slick::sim::NONE</a>, <a class="el" href="common_2order_8hpp_source.html#l00160">slick::sim::PENDING_NEW</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="exchange_8cpp_source.html#l00594">publishTradeSummary()</a>, <a class="el" href="exchange_8cpp_source.html#l00447">rejectNewOrderRequest()</a>, <a class="el" href="common_2order_8hpp_source.html#l00304">slick::sim::Order::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="common_2order_8hpp_source.html#l00338">slick::sim::Order::resetFillAccounting()</a>, <a class="el" href="exchange_8cpp_source.html#l00883">sendOrderNewPending()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="common_2order_8hpp_source.html#l00289">slick::sim::OrderIdentity::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="common_2order_8hpp_source.html#l00308">slick::sim::Order::time_in_force</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>, <a class="el" href="messages_8hpp_source.html#l00079">slick::sim::UNKNOWN_CONTRACT</a>, <a class="el" href="common_2order_8hpp_source.html#l00290">slick::sim::OrderIdentity::user_id</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00282">slick::sim::Request::add_order</a>, <a class="el" href="common_2order_8hpp_source.html#l00326">slick::sim::Order::client_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00291">slick::sim::OrderIdentity::client_order_id</a>, <a class="el" href="messages_8hpp_source.html#l00097">slick::sim::CLIENT_ORDER_ID_ALREADY_EXISTS</a>, <a class="el" href="exchange_8cpp_source.html#l00221">clientIdFor()</a>, <a class="el" href="exchange_8cpp_source.html#l00559">flushMarketDataCaches()</a>, <a class="el" href="messages_8hpp_source.html#l00098">slick::sim::FOK_CANNOT_FILL</a>, <a class="el" href="exchange_8hpp_source.html#l00074">newOrderAdmission()</a>, <a class="el" href="messages_8hpp_source.html#l00077">slick::sim::NONE</a>, <a class="el" href="common_2order_8hpp_source.html#l00160">slick::sim::PENDING_NEW</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="exchange_8cpp_source.html#l00607">publishTradeSummary()</a>, <a class="el" href="exchange_8cpp_source.html#l00460">rejectNewOrderRequest()</a>, <a class="el" href="common_2order_8hpp_source.html#l00304">slick::sim::Order::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="common_2order_8hpp_source.html#l00338">slick::sim::Order::resetFillAccounting()</a>, <a class="el" href="exchange_8cpp_source.html#l00896">sendOrderNewPending()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="common_2order_8hpp_source.html#l00289">slick::sim::OrderIdentity::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="common_2order_8hpp_source.html#l00308">slick::sim::Order::time_in_force</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>, <a class="el" href="messages_8hpp_source.html#l00079">slick::sim::UNKNOWN_CONTRACT</a>, <a class="el" href="common_2order_8hpp_source.html#l00290">slick::sim::OrderIdentity::user_id</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>.</p>
 
 </div>
 </div>
@@ -705,11 +820,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00871">871</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00884">884</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00210">market_changed_symbols_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00237">market_changed_symbols_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00779">applyMarketOrder()</a>, and <a class="el" href="exchange_8cpp_source.html#l00848">replayMarketTrade()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00792">applyMarketOrder()</a>, and <a class="el" href="exchange_8cpp_source.html#l00861">replayMarketTrade()</a>.</p>
 
 </div>
 </div>
@@ -736,9 +851,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00147">147</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00156">156</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00218">matching_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00245">matching_</a>.</p>
 
 </div>
 </div>
@@ -765,9 +880,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00048">48</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00051">51</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>.</p>
 
 </div>
 </div>
@@ -794,11 +909,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00065">65</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00074">74</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="messages_8hpp_source.html#l00077">slick::sim::NONE</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00317">handleModifyOrderRequest()</a>, and <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00330">handleModifyOrderRequest()</a>, and <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -828,11 +943,11 @@ Protected Attributes</h2></td></tr>
 <p>Public trade ids, one independent sequence per venue. </p>
 <p>Exchange-thread only, so a plain increment is enough. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00133">133</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00142">142</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00192">next_trade_id_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00219">next_trade_id_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00237">slick::sim::exch::CoinbaseExchange::onMarketTradesSnapshot()</a>, and <a class="el" href="exchange_8cpp_source.html#l00594">publishTradeSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00237">slick::sim::exch::CoinbaseExchange::onMarketTradesSnapshot()</a>, and <a class="el" href="exchange_8cpp_source.html#l00607">publishTradeSummary()</a>.</p>
 
 </div>
 </div>
@@ -865,9 +980,9 @@ Protected Attributes</h2></td></tr>
 
 <p>Reimplemented in <a class="el" href="classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html#a538442359bb3ea361c5dbd9fdce84e05">slick::sim::exch::CoinbaseExchange</a>, and <a class="el" href="classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html#ad87a42683279d2f56afdef33ff400a89">slick::sim::exch::HyperliquidExchange</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00165">165</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00174">174</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>.</p>
 
 </div>
 </div>
@@ -894,11 +1009,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00162">162</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00175">175</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8cpp_source.html#l00378">handleCancelOrderRequest()</a>, <a class="el" href="exchange_8hpp_source.html#l00154">handleMdSubscription()</a>, <a class="el" href="exchange_8hpp_source.html#l00155">handleMdUnsubscription()</a>, <a class="el" href="exchange_8cpp_source.html#l00317">handleModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>, <a class="el" href="messages_8hpp_source.html#l00235">slick::sim::MD_SUBSCRIPTION</a>, <a class="el" href="messages_8hpp_source.html#l00236">slick::sim::MD_UNSUBSCRIPTION</a>, <a class="el" href="messages_8hpp_source.html#l00226">slick::sim::NEW_ORDER_SINGLE</a>, <a class="el" href="messages_8hpp_source.html#l00227">slick::sim::ORDER_CANCEL_REQUEST</a>, <a class="el" href="messages_8hpp_source.html#l00228">slick::sim::ORDER_REPLACE_REQUEST</a>, <a class="el" href="exchange_8hpp_source.html#l00182">order_request_cursor_</a>, and <a class="el" href="exchange_8hpp_source.html#l00170">request_queue_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8cpp_source.html#l00391">handleCancelOrderRequest()</a>, <a class="el" href="exchange_8hpp_source.html#l00163">handleMdSubscription()</a>, <a class="el" href="exchange_8hpp_source.html#l00164">handleMdUnsubscription()</a>, <a class="el" href="exchange_8cpp_source.html#l00330">handleModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>, <a class="el" href="messages_8hpp_source.html#l00235">slick::sim::MD_SUBSCRIPTION</a>, <a class="el" href="messages_8hpp_source.html#l00236">slick::sim::MD_UNSUBSCRIPTION</a>, <a class="el" href="messages_8hpp_source.html#l00226">slick::sim::NEW_ORDER_SINGLE</a>, <a class="el" href="messages_8hpp_source.html#l00227">slick::sim::ORDER_CANCEL_REQUEST</a>, <a class="el" href="messages_8hpp_source.html#l00228">slick::sim::ORDER_REPLACE_REQUEST</a>, <a class="el" href="exchange_8hpp_source.html#l00193">order_request_cursor_</a>, and <a class="el" href="exchange_8hpp_source.html#l00181">request_queue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>.</p>
 
 </div>
 </div>
@@ -929,11 +1044,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00566">566</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00579">579</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="market__data_8hpp_source.html#l00022">slick::sim::LEVEL</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00073">slick::sim::MDLevelUpdate::num_level_update</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="market__data_8hpp_source.html#l00022">slick::sim::LEVEL</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00073">slick::sim::MDLevelUpdate::num_level_update</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00546">flushMarketDataCaches()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00559">flushMarketDataCaches()</a>.</p>
 
 </div>
 </div>
@@ -969,9 +1084,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00531">531</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00544">544</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00021">slick::sim::BOOK</a>, <a class="el" href="market__data_8hpp_source.html#l00106">slick::sim::MarketDataUpdate::data</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="classslick_1_1sim_1_1OrderBook.html#abf00ae9f7ae85d37f4dc222161d40f3b">slick::sim::OrderBook::populateMDBookUpdate()</a>, <a class="el" href="market__data_8hpp_source.html#l00103">slick::sim::MarketDataUpdate::symbol</a>, <a class="el" href="order__book_8hpp_source.html#l00067">slick::sim::OrderBook::symbolName()</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, <a class="el" href="market__data_8hpp_source.html#l00068">slick::sim::MDBookUpdate::update_index</a>, <a class="el" href="market__data_8hpp_source.html#l00104">slick::sim::MarketDataUpdate::venue</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00021">slick::sim::BOOK</a>, <a class="el" href="market__data_8hpp_source.html#l00106">slick::sim::MarketDataUpdate::data</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="classslick_1_1sim_1_1OrderBook.html#abf00ae9f7ae85d37f4dc222161d40f3b">slick::sim::OrderBook::populateMDBookUpdate()</a>, <a class="el" href="market__data_8hpp_source.html#l00103">slick::sim::MarketDataUpdate::symbol</a>, <a class="el" href="order__book_8hpp_source.html#l00067">slick::sim::OrderBook::symbolName()</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, <a class="el" href="market__data_8hpp_source.html#l00068">slick::sim::MDBookUpdate::update_index</a>, <a class="el" href="market__data_8hpp_source.html#l00104">slick::sim::MarketDataUpdate::venue</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
 </div>
 </div>
@@ -1002,11 +1117,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00580">580</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00593">593</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00098">slick::sim::MDOrderUpdate::num_orders</a>, <a class="el" href="market__data_8hpp_source.html#l00023">slick::sim::ORDER</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00098">slick::sim::MDOrderUpdate::num_orders</a>, <a class="el" href="market__data_8hpp_source.html#l00023">slick::sim::ORDER</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00546">flushMarketDataCaches()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00559">flushMarketDataCaches()</a>.</p>
 
 </div>
 </div>
@@ -1040,11 +1155,11 @@ Protected Attributes</h2></td></tr>
 <p>Publishes an accepted subscription response without a snapshot payload. </p>
 <p>The publisher's channel handler interprets the empty response; ticker subscriptions use it to confirm an empty snapshot. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00433">433</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00446">446</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00146">slick::sim::MDSubscriptionResponse::channel</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00128">slick::sim::NONE</a>, <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00146">slick::sim::MDSubscriptionResponse::channel</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00128">slick::sim::NONE</a>, <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00081">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00088">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>.</p>
 
 </div>
 </div>
@@ -1078,9 +1193,9 @@ Protected Attributes</h2></td></tr>
 <p>Frames the SUB_RESPONSE for a venue's trade channel from the symbol's recent-trade history, split against the book snapshot the subscriber receives with it. </p>
 <p>See <a class="el" href="structslick_1_1sim_1_1MDTradeSnapshotResponse.html" title="Payload of a SUB_RESPONSE for a venue&#39;s trade channel.">MDTradeSnapshotResponse</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00633">633</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00646">646</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00146">slick::sim::MDSubscriptionResponse::channel</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="market__data_8hpp_source.html#l00044">slick::sim::F_NOT_IN_BOOK</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00128">slick::sim::NONE</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>, <a class="el" href="symbol_8hpp_source.html#l00046">slick::sim::exch::Symbol::symbol_</a>, <a class="el" href="symbol_8hpp_source.html#l00054">slick::sim::exch::Symbol::trade_history_</a>, <a class="el" href="market__data_8hpp_source.html#l00187">slick::sim::MDTradeSnapshotResponse::trades</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00146">slick::sim::MDSubscriptionResponse::channel</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="market__data_8hpp_source.html#l00044">slick::sim::F_NOT_IN_BOOK</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="market__data_8hpp_source.html#l00128">slick::sim::NONE</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>, <a class="el" href="symbol_8hpp_source.html#l00046">slick::sim::exch::Symbol::symbol_</a>, <a class="el" href="symbol_8hpp_source.html#l00054">slick::sim::exch::Symbol::trade_history_</a>, <a class="el" href="market__data_8hpp_source.html#l00187">slick::sim::MDTradeSnapshotResponse::trades</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00399">slick::sim::exch::HyperliquidExchange::handleMdSubscription()</a>, and <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00237">slick::sim::exch::CoinbaseExchange::onMarketTradesSnapshot()</a>.</p>
 
@@ -1116,11 +1231,11 @@ Protected Attributes</h2></td></tr>
 <p>Publishes one trade onto the instrument's public tape and records it in the symbol's recent-trade history, which serves the subscribe snapshot. </p>
 <p>Every trade the simulator prints goes through here. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00594">594</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00607">607</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00384">slick::sim::TradeSummaryInfo::aggressor_side</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="market__data_8hpp_source.html#l00037">slick::sim::F_NONE</a>, <a class="el" href="symbol_8hpp_source.html#l00042">slick::sim::exch::Symbol::id_</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00133">nextVenueTradeId()</a>, <a class="el" href="messages_8hpp_source.html#l00392">slick::sim::TradeSummaryInfo::num_orders</a>, <a class="el" href="messages_8hpp_source.html#l00385">slick::sim::TradeSummaryInfo::price</a>, <a class="el" href="messages_8hpp_source.html#l00386">slick::sim::TradeSummaryInfo::qty</a>, <a class="el" href="symbol_8hpp_source.html#l00169">slick::sim::exch::Symbol::recordTrade()</a>, <a class="el" href="symbol_8hpp_source.html#l00046">slick::sim::exch::Symbol::symbol_</a>, <a class="el" href="messages_8hpp_source.html#l00336">slick::sim::TradeSummary::timestamp</a>, <a class="el" href="messages_8hpp_source.html#l00382">slick::sim::TradeSummaryInfo::timestamp</a>, <a class="el" href="market__data_8hpp_source.html#l00027">slick::sim::TRADE_SUMMARY</a>, <a class="el" href="messages_8hpp_source.html#l00393">slick::sim::TradeSummaryInfo::Trades</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00384">slick::sim::TradeSummaryInfo::aggressor_side</a>, <a class="el" href="fixed__string_8hpp_source.html#l00072">slick::sim::utils::fixed_string&lt; N &gt;::data()</a>, <a class="el" href="market__data_8hpp_source.html#l00037">slick::sim::F_NONE</a>, <a class="el" href="symbol_8hpp_source.html#l00042">slick::sim::exch::Symbol::id_</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="exchange_8hpp_source.html#l00142">nextVenueTradeId()</a>, <a class="el" href="messages_8hpp_source.html#l00392">slick::sim::TradeSummaryInfo::num_orders</a>, <a class="el" href="messages_8hpp_source.html#l00385">slick::sim::TradeSummaryInfo::price</a>, <a class="el" href="messages_8hpp_source.html#l00386">slick::sim::TradeSummaryInfo::qty</a>, <a class="el" href="symbol_8hpp_source.html#l00169">slick::sim::exch::Symbol::recordTrade()</a>, <a class="el" href="symbol_8hpp_source.html#l00046">slick::sim::exch::Symbol::symbol_</a>, <a class="el" href="messages_8hpp_source.html#l00336">slick::sim::TradeSummary::timestamp</a>, <a class="el" href="messages_8hpp_source.html#l00382">slick::sim::TradeSummaryInfo::timestamp</a>, <a class="el" href="market__data_8hpp_source.html#l00027">slick::sim::TRADE_SUMMARY</a>, <a class="el" href="messages_8hpp_source.html#l00393">slick::sim::TradeSummaryInfo::Trades</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00317">handleModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00848">replayMarketTrade()</a>, and <a class="el" href="exchange_8cpp_source.html#l00822">restMarketOrder()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00330">handleModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00861">replayMarketTrade()</a>, and <a class="el" href="exchange_8cpp_source.html#l00835">restMarketOrder()</a>.</p>
 
 </div>
 </div>
@@ -1179,9 +1294,9 @@ Protected Attributes</h2></td></tr>
 <p>Adjusts the phantom (market-mirroring) quantity at an existing (side, price) level toward target_qty, leaving the simulator's own orders alone. </p>
 <p>Offsets any reduction a trade print already applied at that price so the same quantity is not removed twice. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00702">702</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00715">715</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="symbol_8hpp_source.html#l00198">slick::sim::exch::Symbol::findOrder()</a>, <a class="el" href="utils_2order_8hpp_source.html#l00010">slick::sim::utils::nextOrderId()</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="exchange_8hpp_source.html#l00203">phantom_reductions_</a>, <a class="el" href="symbol_8hpp_source.html#l00140">slick::sim::exch::Symbol::takeTradedQty()</a>, and <a class="el" href="order__book_8hpp_source.html#l00037">slick::sim::to_book_side()</a>.</p>
+<p class="reference">References <a class="el" href="symbol_8hpp_source.html#l00198">slick::sim::exch::Symbol::findOrder()</a>, <a class="el" href="utils_2order_8hpp_source.html#l00010">slick::sim::utils::nextOrderId()</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="exchange_8hpp_source.html#l00230">phantom_reductions_</a>, <a class="el" href="symbol_8hpp_source.html#l00140">slick::sim::exch::Symbol::takeTradedQty()</a>, and <a class="el" href="order__book_8hpp_source.html#l00037">slick::sim::to_book_side()</a>.</p>
 
 </div>
 </div>
@@ -1212,11 +1327,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00503">503</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00516">516</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00284">slick::sim::Request::cancel_order</a>, <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="types_8hpp_source.html#l00028">slick::sim::NULL_PRICE</a>, <a class="el" href="messages_8hpp_source.html#l00234">slick::sim::REJECT</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, and <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>.</p>
+<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00284">slick::sim::Request::cancel_order</a>, <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="types_8hpp_source.html#l00028">slick::sim::NULL_PRICE</a>, <a class="el" href="messages_8hpp_source.html#l00234">slick::sim::REJECT</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, and <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00378">handleCancelOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00391">handleCancelOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -1247,9 +1362,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00416">416</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00429">429</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00267">slick::sim::MDSubscriptionMessage::channel</a>, <a class="el" href="market__data_8hpp_source.html#l00146">slick::sim::MDSubscriptionResponse::channel</a>, <a class="el" href="exchange_8hpp_source.html#l00172">md_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00285">slick::sim::Request::md_subscription</a>, <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00267">slick::sim::MDSubscriptionMessage::channel</a>, <a class="el" href="market__data_8hpp_source.html#l00146">slick::sim::MDSubscriptionResponse::channel</a>, <a class="el" href="exchange_8hpp_source.html#l00183">md_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00285">slick::sim::Request::md_subscription</a>, <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="market__data_8hpp_source.html#l00105">slick::sim::MarketDataUpdate::type</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
 </div>
 </div>
@@ -1280,11 +1395,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00474">474</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00487">487</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="messages_8hpp_source.html#l00283">slick::sim::Request::modify_order</a>, <a class="el" href="messages_8hpp_source.html#l00234">slick::sim::REJECT</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, and <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>.</p>
+<p class="reference">References <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="messages_8hpp_source.html#l00283">slick::sim::Request::modify_order</a>, <a class="el" href="messages_8hpp_source.html#l00234">slick::sim::REJECT</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, and <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00317">handleModifyOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00330">handleModifyOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -1315,11 +1430,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00447">447</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00460">460</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00282">slick::sim::Request::add_order</a>, <a class="el" href="messages_8hpp_source.html#l00241">slick::sim::AddOrderMessage::client_order_id</a>, <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="messages_8hpp_source.html#l00245">slick::sim::AddOrderMessage::price</a>, <a class="el" href="messages_8hpp_source.html#l00246">slick::sim::AddOrderMessage::qty</a>, <a class="el" href="messages_8hpp_source.html#l00234">slick::sim::REJECT</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, and <a class="el" href="messages_8hpp_source.html#l00240">slick::sim::AddOrderMessage::user_id</a>.</p>
+<p class="reference">References <a class="el" href="messages_8hpp_source.html#l00282">slick::sim::Request::add_order</a>, <a class="el" href="messages_8hpp_source.html#l00241">slick::sim::AddOrderMessage::client_order_id</a>, <a class="el" href="timestamp_8hpp_source.html#l00093">slick::sim::utils::get_current_time_ns()</a>, <a class="el" href="messages_8hpp_source.html#l00245">slick::sim::AddOrderMessage::price</a>, <a class="el" href="messages_8hpp_source.html#l00246">slick::sim::AddOrderMessage::qty</a>, <a class="el" href="messages_8hpp_source.html#l00234">slick::sim::REJECT</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="messages_8hpp_source.html#l00280">slick::sim::Request::request_tag</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00273">slick::sim::Request::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00272">slick::sim::Request::time_stamp</a>, and <a class="el" href="messages_8hpp_source.html#l00240">slick::sim::AddOrderMessage::user_id</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -1353,9 +1468,9 @@ Protected Attributes</h2></td></tr>
 <p>Replays a market trade as an aggressor order at the trade's price and quantity, so a client order queued ahead of the market orders it filled is filled first. </p>
 <p>The venue's order updates for those orders follow and set each to its reported quantity. A remainder does not rest, because the venue reports the aggressor's residual as an order of its own. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00848">848</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00861">861</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__events_8hpp_source.html#l00044">slick::sim::exch::MarketTradeEvent::aggressor</a>, <a class="el" href="exchange_8cpp_source.html#l00871">markMarketChanged()</a>, <a class="el" href="classslick_1_1sim_1_1engine_1_1MatchingEngine.html#a136205425be2dfea23c475d94fb4b80e">slick::sim::engine::MatchingEngine::match()</a>, <a class="el" href="symbol_8hpp_source.html#l00047">slick::sim::exch::Symbol::matching_engine_</a>, <a class="el" href="utils_2order_8hpp_source.html#l00010">slick::sim::utils::nextOrderId()</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__events_8hpp_source.html#l00042">slick::sim::exch::MarketTradeEvent::price</a>, <a class="el" href="exchange_8cpp_source.html#l00594">publishTradeSummary()</a>, and <a class="el" href="market__events_8hpp_source.html#l00045">slick::sim::exch::MarketTradeEvent::transact_time</a>.</p>
+<p class="reference">References <a class="el" href="market__events_8hpp_source.html#l00044">slick::sim::exch::MarketTradeEvent::aggressor</a>, <a class="el" href="exchange_8cpp_source.html#l00884">markMarketChanged()</a>, <a class="el" href="classslick_1_1sim_1_1engine_1_1MatchingEngine.html#a136205425be2dfea23c475d94fb4b80e">slick::sim::engine::MatchingEngine::match()</a>, <a class="el" href="symbol_8hpp_source.html#l00047">slick::sim::exch::Symbol::matching_engine_</a>, <a class="el" href="utils_2order_8hpp_source.html#l00010">slick::sim::utils::nextOrderId()</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__events_8hpp_source.html#l00042">slick::sim::exch::MarketTradeEvent::price</a>, <a class="el" href="exchange_8cpp_source.html#l00607">publishTradeSummary()</a>, and <a class="el" href="market__events_8hpp_source.html#l00045">slick::sim::exch::MarketTradeEvent::transact_time</a>.</p>
 
 </div>
 </div>
@@ -1382,9 +1497,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00042">42</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00045">45</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00170">request_queue_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00181">request_queue_</a>.</p>
 
 </div>
 </div>
@@ -1411,9 +1526,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00045">45</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00048">48</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>.</p>
 
 </div>
 </div>
@@ -1444,11 +1559,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00822">822</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00835">835</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__events_8hpp_source.html#l00016">slick::sim::exch::MarketOrderEvent::book_order_id</a>, <a class="el" href="market__events_8hpp_source.html#l00022">slick::sim::exch::MarketOrderEvent::book_priority</a>, <a class="el" href="classslick_1_1sim_1_1engine_1_1MatchingEngine.html#a136205425be2dfea23c475d94fb4b80e">slick::sim::engine::MatchingEngine::match()</a>, <a class="el" href="symbol_8hpp_source.html#l00047">slick::sim::exch::Symbol::matching_engine_</a>, <a class="el" href="types_8hpp_source.html#l00028">slick::sim::NULL_PRICE</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__events_8hpp_source.html#l00025">slick::sim::exch::MarketOrderEvent::price</a>, <a class="el" href="exchange_8cpp_source.html#l00594">publishTradeSummary()</a>, <a class="el" href="market__events_8hpp_source.html#l00032">slick::sim::exch::MarketOrderEvent::side</a>, <a class="el" href="order__book_8hpp_source.html#l00037">slick::sim::to_book_side()</a>, and <a class="el" href="market__events_8hpp_source.html#l00026">slick::sim::exch::MarketOrderEvent::transact_time</a>.</p>
+<p class="reference">References <a class="el" href="market__events_8hpp_source.html#l00016">slick::sim::exch::MarketOrderEvent::book_order_id</a>, <a class="el" href="market__events_8hpp_source.html#l00022">slick::sim::exch::MarketOrderEvent::book_priority</a>, <a class="el" href="classslick_1_1sim_1_1engine_1_1MatchingEngine.html#a136205425be2dfea23c475d94fb4b80e">slick::sim::engine::MatchingEngine::match()</a>, <a class="el" href="symbol_8hpp_source.html#l00047">slick::sim::exch::Symbol::matching_engine_</a>, <a class="el" href="types_8hpp_source.html#l00028">slick::sim::NULL_PRICE</a>, <a class="el" href="symbol_8hpp_source.html#l00048">slick::sim::exch::Symbol::order_book_</a>, <a class="el" href="market__events_8hpp_source.html#l00025">slick::sim::exch::MarketOrderEvent::price</a>, <a class="el" href="exchange_8cpp_source.html#l00607">publishTradeSummary()</a>, <a class="el" href="market__events_8hpp_source.html#l00032">slick::sim::exch::MarketOrderEvent::side</a>, <a class="el" href="order__book_8hpp_source.html#l00037">slick::sim::to_book_side()</a>, and <a class="el" href="market__events_8hpp_source.html#l00026">slick::sim::exch::MarketOrderEvent::transact_time</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00779">applyMarketOrder()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00792">applyMarketOrder()</a>.</p>
 
 </div>
 </div>
@@ -1479,11 +1594,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00926">926</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00939">939</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="common_2order_8hpp_source.html#l00318">slick::sim::Order::cum_quantity</a>, <a class="el" href="messages_8hpp_source.html#l00229">slick::sim::EXECUTION_REPORT</a>, <a class="el" href="common_2order_8hpp_source.html#l00320">slick::sim::Order::last_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00321">slick::sim::Order::last_fill_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00108">slick::sim::PENDING_CANCEL</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00368">slick::sim::setOrderIdentity()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, and <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>.</p>
+<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="common_2order_8hpp_source.html#l00318">slick::sim::Order::cum_quantity</a>, <a class="el" href="messages_8hpp_source.html#l00229">slick::sim::EXECUTION_REPORT</a>, <a class="el" href="common_2order_8hpp_source.html#l00320">slick::sim::Order::last_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00321">slick::sim::Order::last_fill_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00108">slick::sim::PENDING_CANCEL</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00368">slick::sim::setOrderIdentity()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, and <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00378">handleCancelOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00391">handleCancelOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -1514,11 +1629,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00883">883</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00896">896</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="messages_8hpp_source.html#l00229">slick::sim::EXECUTION_REPORT</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00105">slick::sim::NEW</a>, <a class="el" href="common_2order_8hpp_source.html#l00160">slick::sim::PENDING_NEW</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00368">slick::sim::setOrderIdentity()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, and <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>.</p>
+<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="messages_8hpp_source.html#l00229">slick::sim::EXECUTION_REPORT</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00105">slick::sim::NEW</a>, <a class="el" href="common_2order_8hpp_source.html#l00160">slick::sim::PENDING_NEW</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00368">slick::sim::setOrderIdentity()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, and <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -1549,11 +1664,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00905">905</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00918">918</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="messages_8hpp_source.html#l00229">slick::sim::EXECUTION_REPORT</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00111">slick::sim::PENDING_REPLACE</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="exchange_8hpp_source.html#l00171">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00368">slick::sim::setOrderIdentity()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, and <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>.</p>
+<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="messages_8hpp_source.html#l00229">slick::sim::EXECUTION_REPORT</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00111">slick::sim::PENDING_REPLACE</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="exchange_8hpp_source.html#l00182">response_queue_</a>, <a class="el" href="messages_8hpp_source.html#l00368">slick::sim::setOrderIdentity()</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, and <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00317">handleModifyOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00330">handleModifyOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -1580,9 +1695,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00052">52</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00053">53</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00186">enabled_</a>, <a class="el" href="exchange_8hpp_source.html#l00221">matching_keys_unread_</a>, <a class="el" href="exchange_8hpp_source.html#l00173">md_feed_</a>, <a class="el" href="exchange_8hpp_source.html#l00178">md_feeds_</a>, <a class="el" href="exchange_8hpp_source.html#l00185">md_publisher_</a>, <a class="el" href="exchange_8hpp_source.html#l00184">order_gateways_</a>, <a class="el" href="exchange_8hpp_source.html#l00165">poll()</a>, <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>, <a class="el" href="exchange_8hpp_source.html#l00181">run_</a>, <a class="el" href="exchange_8hpp_source.html#l00179">thread_</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, and <a class="el" href="exchange_8hpp_source.html#l00169">venue_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00197">enabled_</a>, <a class="el" href="exchange_8hpp_source.html#l00248">matching_keys_unread_</a>, <a class="el" href="exchange_8hpp_source.html#l00184">md_feed_</a>, <a class="el" href="exchange_8hpp_source.html#l00189">md_feeds_</a>, <a class="el" href="exchange_8hpp_source.html#l00196">md_publisher_</a>, <a class="el" href="exchange_8hpp_source.html#l00195">order_gateways_</a>, <a class="el" href="exchange_8hpp_source.html#l00174">poll()</a>, <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>, <a class="el" href="exchange_8hpp_source.html#l00192">run_</a>, <a class="el" href="exchange_8hpp_source.html#l00190">thread_</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, and <a class="el" href="exchange_8hpp_source.html#l00178">venue_</a>.</p>
 
 </div>
 </div>
@@ -1609,11 +1724,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00122">122</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8cpp_source.html#l00135">135</a> of file <a class="el" href="exchange_8cpp_source.html">exchange.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00173">md_feed_</a>, <a class="el" href="exchange_8hpp_source.html#l00178">md_feeds_</a>, <a class="el" href="exchange_8hpp_source.html#l00185">md_publisher_</a>, <a class="el" href="exchange_8hpp_source.html#l00180">md_thread_</a>, <a class="el" href="exchange_8hpp_source.html#l00184">order_gateways_</a>, <a class="el" href="exchange_8hpp_source.html#l00181">run_</a>, and <a class="el" href="exchange_8hpp_source.html#l00179">thread_</a>.</p>
+<p class="reference">References <a class="el" href="exchange_8hpp_source.html#l00184">md_feed_</a>, <a class="el" href="exchange_8hpp_source.html#l00189">md_feeds_</a>, <a class="el" href="exchange_8hpp_source.html#l00196">md_publisher_</a>, <a class="el" href="exchange_8hpp_source.html#l00191">md_thread_</a>, <a class="el" href="exchange_8hpp_source.html#l00195">order_gateways_</a>, <a class="el" href="exchange_8hpp_source.html#l00192">run_</a>, and <a class="el" href="exchange_8hpp_source.html#l00190">thread_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8hpp_source.html#l00035">~Exchange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8hpp_source.html#l00038">~Exchange()</a>.</p>
 
 </div>
 </div>
@@ -1641,9 +1756,9 @@ Protected Attributes</h2></td></tr>
 <p>Keys use the width of <a class="el" href="structslick_1_1sim_1_1AddOrderMessage.html#ae36b0960b9c2f811bd6a6b86e7f44b6d">AddOrderMessage::user_id</a>. </p>
 <p>Transparent functors let clientIdFor look up a string_view without allocating a temporary string, even when user_id exceeds the small-string buffer. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00226">226</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00253">253</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00208">clientIdFor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00221">clientIdFor()</a>.</p>
 
 </div>
 </div>
@@ -1667,9 +1782,37 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00186">186</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00197">197</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00020">Exchange()</a>, and <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00021">Exchange()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00059">slick::sim::exch::CoinbaseExchange::enabledFeeds()</a>, <a class="el" href="exchange_8cpp_source.html#l00116">enabledFeeds()</a>, and <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>.</p>
+
+</div>
+</div>
+<a id="a676834b3fe21c034de02d50ddde11242" name="a676834b3fe21c034de02d50ddde11242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a676834b3fe21c034de02d50ddde11242">&#9670;&#160;</a></span>instance_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string slick::sim::exch::Exchange::instance_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The config's <span class="tt">name</span>, one per instance of a venue that has several. <a class="el" href="structslick_1_1sim_1_1Empty.html">Empty</a> without one. </p>
+
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00180">180</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00021">Exchange()</a>, and <a class="el" href="exchange_8cpp_source.html#l00127">feedInfo()</a>.</p>
 
 </div>
 </div>
@@ -1696,9 +1839,9 @@ Protected Attributes</h2></td></tr>
 <p>Symbols a market event has changed and not yet published. </p>
 <p>A handful per venue, so a scan beats hashing - for as long as a venue flushes at the end of every packet, as CME and ICE do, which keeps the list to the symbols of one packet. A venue that flushed far less often would make markMarketChanged quadratic in its instrument count, and want a flag on <a class="el" href="structslick_1_1sim_1_1exch_1_1Symbol.html">Symbol</a> instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00210">210</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00237">237</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00862">flushMarketEvents()</a>, and <a class="el" href="exchange_8cpp_source.html#l00871">markMarketChanged()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00875">flushMarketEvents()</a>, and <a class="el" href="exchange_8cpp_source.html#l00884">markMarketChanged()</a>.</p>
 
 </div>
 </div>
@@ -1724,9 +1867,9 @@ Protected Attributes</h2></td></tr>
 
 <p>The engine assignMatching hands out. FIFO unless configureMatching says otherwise. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00218">218</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00245">245</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00241">assignMatching()</a>, <a class="el" href="exchange_8cpp_source.html#l00230">configureMatching()</a>, and <a class="el" href="exchange_8hpp_source.html#l00147">matchingConfig()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00254">assignMatching()</a>, <a class="el" href="exchange_8cpp_source.html#l00243">configureMatching()</a>, and <a class="el" href="exchange_8hpp_source.html#l00156">matchingConfig()</a>.</p>
 
 </div>
 </div>
@@ -1750,9 +1893,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00183">183</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00194">194</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00241">assignMatching()</a>, and <a class="el" href="exchange_8cpp_source.html#l00230">configureMatching()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00254">assignMatching()</a>, and <a class="el" href="exchange_8cpp_source.html#l00243">configureMatching()</a>.</p>
 
 </div>
 </div>
@@ -1778,9 +1921,9 @@ Protected Attributes</h2></td></tr>
 
 <p>The config sets matching keys and configureMatching has not read them, so <a class="el" href="#a450557643509b6c8281337444730dea3">start()</a> warns that this venue matches FIFO regardless. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00221">221</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00248">248</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00230">configureMatching()</a>, and <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00243">configureMatching()</a>, and <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>.</p>
 
 </div>
 </div>
@@ -1804,9 +1947,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00173">173</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00184">184</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00104">feedCliEndpoints()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00059">slick::sim::exch::CoinbaseExchange::poll()</a>, <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8hpp_source.html#l00200">forEachFeed()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00066">slick::sim::exch::CoinbaseExchange::poll()</a>, <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -1833,9 +1976,9 @@ Protected Attributes</h2></td></tr>
 <p>Feeds owned by the exchange and managed by base <a class="el" href="#a450557643509b6c8281337444730dea3">start()</a>/stop(). </p>
 <p>Hyperliquid creates them in its constructor, so <a class="el" href="#a450557643509b6c8281337444730dea3">start()</a> starts them. Coinbase creates and starts one per subscription; its vector is empty when <a class="el" href="#a450557643509b6c8281337444730dea3">start()</a> runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00178">178</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00189">189</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00097">slick::sim::exch::HyperliquidExchange::drainEventQueue()</a>, <a class="el" href="exchange_8cpp_source.html#l00104">feedCliEndpoints()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00081">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00399">slick::sim::exch::HyperliquidExchange::handleMdSubscription()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00190">slick::sim::exch::CoinbaseExchange::handleMdUnsubscription()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00021">slick::sim::exch::CoinbaseExchange::onMarketDataDisconnected()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00059">slick::sim::exch::CoinbaseExchange::poll()</a>, <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00097">slick::sim::exch::HyperliquidExchange::drainEventQueue()</a>, <a class="el" href="exchange_8hpp_source.html#l00200">forEachFeed()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00088">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00399">slick::sim::exch::HyperliquidExchange::handleMdSubscription()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00197">slick::sim::exch::CoinbaseExchange::handleMdUnsubscription()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00021">slick::sim::exch::CoinbaseExchange::onMarketDataDisconnected()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00066">slick::sim::exch::CoinbaseExchange::poll()</a>, <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -1859,9 +2002,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00185">185</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00196">196</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -1885,9 +2028,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00172">172</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00183">183</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00020">Exchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00081">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00399">slick::sim::exch::HyperliquidExchange::handleMdSubscription()</a>, <a class="el" href="exchange_8hpp_source.html#l00048">md_queue()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00566">publishLevelUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00531">publishMDBookUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00580">publishMDOrderUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00433">publishMdSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00633">publishTradeSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00594">publishTradeSummary()</a>, and <a class="el" href="exchange_8cpp_source.html#l00416">rejectMdSubscription()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00021">Exchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00088">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00399">slick::sim::exch::HyperliquidExchange::handleMdSubscription()</a>, <a class="el" href="exchange_8hpp_source.html#l00051">md_queue()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00579">publishLevelUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00544">publishMDBookUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00593">publishMDOrderUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00446">publishMdSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00646">publishTradeSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00607">publishTradeSummary()</a>, and <a class="el" href="exchange_8cpp_source.html#l00429">rejectMdSubscription()</a>.</p>
 
 </div>
 </div>
@@ -1911,9 +2054,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00180">180</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00191">191</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -1937,9 +2080,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00227">227</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00254">254</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00208">clientIdFor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00221">clientIdFor()</a>.</p>
 
 </div>
 </div>
@@ -1963,9 +2106,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00192">192</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00219">219</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8hpp_source.html#l00133">nextVenueTradeId()</a>, and <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00237">slick::sim::exch::CoinbaseExchange::onMarketTradesSnapshot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8hpp_source.html#l00142">nextVenueTradeId()</a>, and <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00237">slick::sim::exch::CoinbaseExchange::onMarketTradesSnapshot()</a>.</p>
 
 </div>
 </div>
@@ -1989,9 +2132,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00184">184</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00195">195</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -2015,9 +2158,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00182">182</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00193">193</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>.</p>
 
 </div>
 </div>
@@ -2041,9 +2184,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00203">203</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00230">230</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00702">reconcilePhantomQty()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00715">reconcilePhantomQty()</a>.</p>
 
 </div>
 </div>
@@ -2070,9 +2213,9 @@ Protected Attributes</h2></td></tr>
 <p>Whether flushMarketDataCaches publishes the per-order (<a class="el" href="namespaceslick_1_1sim.html#ad1b99a9a1b8e271f9197953c4b44ae11ab49400a2fca0c7c2728b60b0d44ade65">MDUpdateType::ORDER</a>) frames the book produces. </p>
 <p>Off by default: only a venue with an order-by-order feed reads them, and every other venue would pay md_queue bandwidth for frames its publisher discards. An adapter that publishes MBO sets it in its constructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00191">191</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00218">218</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00546">flushMarketDataCaches()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00559">flushMarketDataCaches()</a>.</p>
 
 </div>
 </div>
@@ -2096,9 +2239,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00170">170</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00181">181</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00020">Exchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00162">processRequest()</a>, and <a class="el" href="exchange_8hpp_source.html#l00042">request_queue()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00021">Exchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00175">processRequest()</a>, and <a class="el" href="exchange_8hpp_source.html#l00045">request_queue()</a>.</p>
 
 </div>
 </div>
@@ -2122,9 +2265,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00171">171</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00182">182</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00020">Exchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00241">assignMatching()</a>, <a class="el" href="exchange_8cpp_source.html#l00503">rejectCancelOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00474">rejectModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00447">rejectNewOrderRequest()</a>, <a class="el" href="exchange_8hpp_source.html#l00045">response_queue()</a>, <a class="el" href="exchange_8cpp_source.html#l00926">sendOrderCancelPending()</a>, <a class="el" href="exchange_8cpp_source.html#l00883">sendOrderNewPending()</a>, and <a class="el" href="exchange_8cpp_source.html#l00905">sendOrderReplacePending()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00023">slick::sim::exch::CoinbaseExchange::CoinbaseExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00021">Exchange()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00023">slick::sim::exch::HyperliquidExchange::HyperliquidExchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00254">assignMatching()</a>, <a class="el" href="exchange_8cpp_source.html#l00516">rejectCancelOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00487">rejectModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00460">rejectNewOrderRequest()</a>, <a class="el" href="exchange_8hpp_source.html#l00048">response_queue()</a>, <a class="el" href="exchange_8cpp_source.html#l00939">sendOrderCancelPending()</a>, <a class="el" href="exchange_8cpp_source.html#l00896">sendOrderNewPending()</a>, and <a class="el" href="exchange_8cpp_source.html#l00918">sendOrderReplacePending()</a>.</p>
 
 </div>
 </div>
@@ -2148,9 +2291,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00181">181</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00192">192</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -2177,9 +2320,9 @@ Protected Attributes</h2></td></tr>
 <p>Self-match prevention mode applied to every symbol on this venue, from the <span class="tt">self_match_prevention</span> config key. </p>
 <p>Stamped onto each <a class="el" href="structslick_1_1sim_1_1exch_1_1Symbol.html">Symbol</a> as it is created. </p>
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00216">216</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00243">243</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00241">assignMatching()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00254">assignMatching()</a>.</p>
 
 </div>
 </div>
@@ -2203,9 +2346,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00179">179</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00190">190</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00122">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>, and <a class="el" href="exchange_8cpp_source.html#l00135">stop()</a>.</p>
 
 </div>
 </div>
@@ -2229,9 +2372,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00169">169</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="exchange_8hpp_source.html#l00178">178</a> of file <a class="el" href="exchange_8hpp_source.html">exchange.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00020">Exchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00230">configureMatching()</a>, <a class="el" href="exchange_8cpp_source.html#l00378">handleCancelOrderRequest()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00081">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00399">slick::sim::exch::HyperliquidExchange::handleMdSubscription()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00190">slick::sim::exch::CoinbaseExchange::handleMdUnsubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00470">slick::sim::exch::HyperliquidExchange::handleMdUnsubscription()</a>, <a class="el" href="exchange_8cpp_source.html#l00317">handleModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00255">handleNewOrderRequest()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00083">slick::sim::exch::HyperliquidExchange::onHyperliquidDisconnected()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00185">slick::sim::exch::CoinbaseExchange::onLevel2Updates()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00021">slick::sim::exch::CoinbaseExchange::onMarketDataDisconnected()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00287">slick::sim::exch::CoinbaseExchange::onMarketTrades()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00237">slick::sim::exch::CoinbaseExchange::onMarketTradesSnapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00566">publishLevelUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00531">publishMDBookUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00580">publishMDOrderUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00433">publishMdSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00633">publishTradeSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00594">publishTradeSummary()</a>, <a class="el" href="exchange_8cpp_source.html#l00416">rejectMdSubscription()</a>, and <a class="el" href="exchange_8cpp_source.html#l00052">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="exchange_8cpp_source.html#l00021">Exchange()</a>, <a class="el" href="exchange_8cpp_source.html#l00243">configureMatching()</a>, <a class="el" href="exchange_8cpp_source.html#l00127">feedInfo()</a>, <a class="el" href="exchange_8cpp_source.html#l00391">handleCancelOrderRequest()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00088">slick::sim::exch::CoinbaseExchange::handleMdSubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00399">slick::sim::exch::HyperliquidExchange::handleMdSubscription()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00197">slick::sim::exch::CoinbaseExchange::handleMdUnsubscription()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00470">slick::sim::exch::HyperliquidExchange::handleMdUnsubscription()</a>, <a class="el" href="exchange_8cpp_source.html#l00330">handleModifyOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00268">handleNewOrderRequest()</a>, <a class="el" href="hyperliquid__exchange_8cpp_source.html#l00083">slick::sim::exch::HyperliquidExchange::onHyperliquidDisconnected()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00185">slick::sim::exch::CoinbaseExchange::onLevel2Updates()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00021">slick::sim::exch::CoinbaseExchange::onMarketDataDisconnected()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00287">slick::sim::exch::CoinbaseExchange::onMarketTrades()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00237">slick::sim::exch::CoinbaseExchange::onMarketTradesSnapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00579">publishLevelUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00544">publishMDBookUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00593">publishMDOrderUpdate()</a>, <a class="el" href="exchange_8cpp_source.html#l00446">publishMdSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00646">publishTradeSubscriptionResponse()</a>, <a class="el" href="exchange_8cpp_source.html#l00607">publishTradeSummary()</a>, <a class="el" href="exchange_8cpp_source.html#l00429">rejectMdSubscription()</a>, and <a class="el" href="exchange_8cpp_source.html#l00053">start()</a>.</p>
 
 </div>
 </div>

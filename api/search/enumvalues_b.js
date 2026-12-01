@@ -10,10 +10,12 @@ var searchData=
   ['license_5frequired_7',['LICENSE_REQUIRED',['../namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337a092ea8b245441d3d598f55386cc8143c',1,'slick::sim']]],
   ['limit_8',['LIMIT',['../namespaceslick_1_1sim.html#ab9b0e5b0cc44f95f4209fd4e0cd7566ba3d49b5cb41d88e381beb0d887d7023a2',1,'slick::sim']]],
   ['liquidation_9',['LIQUIDATION',['../namespaceslick_1_1sim.html#ab9b0e5b0cc44f95f4209fd4e0cd7566ba0be41ffc415fb247092a83c59ac57dd2',1,'slick::sim']]],
-  ['list_5frejects_10',['LIST_REJECTS',['../namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a58d45be3f3d555d48b7ccc88158536cf',1,'slick::sim']]],
-  ['list_5ftargets_11',['LIST_TARGETS',['../namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a91001f35698f2c6a0f153a43ca2be48b',1,'slick::sim']]],
-  ['loading_12',['LOADING',['../namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8af9f6955ebca09a484157c05f80acd65e',1,'slick::sim']]],
-  ['logon_5freject_13',['LOGON_REJECT',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a7aeff389ed16ff9ffc718c5abfbc1e83',1,'slick::sim']]],
-  ['logon_5freply_14',['LOGON_REPLY',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a1fa1a9650f4f6f0e119982c9b1de3fbd',1,'slick::sim']]],
-  ['logon_5frequest_15',['LOGON_REQUEST',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a1ec952798e0c8cf522571a629d700a55',1,'slick::sim']]]
+  ['list_5ffeeds_10',['LIST_FEEDS',['../namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2ac5bc2f3969a49bb6061cc3a345f9a24e',1,'slick::sim']]],
+  ['list_5frejects_11',['LIST_REJECTS',['../namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a58d45be3f3d555d48b7ccc88158536cf',1,'slick::sim']]],
+  ['list_5ftargets_12',['LIST_TARGETS',['../namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2a91001f35698f2c6a0f153a43ca2be48b',1,'slick::sim']]],
+  ['live_13',['LIVE',['../namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1af35d25277cc50c27cf7b5d69181dd381',1,'slick::sim::md_feed']]],
+  ['loading_14',['LOADING',['../namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8af9f6955ebca09a484157c05f80acd65e',1,'slick::sim']]],
+  ['logon_5freject_15',['LOGON_REJECT',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a7aeff389ed16ff9ffc718c5abfbc1e83',1,'slick::sim']]],
+  ['logon_5freply_16',['LOGON_REPLY',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a1fa1a9650f4f6f0e119982c9b1de3fbd',1,'slick::sim']]],
+  ['logon_5frequest_17',['LOGON_REQUEST',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a1ec952798e0c8cf522571a629d700a55',1,'slick::sim']]]
 ];

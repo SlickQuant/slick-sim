@@ -23,6 +23,7 @@ var hierarchy =
       [ "slick::sim::exch::HyperliquidExchange", "classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html", null ]
     ] ],
     [ "slick::sim::exch::ExchangeRegistry", "classslick_1_1sim_1_1exch_1_1ExchangeRegistry.html", null ],
+    [ "slick::sim::exch::FeedInfo", "structslick_1_1sim_1_1exch_1_1FeedInfo.html", null ],
     [ "slick::sim::FeedStatusMessage", "structslick_1_1sim_1_1FeedStatusMessage.html", null ],
     [ "slick::sim::Fill", "structslick_1_1sim_1_1Fill.html", null ],
     [ "slick::sim::utils::fixed_string&lt; N &gt;", "classslick_1_1sim_1_1utils_1_1fixed__string.html", null ],

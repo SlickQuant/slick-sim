@@ -95,5 +95,6 @@ var searchData=
   ['cum_5fvalue_92',['cum_value',['../structslick_1_1sim_1_1Order.html#a1b31ca4e5b7ca3c59509af04b6d4cfa8',1,'slick::sim::Order']]],
   ['cum_5fvalue_5ft_93',['cum_value_t',['../namespaceslick_1_1sim.html#ac4adf422aeea307083bc2475affc410f',1,'slick::sim']]],
   ['current_5fns_94',['current_ns',['../structslick_1_1sim_1_1FeedStatusMessage.html#a7b00228051629ffe750031b5b883d249',1,'slick::sim::FeedStatusMessage']]],
-  ['cxlrejectreason_95',['CxlRejectReason',['../namespaceslick_1_1sim.html#a803d0095c5e6453f6609fb091f8b5562',1,'slick::sim']]]
+  ['cut_5ftext_95',['cut_text',['../namespaceslick_1_1sim_1_1cli.html#a9d44bbc43e79303671b0878f6e6b0cd1',1,'slick::sim::cli']]],
+  ['cxlrejectreason_96',['CxlRejectReason',['../namespaceslick_1_1sim.html#a803d0095c5e6453f6609fb091f8b5562',1,'slick::sim']]]
 ];

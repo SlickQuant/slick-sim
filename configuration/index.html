@@ -1521,6 +1521,12 @@ segment between runs if that is not what you want. Windows frees a segment with 
 <td>Both</td>
 </tr>
 <tr>
+<td><code>enabled</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Both</td>
+</tr>
+<tr>
 <td><code>base_url</code></td>
 <td>string</td>
 <td><code>"https://api.hyperliquid.xyz"</code></td>
@@ -1540,8 +1546,9 @@ is silently ignored.</p>
 runs in <strong>self-contained mode</strong>: books start empty and the only liquidity is what clients submit.
 This supported mode uses the same order-entry and market-data APIs as live shadowing. See
 <a href="../architecture/#operating-modes">Operating modes</a>.</p>
-<p>To disable a live feed without deleting the block, change its <code>type</code> to something the adapter does not
-recognise — there is no <code>enabled</code> flag on a feed entry.</p>
+<p>To disable a feed without deleting the block, set <code>"enabled": false</code> on it.</p>
+<p>An exchange's enabled feeds are all live or all <a href="../pcap-replay/">pcap</a>, across its segments or
+silos: startup stops on a mix. The CLI's <a href="../cli/#commands"><code>feeds</code></a> lists what is enabled.</p>
 <p>The two venues treat feeds differently:</p>
 <ul>
 <li><strong>Coinbase</strong> — the entry only sets an internal <code>use_live_feed_</code> flag. Feed objects are created

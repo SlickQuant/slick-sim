@@ -17,6 +17,11 @@ var namespaceslick_1_1sim_1_1md__feed =
     [ "CoinbaseLiveWSFeed", "classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html", "classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed" ],
     [ "HyperliquidFeedCallbacks", "structslick_1_1sim_1_1md__feed_1_1HyperliquidFeedCallbacks.html", "structslick_1_1sim_1_1md__feed_1_1HyperliquidFeedCallbacks" ],
     [ "HyperliquidLiveWSFeed", "classslick_1_1sim_1_1md__feed_1_1HyperliquidLiveWSFeed.html", "classslick_1_1sim_1_1md__feed_1_1HyperliquidLiveWSFeed" ],
+    [ "FeedKind", "namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1", [
+      [ "LIVE", "namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1af35d25277cc50c27cf7b5d69181dd381", null ],
+      [ "PCAP", "namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1ab78ade359b909dfbcece479f0ca495b8", null ]
+    ] ],
+    [ "kind_name", "namespaceslick_1_1sim_1_1md__feed.html#a93bb67d0b819ae74cf3ea71e9f06f50d", null ],
     [ "parse_ipv4", "namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d", null ],
     [ "parse_pcap_lines", "namespaceslick_1_1sim_1_1md__feed.html#a4f5d0e5a179ad2ccec3694f0ef096e87", null ],
     [ "parse_utc_time_ns", "namespaceslick_1_1sim_1_1md__feed.html#a42f270bfc451673b42b0f9e4eb7b917d", null ],

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.9.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -101,6 +101,8 @@ Classes</h2></td></tr>
 <tr class="memitem:Exchange" id="r_Exchange"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1exch_1_1Exchange.html">Exchange</a></td></tr>
 <tr class="memitem:ExchangeRegistry" id="r_ExchangeRegistry"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1exch_1_1ExchangeRegistry.html">ExchangeRegistry</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a key under the config's <span class="tt">exchanges</span> object (e.g.  <a href="classslick_1_1sim_1_1exch_1_1ExchangeRegistry.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FeedInfo" id="r_FeedInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One enabled market-data feed, as <a class="el" href="classslick_1_1sim_1_1exch_1_1Exchange.html#aa629ce925180bb1882659cff328b8b95" title="The market-data feeds the config enables: those in md_feed_ and md_feeds_.">Exchange::enabledFeeds()</a> reports it.  <a href="structslick_1_1sim_1_1exch_1_1FeedInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:MarketOrderEvent" id="r_MarketOrderEvent"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1exch_1_1MarketOrderEvent.html">MarketOrderEvent</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One of the venue's own orders entering, changing or leaving the book, from an order-by-order feed, in the simulator's units.  <a href="structslick_1_1sim_1_1exch_1_1MarketOrderEvent.html#details">More...</a><br /></td></tr>
 <tr class="memitem:MarketTradeEvent" id="r_MarketTradeEvent"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1exch_1_1MarketTradeEvent.html">MarketTradeEvent</a></td></tr>
@@ -138,6 +140,10 @@ Functions</h2></td></tr>
 <tr class="memitem:aae6409ac12fb7d0a72d671196d987fa8" id="r_aae6409ac12fb7d0a72d671196d987fa8"><td class="memTemplParams" colspan="2">template&lt;typename T, typename Base = Exchange&gt; </td></tr>
 <tr class="memitem:aae6409ac12fb7d0a72d671196d987fa8 template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::unique_ptr&lt; Base &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae6409ac12fb7d0a72d671196d987fa8">make_exchanges</a> (const nlohmann::json &amp;config)</td></tr>
 <tr class="memdesc:aae6409ac12fb7d0a72d671196d987fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The factory body SLICK_SIM_REGISTER_VENUE registers.  <br /></td></tr>
+<tr class="memitem:a59f4d6a60fb1f8afabbe943902a36f10" id="r_a59f4d6a60fb1f8afabbe943902a36f10"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59f4d6a60fb1f8afabbe943902a36f10">reject_mixed_feeds</a> (const std::vector&lt; <a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a> &gt; &amp;feeds)</td></tr>
+<tr class="memdesc:a59f4d6a60fb1f8afabbe943902a36f10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws when one venue has both live and pcap feeds, in whichever of its instances: a venue's market is either today's or a recorded one.  <br /></td></tr>
+<tr class="memitem:acb9bb17c695792f60025064bb8c2d7e8" id="r_acb9bb17c695792f60025064bb8c2d7e8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb9bb17c695792f60025064bb8c2d7e8">list_feeds</a> (const std::vector&lt; <a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a> &gt; &amp;feeds)</td></tr>
+<tr class="memdesc:acb9bb17c695792f60025064bb8c2d7e8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">&lt;live|pcap&gt; &lt;name&gt;</span> per feed, one per line: the CLI's answer to <span class="tt">feeds</span>.  <br /></td></tr>
 <tr class="memitem:a4beedf3404a7bbaeb43a742c82c208c1" id="r_a4beedf3404a7bbaeb43a742c82c208c1"><td class="memTemplParams" colspan="2">template&lt;typename DefaultName&gt; </td></tr>
 <tr class="memitem:a4beedf3404a7bbaeb43a742c82c208c1 template"><td class="memItemLeft" align="right" valign="top">std::vector&lt; nlohmann::json &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4beedf3404a7bbaeb43a742c82c208c1">expand_instances</a> (const nlohmann::json &amp;config, std::string_view list_key, std::string_view venue, DefaultName &amp;&amp;default_name)</td></tr>
 <tr class="memdesc:a4beedf3404a7bbaeb43a742c82c208c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expands a venue's config entry into one config per instance listed under <span class="tt">list_key</span>.  <br /></td></tr>
@@ -482,6 +488,39 @@ template&lt;typename DefaultName&gt; </div>
 
 </div>
 </div>
+<a id="acb9bb17c695792f60025064bb8c2d7e8" name="acb9bb17c695792f60025064bb8c2d7e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb9bb17c695792f60025064bb8c2d7e8">&#9670;&#160;</a></span>list_feeds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string slick::sim::exch::list_feeds </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>feeds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">&lt;live|pcap&gt; &lt;name&gt;</span> per feed, one per line: the CLI's answer to <span class="tt">feeds</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="feed__info_8hpp_source.html#l00036">36</a> of file <a class="el" href="feed__info_8hpp_source.html">feed_info.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="md__feed_8hpp_source.html#l00019">slick::sim::md_feed::kind_name()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00086">main()</a>.</p>
+
+</div>
+</div>
 <a id="aae6409ac12fb7d0a72d671196d987fa8" name="aae6409ac12fb7d0a72d671196d987fa8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aae6409ac12fb7d0a72d671196d987fa8">&#9670;&#160;</a></span>make_exchanges()</h2>
 
@@ -547,6 +586,39 @@ template&lt;typename Queue&gt; </div>
 <p class="definition">Definition at line <a class="el" href="pcap__exchange_8hpp_source.html#l00053">53</a> of file <a class="el" href="pcap__exchange_8hpp_source.html">pcap_exchange.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="pcap__exchange_8hpp_source.html#l00027">has_enabled_feed()</a>.</p>
+
+</div>
+</div>
+<a id="a59f4d6a60fb1f8afabbe943902a36f10" name="a59f4d6a60fb1f8afabbe943902a36f10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59f4d6a60fb1f8afabbe943902a36f10">&#9670;&#160;</a></span>reject_mixed_feeds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void slick::sim::exch::reject_mixed_feeds </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structslick_1_1sim_1_1exch_1_1FeedInfo.html">FeedInfo</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>feeds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Throws when one venue has both live and pcap feeds, in whichever of its instances: a venue's market is either today's or a recorded one. </p>
+
+<p class="definition">Definition at line <a class="el" href="feed__info_8hpp_source.html#l00022">22</a> of file <a class="el" href="feed__info_8hpp_source.html">feed_info.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="md__feed_8hpp_source.html#l00014">slick::sim::md_feed::LIVE</a>, and <a class="el" href="md__feed_8hpp_source.html#l00015">slick::sim::md_feed::PCAP</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00086">main()</a>.</p>
 
 </div>
 </div>

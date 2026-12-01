@@ -2,6 +2,7 @@ var namespaceslick_1_1sim_1_1exch =
 [
     [ "Exchange", "classslick_1_1sim_1_1exch_1_1Exchange.html", "classslick_1_1sim_1_1exch_1_1Exchange" ],
     [ "ExchangeRegistry", "classslick_1_1sim_1_1exch_1_1ExchangeRegistry.html", "classslick_1_1sim_1_1exch_1_1ExchangeRegistry" ],
+    [ "FeedInfo", "structslick_1_1sim_1_1exch_1_1FeedInfo.html", "structslick_1_1sim_1_1exch_1_1FeedInfo" ],
     [ "MarketOrderEvent", "structslick_1_1sim_1_1exch_1_1MarketOrderEvent.html", "structslick_1_1sim_1_1exch_1_1MarketOrderEvent" ],
     [ "MarketTradeEvent", "structslick_1_1sim_1_1exch_1_1MarketTradeEvent.html", "structslick_1_1sim_1_1exch_1_1MarketTradeEvent" ],
     [ "OrderBookObserver", "structslick_1_1sim_1_1exch_1_1OrderBookObserver.html", "structslick_1_1sim_1_1exch_1_1OrderBookObserver" ],
@@ -27,8 +28,10 @@ var namespaceslick_1_1sim_1_1exch =
     [ "group_key", "namespaceslick_1_1sim_1_1exch.html#ad140223292b6072952ee962d834a2144", null ],
     [ "has_enabled_feed", "namespaceslick_1_1sim_1_1exch.html#a38a3c600a4478dfd2dce63e0ea40c5f7", null ],
     [ "is_enabled_feed", "namespaceslick_1_1sim_1_1exch.html#af6586e65bfe0c86ac2a6044964e23e41", null ],
+    [ "list_feeds", "namespaceslick_1_1sim_1_1exch.html#acb9bb17c695792f60025064bb8c2d7e8", null ],
     [ "make_exchanges", "namespaceslick_1_1sim_1_1exch.html#aae6409ac12fb7d0a72d671196d987fa8", null ],
     [ "make_replay_gate", "namespaceslick_1_1sim_1_1exch.html#a8cb4bb0c6fc34b7a7970e8815445d860", null ],
+    [ "reject_mixed_feeds", "namespaceslick_1_1sim_1_1exch.html#a59f4d6a60fb1f8afabbe943902a36f10", null ],
     [ "reject_pcap_with_live_feeds", "namespaceslick_1_1sim_1_1exch.html#aff84285ecec7ac954205acdb19ee392e", null ],
     [ "replay_stamped", "namespaceslick_1_1sim_1_1exch.html#a26f90d2ca3dd0d4bb406ed64f70d5293", null ]
 ];
