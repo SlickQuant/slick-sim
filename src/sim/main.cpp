@@ -10,6 +10,7 @@
 // #include <order_gateway/message_parser.hpp>
 #include <exchange/exchange.hpp>
 #include <exchange/exchange_registry.hpp>
+#include <exchange/feed_info.hpp>
 #include <common/messages.hpp>
 #include <cli/cli_endpoint.hpp>
 #ifdef SLICK_SIM_HAS_CLI
@@ -167,6 +168,7 @@ int main(int argc, char *argv[])
     std::vector<std::pair<std::string, std::vector<cli::CliEndpoint *>>> cli_groups;
     // The feeds' endpoints (`pcap/<venue>/<feed>`), addressed only by their names.
     std::vector<cli::CliEndpoint *> feed_endpoints;
+    std::vector<exch::FeedInfo> feeds;
     for (auto it = exch_coinfig.begin(); it != exch_coinfig.end(); ++it)
     {
         // Checked BEFORE the registry lookup, deliberately: the committed sample
@@ -199,6 +201,12 @@ int main(int argc, char *argv[])
         try
         {
             created = factory(it.value());
+            for (const auto &exchange : created)
+            {
+                auto enabled = exchange->enabledFeeds();   // before start(), see there
+                feeds.insert(feeds.end(), enabled.begin(), enabled.end());
+            }
+            exch::reject_mixed_feeds(feeds);
         }
         catch (const std::exception &ex)
         {
@@ -210,13 +218,25 @@ int main(int argc, char *argv[])
         for (auto &exchange : created)
         {
             exchanges.emplace_back(std::move(exchange));
-            auto feeds = exchanges.back()->feedCliEndpoints();   // before start(), see there
-            feed_endpoints.insert(feed_endpoints.end(), feeds.begin(), feeds.end());
-            exchanges.back()->start();
+            auto endpoints_of_feeds = exchanges.back()->feedCliEndpoints();   // before start(), see there
+            feed_endpoints.insert(feed_endpoints.end(), endpoints_of_feeds.begin(), endpoints_of_feeds.end());
             auto endpoints = exchanges.back()->cliEndpoints();
             group.insert(group.end(), endpoints.begin(), endpoints.end());
         }
     }
+
+    // Only once every venue is built and its feeds accepted, so a config error leaves none running.
+    for (auto &exch : exchanges)
+    {
+        exch->start();
+    }
+    auto stop_exchanges = [&exchanges]
+    {
+        for (auto &exch : exchanges)
+        {
+            exch->stop();
+        }
+    };
 
     // Declared after `exchanges`, so destroyed first: the server reads the endpoints
     // the exchanges' gateways own.
@@ -242,9 +262,12 @@ int main(int argc, char *argv[])
         }
         // No group: `pcap`, `pcap/cme` and so on come from the names, and `cme` stays the gateways'.
         cli_server->add_endpoints({}, feed_endpoints);
+        cli_server->set_feeds(exch::list_feeds(feeds));
         if (!cli_server->start())
         {
             std::cerr << "CLI failed to start on port " << tcp.port << "\n";
+            // Not left to ~Exchange(), which joins a thread that has lost its venue's members.
+            stop_exchanges();
             return EXIT_FAILURE;
         }
         cli_running = true;
@@ -271,10 +294,7 @@ int main(int argc, char *argv[])
     }
 #endif
 
-    for (auto &exch : exchanges)
-    {
-        exch->stop();
-    }
+    stop_exchanges();
 
     LOG_INFO("ExchangeSimulator stopped");
     return EXIT_SUCCESS;

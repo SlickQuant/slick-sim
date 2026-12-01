@@ -161,11 +161,16 @@ void CliServer::dispatch(int client_id) {
         // Copies: a packed field cannot bind to the logger's references.
         const uint32_t request_id = request.request_id;
         const int flag = request.flag;
-        LOG_INFO("CLI: connection {} request {}: {} {} {}{}{}", client_id, request_id, target,
-                 to_string(request.command), flag, arg.empty() ? "" : " ", arg);
+        SLICK_LOGGER_LOG_IF_ENABLED(log_level(request.command), "CLI: connection {} request {}: {} {} {}{}{}",
+                                    client_id, request_id, target, to_string(request.command), flag,
+                                    arg.empty() ? "" : " ", arg);
 
         if (request.command == CliCommandType::LIST_TARGETS) {
             send_reply(client_id, request.request_id, CliStatus::OK, list_targets());
+            continue;
+        }
+        if (request.command == CliCommandType::LIST_FEEDS) {
+            send_reply(client_id, request.request_id, CliStatus::OK, feeds_);
             continue;
         }
         if (!known(request.command)) {
@@ -270,10 +275,7 @@ void CliServer::finish(uint64_t ticket) {
 }
 
 void CliServer::send_reply(int client_id, uint32_t request_id, CliStatus status, std::string_view text) {
-    constexpr size_t max_text = UINT16_MAX - sizeof(CliReplyMessage);
-    if (text.size() > max_text) {
-        text = text.substr(0, max_text);
-    }
+    text = cut_text(text, UINT16_MAX - sizeof(CliReplyMessage));
     const CliReplyMessage reply{{static_cast<uint16_t>(sizeof(CliReplyMessage) + text.size()),
                                  ControlMessageType::CLI_REPLY},
                                 request_id, status};

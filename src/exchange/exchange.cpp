@@ -1,5 +1,6 @@
 #include <slick/logger.hpp>
 #include "exchange.hpp"
+#include <cli/cli_endpoint.hpp>
 #include <common/symbol_manager.hpp>
 #include <utils/order.hpp>
 #include <utils/timestamp.hpp>
@@ -20,7 +21,7 @@ namespace
 Exchange::Exchange(
     Venue venue,
     const nlohmann::json &config)
-    : venue_(venue), request_queue_(config.value("request_queue_size", 1048576), config.contains("request_queue_shm_name") ? config["request_queue_shm_name"].get_ref<const std::string &>().c_str() : nullptr), response_queue_(config.value("response_queue_size", 1048576), config.contains("response_queue_shm_name") ? config["response_queue_shm_name"].get_ref<const std::string &>().c_str() : nullptr), md_queue_(config.value("md_queue_size", 16777216), config.contains("md_queue_shm_name") ? config["md_queue_shm_name"].get_ref<const std::string &>().c_str() : nullptr), enabled_(config.value("enabled", true))
+    : venue_(venue), instance_(config.contains("name") && config["name"].is_string() ? config["name"].get<std::string>() : std::string()), request_queue_(config.value("request_queue_size", 1048576), config.contains("request_queue_shm_name") ? config["request_queue_shm_name"].get_ref<const std::string &>().c_str() : nullptr), response_queue_(config.value("response_queue_size", 1048576), config.contains("response_queue_shm_name") ? config["response_queue_shm_name"].get_ref<const std::string &>().c_str() : nullptr), md_queue_(config.value("md_queue_size", 16777216), config.contains("md_queue_shm_name") ? config["md_queue_shm_name"].get_ref<const std::string &>().c_str() : nullptr), enabled_(config.value("enabled", true))
 {
     if (!config.contains("order_gateway"))
     {
@@ -104,19 +105,31 @@ void Exchange::start()
 std::vector<slick::sim::cli::CliEndpoint *> Exchange::feedCliEndpoints() const
 {
     std::vector<cli::CliEndpoint *> out;
-    auto add = [&out](const std::shared_ptr<md_feed::MDFeed> &feed)
-    {
-        if (auto *endpoint = feed ? feed->cliEndpoint() : nullptr)
-        {
+    forEachFeed([&out](md_feed::MDFeed &feed)
+                {
+        if (auto *endpoint = feed.cliEndpoint()) {
             out.push_back(endpoint);
-        }
-    };
-    add(md_feed_);
-    for (const auto &feed : md_feeds_)
+        } });
+    return out;
+}
+
+std::vector<FeedInfo> Exchange::enabledFeeds() const
+{
+    std::vector<FeedInfo> out;
+    if (enabled_)
     {
-        add(feed);
+        forEachFeed([this, &out](md_feed::MDFeed &feed)
+                    { out.push_back(feedInfo(feed.feedKind(), feed.feedName())); });
     }
     return out;
+}
+
+FeedInfo Exchange::feedInfo(md_feed::FeedKind kind, std::string_view name) const
+{
+    const std::string venue = cli::venue_path(to_string(venue_));
+    return {venue_, kind,
+            name.empty() ? cli::instance_path(venue, instance_.empty() ? venue : instance_)
+                         : cli::venue_path(venue, name)};
 }
 
 void Exchange::stop()

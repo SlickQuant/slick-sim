@@ -51,6 +51,7 @@ enum class CliCommandType : uint8_t {
     LIST_REJECTS = 6,       ///< A venue. The IDs both of the above apply to.
     START_REPLAY = 7,       ///< `pcap`. Starts each feed's replay, as a control-channel START does.
     PCAP_STATUS = 8,        ///< `pcap`. Each feed's state, progress and window.
+    LIST_FEEDS = 9,         ///< Any target. The CLI server answers with every enabled market-data feed.
 };
 
 /// The command's name, as the CLI client spells it.
@@ -64,6 +65,7 @@ enum class CliCommandType : uint8_t {
     case CliCommandType::LIST_REJECTS: return "rejects";
     case CliCommandType::START_REPLAY: return "replay";
     case CliCommandType::PCAP_STATUS: return "status";
+    case CliCommandType::LIST_FEEDS: return "feeds";
     }
     return "unknown";
 }
@@ -98,7 +100,8 @@ struct FeedStatusMessage {
     uint64_t current_ns;
     uint16_t progress_permille;   ///< 0-1000 through the window, by capture time.
     double speed;                 ///< The configured replay speed; 0 is unpaced.
-    char message[96];             ///< Free text, NUL-terminated. The reason, in ERROR.
+    /// Free text, NUL-terminated. The reason, in ERROR. Cut to fit; CLI `status` reports more of it.
+    char message[96];
 };
 
 /// Starts the replay of every loaded instrument. Sent once the status says READY, or

@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <unordered_set>
 
 namespace slick::sim::md_feed {
@@ -53,9 +54,14 @@ public:
     /// The bound port; with a configured port of 0, the one the OS assigned.
     [[nodiscard]] uint16_t listen_port() const noexcept { return Server::port(); }
 
+    /// How much of a status's message the CLI reports. `FEED_STATUS` keeps its own field's size,
+    /// since a longer one would break clients that read the message's length.
+    static constexpr size_t MAX_MESSAGE = 512;
+
     /// Sends `status` to every client now connected, and to each one that connects
-    /// before the next. The exchange thread (one producer at a time).
-    void publish_status(const FeedStatusMessage &status);
+    /// before the next. `message` is its message before it was cut to fit, for the CLI.
+    /// The exchange thread (one producer at a time).
+    void publish_status(const FeedStatusMessage &status, std::string_view message);
 
     /// True once, after a client has sent START. Exchange thread.
     [[nodiscard]] bool take_start() noexcept { return start_requested_.exchange(false, std::memory_order_acq_rel); }
@@ -78,6 +84,8 @@ private:
 
     struct StatusSlot {
         uint8_t bytes[sizeof(FeedStatusMessage)];
+        uint16_t message_size;
+        char message[MAX_MESSAGE];   // only message_size of it is written
     };
 
     void request_start() noexcept { start_requested_.store(true, std::memory_order_release); }

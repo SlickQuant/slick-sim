@@ -150,6 +150,25 @@ protected:
     TestExchangePtr<TestableCoinbaseExchange> exchange_;
 };
 
+// Coinbase makes a feed per subscription, so before the first one only its config says it is live.
+TEST(CoinbaseFeedsTest, ALiveFeedIsListedOnceFromTheConfig) {
+    auto config = R"({
+        "request_queue_size": 1024,
+        "response_queue_size": 1024,
+        "md_queue_size": 4096,
+        "order_gateway": { "rest": { "port": 4000, "initial_products": "{\"products\":[]}" } },
+        "md_publisher": { "port": 5000 }
+    })"_json;
+    EXPECT_TRUE(CoinbaseExchange(config).enabledFeeds().empty());
+
+    config["md_feeds"] = R"([{ "type": "coinbase_live_ws" }, { "type": "coinbase_live_ws" }])"_json;
+    EXPECT_EQ(list_feeds(CoinbaseExchange(config).enabledFeeds()), "live coinbase");
+
+    // One switched off, and one the venue ignores.
+    config["md_feeds"] = R"([{ "type": "coinbase_live_ws", "enabled": false }, { "type": "other" }])"_json;
+    EXPECT_TRUE(CoinbaseExchange(config).enabledFeeds().empty());
+}
+
 // ===========================================================================
 // onLevel2Updates — new level, no matching simulator order
 // ===========================================================================

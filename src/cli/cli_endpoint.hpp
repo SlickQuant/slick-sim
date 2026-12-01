@@ -21,16 +21,35 @@ inline std::string instance_path(std::string_view venue, std::string_view instan
     return path;
 }
 
-/// `pcap/<venue>/<feed>`, the venue lowercased (`CME` -> `cme`). Every pcap feed is under
-/// `pcap`, so a venue's own targets still reach only its gateways.
-inline std::string pcap_feed_path(std::string_view venue, std::string_view feed) {
-    std::string path("pcap/");
+/// `<venue>[/<rest>]`, the venue lowercased (`CME` -> `cme`).
+inline std::string venue_path(std::string_view venue, std::string_view rest = {}) {
+    std::string path;
     for (char c : venue) {
         path += (c >= 'A' && c <= 'Z') ? static_cast<char>(c - 'A' + 'a') : c;
     }
-    path += '/';
-    path += feed;
+    if (!rest.empty()) {
+        path += '/';
+        path += rest;
+    }
     return path;
+}
+
+/// `pcap/<venue>/<feed>`. Every pcap feed is under `pcap`, so a venue's own targets still
+/// reach only its gateways.
+inline std::string pcap_feed_path(std::string_view venue, std::string_view feed) {
+    return "pcap/" + venue_path(venue, feed);
+}
+
+/// `text` cut to `size` bytes, backing off up to 3 so as not to split a UTF-8 character.
+[[nodiscard]] constexpr std::string_view cut_text(std::string_view text, size_t size) noexcept {
+    if (text.size() <= size) {
+        return text;
+    }
+    size_t end = size;
+    while (end != 0 && size - end < 3 && (static_cast<unsigned char>(text[end]) & 0xC0) == 0x80) {
+        --end;
+    }
+    return {text.data(), end};
 }
 
 /// One command, as the CLI server hands it to the thread that runs it.
@@ -48,6 +67,12 @@ inline bool refuse_unserved(const Command &command, std::string &out) {
     out = to_string(command.command);
     out += " is not served here";
     return false;
+}
+
+/// What a command and its answer are logged at: DEBUG for what clients poll.
+[[nodiscard]] constexpr slick::logger::LogLevel log_level(CliCommandType command) noexcept {
+    const bool polled = command == CliCommandType::PCAP_STATUS || command == CliCommandType::LIST_FEEDS;
+    return polled ? slick::logger::LogLevel::L_DEBUG : slick::logger::LogLevel::L_INFO;
 }
 
 /// Where the CLI server's commands reach a thread that owns some state (the main
@@ -86,7 +111,8 @@ public:
             }
             text_.clear();
             const bool ok = handler(static_cast<const Command &>(*command), text_);
-            LOG_INFO("CLI {} {}: {}", name_, ok ? "did" : "refused", text_);
+            SLICK_LOGGER_LOG_IF_ENABLED(log_level(command->command), "CLI {} {}: {}", name_,
+                                        ok ? "did" : "refused", text_);
             reply(command->ticket, ok ? CliStatus::OK : CliStatus::FAILED, text_);
         }
     }
@@ -139,7 +165,7 @@ private:
     void reply(uint64_t ticket, CliStatus status, std::string_view text) {
         const bool cut = text.size() > MAX_REPLY_TEXT;
         if (cut) {
-            text = text.substr(0, MAX_REPLY_TEXT - 3);
+            text = cut_text(text, MAX_REPLY_TEXT - 3);
         }
         const auto size = static_cast<uint32_t>(sizeof(ReplyHeader) + text.size() + (cut ? 3 : 0));
         const auto index = outbox_.reserve(size);

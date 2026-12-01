@@ -20,6 +20,8 @@ public:
 
     ~CoinbaseExchange() override = default;
 
+    [[nodiscard]] std::vector<FeedInfo> enabledFeeds() const override;
+
     void onMarketDataConnected(WebSocketClient* client) override;
     void onMarketDataDisconnected(WebSocketClient* client) override;
     void onUserDataConnected(WebSocketClient* client) override;

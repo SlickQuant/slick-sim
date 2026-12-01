@@ -3,6 +3,8 @@
 #include <slick/queue.hpp>
 #include <slick/object_pool.hpp>
 #include <md_feed/md_feed.hpp>
+#include <string>
+#include <string_view>
 #include <vector>
 #include <memory>
 #include <unordered_map>
@@ -18,6 +20,7 @@
 #include <matching_engine/matching_config.hpp>
 #include <order_gateway/order_gateway.hpp>
 #include <market_data_publisher/market_data_publisher.hpp>
+#include "feed_info.hpp"
 #include "market_events.hpp"
 
 namespace slick::sim::cli {
@@ -59,7 +62,13 @@ public:
     /// Call before start(): a venue may add feeds on the exchange thread once it runs.
     [[nodiscard]] std::vector<cli::CliEndpoint *> feedCliEndpoints() const;
 
+    /// The market-data feeds the config enables: those in md_feed_ and md_feeds_. A venue
+    /// that creates its feeds later says what it will have. Call before start(), as above.
+    [[nodiscard]] virtual std::vector<FeedInfo> enabledFeeds() const;
+
 protected:
+    /// This exchange's feed of `kind`, by the feed's `name` or, when empty, the exchange's own.
+    [[nodiscard]] FeedInfo feedInfo(md_feed::FeedKind kind, std::string_view name = {}) const;
     // Venue admission check for new and modify requests, run again when a queued
     // request reaches the book. Cancels and session recovery skip it.
     virtual OrdRejectReason newOrderAdmission() const noexcept { return OrdRejectReason::NONE; }
@@ -167,6 +176,8 @@ protected:
 
 protected:
     Venue venue_;
+    /// The config's `name`, one per instance of a venue that has several. Empty without one.
+    std::string instance_;
     queue<Request> request_queue_;
     queue<OrderResponse> response_queue_;
     queue<uint8_t> md_queue_;
@@ -184,6 +195,22 @@ protected:
     std::vector<std::unique_ptr<order_gateway::OrderGateway>> order_gateways_;
     std::unique_ptr<md_publisher::MarketDataPublisher> md_publisher_;
     bool enabled_ = true;
+    /// Calls `fn(MDFeed &)` on md_feed_ and each of md_feeds_.
+    template <typename Fn>
+    void forEachFeed(Fn &&fn) const
+    {
+        if (md_feed_)
+        {
+            fn(*md_feed_);
+        }
+        for (const auto &feed : md_feeds_)
+        {
+            if (feed)
+            {
+                fn(*feed);
+            }
+        }
+    }
     /// Whether flushMarketDataCaches publishes the per-order (MDUpdateType::ORDER)
     /// frames the book produces. Off by default: only a venue with an order-by-order
     /// feed reads them, and every other venue would pay md_queue bandwidth for frames

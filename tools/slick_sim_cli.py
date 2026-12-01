@@ -4,6 +4,7 @@
 Runs the command on the command line, or with none, reads commands from a prompt.
 
     tools/slick_sim_cli.py --port 17400 targets
+    tools/slick_sim_cli.py --port 17400 feeds
     tools/slick_sim_cli.py --port 17400 cme reject-logon on FIRM9:BAD
     tools/slick_sim_cli.py --port 17400 ice reject-new-orders off GW1 GW2
     tools/slick_sim_cli.py --port 17400 cme rejects
@@ -16,8 +17,8 @@ Runs the command on the command line, or with none, reads commands from a prompt
 A target is `sim`, a venue's config key (`cme` is every segment) or a path under it
 (`cme/<segment>`, `ice/<silo>`, `ice/<silo>/bgw0`); `targets` lists them. The pcap
 feeds are under `pcap` (`pcap/cme/<feed>`), and a bare `replay` or `status` goes to all
-of them. IDs are FIRM:SESSION for CME and the gateway ID for ICE, one request each.
-Exits 1 if any reply failed.
+of them. `feeds` lists the enabled market-data feeds, live and pcap. IDs are FIRM:SESSION
+for CME and the gateway ID for ICE, one request each. Exits 1 if any reply failed.
 
 The wire format is in slick-sim's docs/cli.md (common/control_messages.hpp).
 """
@@ -30,7 +31,9 @@ import sys
 REQUEST = struct.Struct("<HBIBB32s64s")   # length, type, request id, command, flag, target, arg
 REPLY = struct.Struct("<HBIB")            # length, type, request id, status; then the text
 CLI_REQUEST, CLI_REPLY = 3, 4
-TARGETS, LOG_LEVEL, SHUTDOWN, REJECT_LOGON, REJECT_NEW_ORDERS, REJECTS, REPLAY, STATUS = range(1, 9)
+TARGETS, LOG_LEVEL, SHUTDOWN, REJECT_LOGON, REJECT_NEW_ORDERS, REJECTS, REPLAY, STATUS, FEEDS = range(1, 10)
+# Commands with no target.
+LISTS = {"targets": TARGETS, "feeds": FEEDS}
 # name: (command, takes on|off, IDs: "+" one or more, "?" at most one, "" none)
 COMMANDS = {
     "reject-logon": (REJECT_LOGON, True, "+"),
@@ -43,7 +46,7 @@ COMMANDS = {
 }
 # Commands that may leave out the target, and the one they go to then.
 DEFAULT_TARGETS = {"replay": "pcap", "status": "pcap"}
-USAGE = (f"<target> <command> [on|off] [ID ...], targets, or {' or '.join(DEFAULT_TARGETS)} alone. "
+USAGE = (f"<target> <command> [on|off] [ID ...], {', '.join(LISTS)}, or {' or '.join(DEFAULT_TARGETS)} alone. "
          f"Commands: {', '.join(COMMANDS)}")
 
 
@@ -88,8 +91,8 @@ class Cli:
 
 def parse(words):
     """The requests one command line makes, as (target, command, flag, arg)."""
-    if words == ["targets"]:
-        return [("", TARGETS, 0, "")]
+    if len(words) == 1 and words[0] in LISTS:
+        return [("", LISTS[words[0]], 0, "")]
     if len(words) == 1 and words[0] in DEFAULT_TARGETS:
         words = [DEFAULT_TARGETS[words[0]], words[0]]
     if len(words) < 2:

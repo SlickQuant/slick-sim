@@ -219,7 +219,7 @@ void PcapFeedBase::publish_status(uint64_t now_ns) {
         std::min<uint64_t>(1000, (status.current_ns - config_.begin_ns) * 1000 / span));
     status.speed = config_.speed;
     copy_text(status.message, sizeof(status.message), message_);
-    control_.publish_status(status);
+    control_.publish_status(status, message_);
     // start() has no clock yet (now_ns 0); the first poll arms the heartbeat.
     next_heartbeat_ns_ = now_ns == 0 ? 0 : now_ns + HEARTBEAT_NS;
 }

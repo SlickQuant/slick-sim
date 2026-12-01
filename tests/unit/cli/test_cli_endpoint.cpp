@@ -124,6 +124,32 @@ TEST(CliEndpointTest, ALongReplyIsCut) {
     EXPECT_TRUE(text.ends_with("x..."));
 }
 
+// A reply is UTF-8, so a cut must not leave part of a character.
+TEST(CliEndpointTest, ACutKeepsWholeUtf8Characters) {
+    EXPECT_EQ(cli::cut_text("abc", 3), "abc");
+    EXPECT_EQ(cli::cut_text("abcd", 3), "abc");
+    EXPECT_EQ(cli::cut_text("", 3), "");
+    const std::string_view text = "a\xF0\x9F\x98\x80z";   // a 4-byte character at 1
+    for (const size_t size : {1, 2, 3, 4}) {
+        EXPECT_EQ(cli::cut_text(text, size), "a") << size;
+    }
+    EXPECT_EQ(cli::cut_text(text, 5), text.substr(0, 5));
+    EXPECT_EQ(cli::cut_text(text, 6), text);
+    // Not UTF-8: cut where asked, give or take the 3.
+    EXPECT_EQ(cli::cut_text(std::string(10, '\x80'), 8).size(), 5u);
+
+    cli::CliEndpoint endpoint;
+    ASSERT_TRUE(endpoint.post(cli_command(7, CliCommandType::LIST_REJECTS)));
+    endpoint.serve([](const cli::Command &, std::string &out) {
+        out.assign(cli::CliEndpoint::MAX_REPLY_TEXT - 4, 'x');
+        out += "\xC3\xA9 and more";   // across the cut
+        return true;
+    });
+    std::string reply;
+    endpoint.take_replies([&](uint64_t, CliStatus, std::string_view text) { reply = text; });
+    EXPECT_EQ(reply, std::string(cli::CliEndpoint::MAX_REPLY_TEXT - 4, 'x') + "...");
+}
+
 TEST(CliEndpointTest, AnArgFillingTheFieldNeedsNoTerminator) {
     const std::string arg(sizeof(cli::Command::arg), 'a');
     EXPECT_EQ(cli_command(1, CliCommandType::REJECT_LOGON, 1, arg).arg_view(), arg);
@@ -132,6 +158,11 @@ TEST(CliEndpointTest, AnArgFillingTheFieldNeedsNoTerminator) {
 TEST(CliEndpointTest, InstancePathLeavesOutAVenuesLoneInstance) {
     EXPECT_EQ(cli::instance_path("cme", "cme"), "cme");
     EXPECT_EQ(cli::instance_path("cme", "equity"), "cme/equity");
+}
+
+TEST(CliEndpointTest, VenuePathLowercasesTheVenueAlone) {
+    EXPECT_EQ(cli::venue_path("CME"), "cme");
+    EXPECT_EQ(cli::venue_path("ICE", "Silo-A"), "ice/Silo-A");
 }
 
 TEST(CliEndpointTest, PcapFeedPathLowercasesTheVenue) {

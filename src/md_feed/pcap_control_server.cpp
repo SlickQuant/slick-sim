@@ -5,7 +5,6 @@
 #include <cstring>
 #include <format>
 #include <iterator>
-#include <string_view>
 
 namespace slick::sim::md_feed {
 
@@ -17,8 +16,8 @@ std::string utc(uint64_t ns) {
         std::chrono::duration_cast<std::chrono::system_clock::duration>(std::chrono::nanoseconds(ns))));
 }
 
-/// Appends `status` as one line: state, progress, capture time, window, speed, message.
-void describe(const FeedStatusMessage &status, std::string &out) {
+/// Appends `status` as one line: state, progress, capture time, window, speed, `message`.
+void describe(const FeedStatusMessage &status, std::string_view message, std::string &out) {
     // Copies: a packed field cannot bind to std::format's references.
     const FeedState state = status.state;
     const unsigned permille = status.progress_permille;
@@ -26,7 +25,6 @@ void describe(const FeedStatusMessage &status, std::string &out) {
     const uint64_t begin_ns = status.begin_ns;
     const uint64_t end_ns = status.end_ns;
     const double speed = status.speed;
-    const std::string_view message(status.message, strnlen(status.message, sizeof(status.message)));
     std::format_to(std::back_inserter(out), "{} {}.{}%, capture {}, window {}..{}, speed {}", to_string(state),
                    permille / 10, permille % 10, utc(current_ns), utc(begin_ns), utc(end_ns), speed);
     if (!message.empty()) {
@@ -62,9 +60,12 @@ void PcapControlServer::stop() {
     Server::stop();
 }
 
-void PcapControlServer::publish_status(const FeedStatusMessage &status) {
+void PcapControlServer::publish_status(const FeedStatusMessage &status, std::string_view message) {
     const auto index = outbox_.reserve();
-    std::memcpy(outbox_[index]->bytes, &status, sizeof(status));
+    StatusSlot &slot = *outbox_[index];
+    std::memcpy(slot.bytes, &status, sizeof(status));
+    slot.message_size = static_cast<uint16_t>(
+        cli::cut_text(message, sizeof(slot.message)).copy(slot.message, sizeof(slot.message)));
     outbox_.publish(index);
 }
 
@@ -123,18 +124,20 @@ bool PcapControlServer::serve_cli(const cli::Command &command, std::string &out)
     deliver();
     // Zero is IDLE, for the moment before the first status.
     FeedStatusMessage status{};
+    std::string_view message;
     if (last_status_) {
         std::memcpy(&status, last_status_->bytes, sizeof(status));
+        message = {last_status_->message, last_status_->message_size};
     }
     switch (command.command) {
     case CliCommandType::PCAP_STATUS:
-        describe(status, out);
+        describe(status, message, out);
         return true;
     case CliCommandType::START_REPLAY:
         switch (status.state) {
         case FeedState::ERROR:
             out = "cannot start; ";
-            describe(status, out);
+            describe(status, message, out);
             return false;
         case FeedState::READY: out = "starting; "; break;
         case FeedState::REPLAYING: out = "already replaying; "; break;
@@ -143,7 +146,7 @@ bool PcapControlServer::serve_cli(const cli::Command &command, std::string &out)
         }
         // Even once started: the exchange thread ignores it then, as it does a second START.
         request_start();
-        describe(status, out);
+        describe(status, message, out);
         return true;
     default:
         return cli::refuse_unserved(command, out);

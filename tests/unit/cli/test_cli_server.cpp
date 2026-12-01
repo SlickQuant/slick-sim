@@ -198,6 +198,39 @@ private:
     uint32_t next_id_ = 1;
 };
 
+/// Takes what the process logs from here until take(), which stops the logger.
+class LogCapture {
+public:
+    struct Line {
+        slick::logger::LogLevel level;
+        std::string text;
+    };
+
+    LogCapture() {
+        auto &logger = slick::logger::Logger::instance();
+        logger.reset();
+        logger.add_sink(sink_);
+        logger.init(1024, 1 << 16);
+    }
+    ~LogCapture() { slick::logger::Logger::instance().reset(); }
+
+    std::vector<Line> take() {
+        slick::logger::Logger::instance().shutdown();
+        return std::move(sink_->lines);
+    }
+
+private:
+    struct Sink : slick::logger::ISink {
+        void write(const slick::logger::LogEntry &entry) override {
+            lines.push_back({entry.level, format_log_message(entry).first});
+        }
+        void flush() override {}
+        std::vector<Line> lines;   // the logger's thread, until it has shut down
+    };
+
+    std::shared_ptr<Sink> sink_ = std::make_shared<Sink>();
+};
+
 std::unique_ptr<cli::CliServer> make_server(std::chrono::milliseconds reply_timeout = 2s) {
     slick::socket::TCPServerConfig config;
     config.port = 0;
@@ -298,6 +331,58 @@ TEST(CliServerTest, PcapFeedsAreReachedByTheirNamesAloneWithReplayAndStatus) {
     ASSERT_TRUE(reply);
     EXPECT_EQ(reply->text, "cme/a: rejects 0 ");
     server->stop();
+}
+
+// Whatever the target, as with `targets`. No feeds is an empty answer, and OK.
+TEST(CliServerTest, ListsTheFeedsItWasGiven) {
+    for (const std::string feeds : {"", "live coinbase\npcap cme/310"}) {
+        Served sim("sim");
+        auto server = make_server();
+        server->add_endpoints("sim", {&sim.endpoint});
+        if (!feeds.empty()) {
+            server->set_feeds(feeds);
+        }
+        ASSERT_TRUE(server->start());
+        Client client(server->listen_port());
+        for (const char *target : {"", "sim", "nyse"}) {
+            auto reply = client.call(target, CliCommandType::LIST_FEEDS);
+            ASSERT_TRUE(reply);
+            EXPECT_EQ(reply->status, CliStatus::OK);
+            EXPECT_EQ(reply->text, feeds);
+        }
+        server->stop();
+    }
+}
+
+// Clients poll `status` and `feeds`, which at INFO would fill the log. The rest log at INFO.
+TEST(CliServerTest, PolledCommandsAreLoggedAtDebugAndTheOthersAtInfo) {
+    using slick::logger::LogLevel;
+    LogCapture log;
+    {
+        Served feed(cli::pcap_feed_path("CME", "f1"));
+        feed.serve();
+        auto server = make_server();
+        server->add_endpoints({}, {&feed.endpoint});
+        ASSERT_TRUE(server->start());
+        Client client(server->listen_port());
+        ASSERT_TRUE(client.call("pcap", CliCommandType::PCAP_STATUS));
+        ASSERT_TRUE(client.call("ice", CliCommandType::PCAP_STATUS));   // no such target
+        ASSERT_TRUE(client.call("", CliCommandType::LIST_FEEDS));
+        ASSERT_TRUE(client.call("pcap", CliCommandType::START_REPLAY));
+        server->stop();
+    }
+    size_t polled = 0, replay = 0;
+    for (const auto &line : log.take()) {
+        const auto names = [&line](const char *command) { return line.text.find(command) != std::string::npos; };
+        const bool is_polled = names(" status 0") || names(" feeds 0");
+        if (!is_polled && !names(" replay 0")) {
+            continue;
+        }
+        EXPECT_EQ(line.level, is_polled ? LogLevel::L_DEBUG : LogLevel::L_INFO) << line.text;
+        ++(is_polled ? polled : replay);
+    }
+    EXPECT_EQ(polled, 4u);   // three requests, and the one answer an endpoint gave
+    EXPECT_EQ(replay, 2u);
 }
 
 TEST(CliServerTest, AnUnknownTargetOrCommandIsRefusedAndTheConnectionKept) {

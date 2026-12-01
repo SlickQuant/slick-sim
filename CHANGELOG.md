@@ -1,3 +1,26 @@
+# v0.10.0 - 11-30-2026
+
+## Added
+
+- CLI `feeds` lists the market-data feeds every exchange enables, one `<live|pcap> <name>` per line.
+  `MDFeed::feedKind()` and `feedName()` describe a feed, and `Exchange::enabledFeeds()` lists them.
+
+## Changed
+
+- **An exchange can't have both live and pcap feeds**, even in different segments or silos: startup
+  stops with an error naming the two, though different exchanges can still differ.
+- CLI `status` requests and answers are logged at `debug` instead of `info`, so a client that polls
+  them over one connection no longer fills the log.
+- CLI `status` and `replay` report up to 512 bytes of a pcap feed's message. They used to stop at
+  `FEED_STATUS`'s 95, so a long capture path hid the reason it failed. `FEED_STATUS` is unchanged.
+
+## Fixed
+
+- A config error in one venue stops startup before any venue starts: the ones ahead of it used to be
+  running already, and their threads could outlive their data on the way out. A CLI port that can't
+  be bound did the same, and now stops them first.
+- A cut CLI answer no longer ends inside a UTF-8 character.
+
 # v0.9.0 - 11-29-2026
 
 ## Added

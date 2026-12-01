@@ -93,6 +93,8 @@ public:
 
     [[nodiscard]] FeedState state() const noexcept { return state_; }
     [[nodiscard]] const std::string &name() const noexcept { return name_; }
+    [[nodiscard]] FeedKind feedKind() const noexcept override { return FeedKind::PCAP; }
+    [[nodiscard]] std::string feedName() const override { return name_; }
     /// The listening port of the control channel (0 before start()).
     [[nodiscard]] uint16_t control_port() const noexcept { return control_.listen_port(); }
     /// `pcap/<venue>/<feed>`: `replay` and `status`, served on the control channel's thread

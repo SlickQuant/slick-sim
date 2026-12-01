@@ -56,8 +56,9 @@ one config can be flipped between live and recorded.
 | groups | — | CME: `incremental_a` and/or `incremental_b`, and `snapshot` (the **MBO** snapshot). ICE: `live` and `snapshot`. Each may add `"path"` (or `"paths"`, which must be listed oldest first: a packet at or before the previous file's last timestamp is dropped as overlap) to name capture files directly. |
 | handler keys | — | The same `max_out_of_order`, `gap_timeout_us`, `max_recovery_packets` (and ICE's `include_implied`) as the live feed. |
 
-A segment or silo has at most one pcap feed, and cannot mix it with a live feed. A pcap feed may name
-the groups the sim itself publishes on, since it reads files, not the network.
+A segment or silo has at most one pcap feed. An exchange's feeds are all live or all pcap, across
+its segments or silos: startup stops on a mix. Another exchange can be the other kind. A pcap feed
+may name the groups the sim itself publishes on, since it reads files, not the network.
 
 ### Where the captures are
 
@@ -124,7 +125,7 @@ change, and about once a second while the feed is `LOADING`, `SYNCING` or `REPLA
 | `current_ns` | u64 | Capture time reached |
 | `progress_permille` | u16 | 0 to 1000 through the window, by capture time |
 | `speed` | f64 | The configured speed |
-| `message` | char[96] | NUL-terminated; the reason in `ERROR` |
+| `message` | char[96] | NUL-terminated; the reason in `ERROR`. Cut at 95 bytes; the CLI's `status` reports up to 512 |
 
 `START` is the header alone (`length` 3). Send it once the status says `READY`, or earlier: the sim keeps
 it and starts when it gets there. It is ignored once the replay has started, and in `FINISHED` or

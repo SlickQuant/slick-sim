@@ -15,6 +15,7 @@ enum class CliCommand : uint8_t {
     LIST_TARGETS = 1,
     SET_LOG_LEVEL = 2,
     SHUTDOWN = 3,
+    LIST_FEEDS = 9,
 };
 
 struct CliReply {

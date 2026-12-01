@@ -203,6 +203,10 @@ A feed is genuinely optional: an adapter with none still works
 against each other. Gate the feed-specific paths on a `use_live_feed_`-style flag the way both
 existing adapters do, so the same adapter serves both modes.
 
+The CLI lists a venue's feeds from `Exchange::enabledFeeds()`: those in `md_feed_` and `md_feeds_`
+once it is constructed, each live unless it overrides `feedKind()`. Override `enabledFeeds()` if the
+feeds are created later, as Coinbase does, and `feedName()` when one exchange has several.
+
 A **historical replay** feed implements this same interface — `start()` begins replaying recorded
 data and `stop()` halts it — and drives the book through exactly the same phantom-order calls
 described below. Nothing downstream needs to know the data is not live. CME and ICE have one, which

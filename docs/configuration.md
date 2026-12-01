@@ -108,6 +108,7 @@ segment between runs if that is not what you want. Windows frees a segment with 
 | Key | Type | Default | Applies to |
 | --- | --- | --- | --- |
 | `type` | string | `""` | Both |
+| `enabled` | bool | `true` | Both |
 | `base_url` | string | `"https://api.hyperliquid.xyz"` | Hyperliquid only |
 | `coins` | string array | *(empty)* | Hyperliquid only |
 
@@ -119,8 +120,10 @@ runs in **self-contained mode**: books start empty and the only liquidity is wha
 This supported mode uses the same order-entry and market-data APIs as live shadowing. See
 [Operating modes](architecture.md#operating-modes).
 
-To disable a live feed without deleting the block, change its `type` to something the adapter does not
-recognise — there is no `enabled` flag on a feed entry.
+To disable a feed without deleting the block, set `"enabled": false` on it.
+
+An exchange's enabled feeds are all live or all [pcap](pcap-replay.md), across its segments or
+silos: startup stops on a mix. The CLI's [`feeds`](cli.md#commands) lists what is enabled.
 
 The two venues treat feeds differently:
 

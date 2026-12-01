@@ -679,6 +679,10 @@ TEST(CoinbaseCliTest, TargetsAndLogLevelAreServed) {
     EXPECT_TRUE(targets.ok) << targets.text;
     EXPECT_TRUE(targets.contains("sim")) << targets.text;
 
+    const auto feeds = env().sim().cli(slick::sim::integration::CliCommand::LIST_FEEDS, "");
+    EXPECT_TRUE(feeds.ok) << feeds.text;
+    EXPECT_EQ(feeds.text, "");   // the run has none
+
     const auto current = env().sim().cli(slick::sim::integration::CliCommand::SET_LOG_LEVEL, "sim");
     EXPECT_TRUE(current.ok) << current.text;
     EXPECT_TRUE(current.contains("log level INFO")) << current.text;

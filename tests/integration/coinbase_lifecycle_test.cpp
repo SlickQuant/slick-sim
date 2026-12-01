@@ -9,8 +9,10 @@
 #include <nlohmann/json.hpp>
 
 #include <chrono>
+#include <cstdlib>
 #include <filesystem>
 #include <format>
+#include <fstream>
 #include <regex>
 #include <string>
 #include <thread>
@@ -100,6 +102,31 @@ TEST(CoinbaseLifecycleTest, CliShutdownStopsCleanlyAndReleasesItsPorts) {
     EXPECT_FALSE(slick::sim::integration::port_is_open(sim.ws_port(), 250ms));
     EXPECT_FALSE(slick::sim::integration::port_is_open(sim.md_port(), 250ms));
     EXPECT_FALSE(slick::sim::integration::port_is_open(sim.cli_port(), 250ms));
+}
+
+// Coinbase comes before the bad venue in the config and used to be running by the time it failed.
+TEST(CoinbaseLifecycleTest, AConfigErrorInALaterVenueStartsNone) {
+    REQUIRE_ENVIRONMENT();
+    const auto& paths = env().paths();
+    const auto work = std::filesystem::path(paths.work_directory) / "config-error";
+    std::filesystem::remove_all(work);
+    std::filesystem::create_directories(work / "logs");
+    auto config = json::parse(slick::sim::integration::read_file(paths.config_template));
+    config["exchanges"]["no_such_venue"] = json::object();
+    const std::string config_path = (work / "config.json").string();
+    std::ofstream(config_path) << config.dump();
+
+    slick::sim::integration::ChildProcess process;
+    std::string error;
+    ASSERT_TRUE(process.start(paths.sim_binary, {config_path}, work.string(), (work / "slick-sim.out").string(),
+                              (work / "slick-sim.err").string(), error))
+        << error;
+    const auto code = process.wait_for_exit(15s);
+    ASSERT_TRUE(code.has_value()) << "the simulator did not exit on a config error";
+    EXPECT_EQ(*code, EXIT_FAILURE);
+    const std::string log = slick::sim::integration::read_file((work / "logs" / "slick-sim.log").string());
+    EXPECT_NE(log.find("No venue adapter for exchanges.\"no_such_venue\""), std::string::npos) << log;
+    EXPECT_EQ(log.find("started on port"), std::string::npos) << log;
 }
 
 TEST(CoinbaseLifecycleTest, HeartbeatsKeepAClientConnected) {

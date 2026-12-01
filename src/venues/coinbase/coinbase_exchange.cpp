@@ -56,6 +56,13 @@ CoinbaseExchange::CoinbaseExchange(const nlohmann::json &config)
     }
 }
 
+std::vector<FeedInfo> CoinbaseExchange::enabledFeeds() const
+{
+    // Not md_feeds_, which holds a feed per subscription.
+    return use_live_feed_ && enabled_ ? std::vector<FeedInfo>{feedInfo(md_feed::FeedKind::LIVE)}
+                                      : std::vector<FeedInfo>{};
+}
+
 void CoinbaseExchange::poll()
 {
     if (md_feed_ || !md_feeds_.empty())

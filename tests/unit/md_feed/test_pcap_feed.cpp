@@ -9,6 +9,8 @@
 #include <chrono>
 #include <cstring>
 #include <functional>
+#include <string>
+#include <string_view>
 #include <thread>
 #include <vector>
 
@@ -219,6 +221,8 @@ TEST(PcapFeedCliTest, TheEndpointIsUnderPcapAndTheVenue) {
     Harness h(/*speed=*/0);
     ASSERT_NE(h.feed->cliEndpoint(), nullptr);
     EXPECT_EQ(h.feed->cliEndpoint()->name(), "pcap/cme/fake");
+    EXPECT_EQ(h.feed->feedKind(), FeedKind::PCAP);
+    EXPECT_EQ(h.feed->feedName(), "fake");
 }
 
 TEST(PcapFeedCliTest, ReplayAtReadyStartsItAsStartDoes) {
@@ -348,6 +352,48 @@ TEST(PcapFeedTest, MissingFilesAreAnError) {
     EXPECT_TRUE(answer->text.starts_with("cannot start; ERROR")) << answer->text;
     EXPECT_NE(answer->text.find(" - "), std::string::npos) << answer->text;
     feed.stop();
+}
+
+// FEED_STATUS has room for 95 bytes of a message, so a long path used to fill it and hide the reason
+// after it, on the CLI too. The CLI now carries MAX_MESSAGE; FEED_STATUS keeps its size.
+TEST(PcapFeedCliTest, ALongMessageReachesTheCliPastTheSizeOfFeedStatus) {
+    for (const size_t name_size : {size_t{120}, 2 * PcapControlServer::MAX_MESSAGE}) {
+        TempDir dir;
+        const std::string path = dir.path() + "/" + std::string(name_size, 'x') + ".pcap";
+        PcapFeedConfig config;
+        config.end_ns = 100 * SEC;
+        FakeFeed feed("fake", Venue::CME, config, {{0, "224.0.31.1", 14310, {path}}}, std::make_shared<ReplayGate>());
+        feed.start();
+        Client client(feed.control_port());
+        ASSERT_TRUE(client.connected());
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+        while (!client.saw(FeedState::ERROR) && std::chrono::steady_clock::now() < deadline) {
+            feed.poll(wall_ns());
+            client.read();
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        ASSERT_TRUE(client.saw(FeedState::ERROR));
+
+        const auto status = cli_call(*feed.cliEndpoint(), CliCommandType::PCAP_STATUS);
+        ASSERT_TRUE(status);
+        const size_t dash = status->text.find(" - ");
+        ASSERT_NE(dash, std::string::npos) << status->text;
+        const std::string message = status->text.substr(dash + 3);
+        if (name_size < PcapControlServer::MAX_MESSAGE) {
+            ASSERT_TRUE(message.starts_with(path + ": ")) << message;
+            EXPECT_GT(message.size(), path.size() + 2) << "the reason is missing";
+        } else {
+            EXPECT_EQ(message, path.substr(0, PcapControlServer::MAX_MESSAGE));
+        }
+        const auto replay = cli_call(*feed.cliEndpoint(), CliCommandType::START_REPLAY);
+        ASSERT_TRUE(replay);
+        EXPECT_TRUE(replay->text.ends_with(" - " + message)) << replay->text;
+
+        const FeedStatusMessage &sent = client.statuses.back();
+        EXPECT_EQ(std::string_view(sent.message, strnlen(sent.message, sizeof(sent.message))),
+                  path.substr(0, sizeof(sent.message) - 1));
+        feed.stop();
+    }
 }
 
 TEST(PcapFeedConfigTest, ParsesTimesAndRejectsBadConfig) {

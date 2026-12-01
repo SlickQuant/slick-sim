@@ -30,6 +30,7 @@ a build with `SLICK_SIM_ENABLE_TCP_GATEWAY` (the default); without one the block
 
 ```bash
 tools/slick_sim_cli.py --port 17400 targets
+tools/slick_sim_cli.py --port 17400 feeds
 tools/slick_sim_cli.py --port 17400 cme reject-logon on FIRM9:BAD
 tools/slick_sim_cli.py --port 17400 ice reject-new-orders off GW1 GW2
 tools/slick_sim_cli.py --port 17400 cme rejects
@@ -67,10 +68,14 @@ once, a line per endpoint, and fails if any of them failed.
 | `shutdown` | `sim` | Stops the simulator, as Ctrl+C does. |
 | `replay` | `pcap` | Starts each feed's replay, as a control-channel `START` does: now at `READY`, or once it gets there. A feed already replaying or finished says so and is OK. One in `ERROR` fails. |
 | `status` | `pcap` | Each feed's state, progress, capture time, window and speed, and the reason in `ERROR`. Answers OK even for a feed in `ERROR`; `replay` is what fails there. |
+| `feeds` | none | The market-data feeds the config enables, live and pcap, one per line: `live coinbase`, `pcap cme/<feed>`. A live feed takes its exchange's path for a name (`cme/<segment>`), and with no feed the answer is empty. |
+
+`status` and `feeds` are logged at `debug`, since clients poll them, and the rest at `info`,
+connections included, so a client that polls should keep one connection open.
 
 The CME and ICE commands need slick-sim-cme or slick-sim-ice 0.5.0 or later built in. `pcap` needs a
-pcap feed configured. Without a venue that serves them, there are only `targets`, `log-level` and
-`shutdown`.
+pcap feed configured. Without a venue that serves them, there are only `targets`, `feeds`, `log-level`
+and `shutdown`.
 
 IDs are `FIRM:SESSION` for CME and the gateway ID for ICE. Both lists start from the venue's
 `reject_logon` and `reject_new_orders` config. Changes aren't saved, so a restart goes back to the
@@ -92,15 +97,16 @@ Little-endian and packed, framed like the [pcap control channel](pcap-replay.md#
 |---|---|---|
 | `header` | 3 bytes | |
 | `request_id` | u32 | Echoed in the reply |
-| `command` | u8 | 1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status |
+| `command` | u8 | 1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status, 9 feeds |
 | `flag` | u8 | 1 on, 0 off |
 | `target` | char[32] | NUL-padded |
 | `arg` | char[64] | The ID or level, NUL-padded |
 
 `CliReplyMessage` is the header, `request_id` (u32) and `status` (u8, 0 OK and 1 FAILED), then UTF-8
 text up to `length`. Each line reads `<endpoint>: <what it said>`. `targets` gets one target per line,
-with `(N endpoints)` after one that reaches more than one. An endpoint's answer is cut at 4096 bytes,
-ending in `...`, and the whole text at 65527 so `length` fits its u16.
+with `(N endpoints)` after one that reaches more than one, and `feeds` one `<live|pcap> <name>` per line.
+An endpoint's answer is cut at 4096 bytes, ending in `...`, and the whole text at 65527 so `length` fits
+its u16. Neither cut splits a UTF-8 character.
 
 A client can send several requests at once, but they're answered one at a time and in order. Up to
 64 can wait behind the one being answered, and one more closes the connection, as anything malformed
