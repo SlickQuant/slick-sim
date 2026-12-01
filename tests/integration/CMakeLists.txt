@@ -33,6 +33,7 @@ add_executable(slick_sim_integration_tests
 # (common/control_messages.hpp is parsed straight out of the tree).
 target_link_libraries(slick_sim_integration_tests PRIVATE
     slick::sim_core
+    slick::sim_version
     slick::net
     GTest::gtest
     nlohmann_json::nlohmann_json

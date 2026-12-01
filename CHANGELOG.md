@@ -1,3 +1,10 @@
+# v0.10.1 - 12-01-2026
+
+## Added
+
+- CLI `version` reports slick-sim's version. `CliServer::set_version()` sets it, and the executable
+  passes the CMake project version.
+
 # v0.10.0 - 11-30-2026
 
 ## Added

@@ -683,6 +683,11 @@ TEST(CoinbaseCliTest, TargetsAndLogLevelAreServed) {
     EXPECT_TRUE(feeds.ok) << feeds.text;
     EXPECT_EQ(feeds.text, "");   // the run has none
 
+    const auto version = env().sim().cli(slick::sim::integration::CliCommand::GET_VERSION, "");
+    EXPECT_TRUE(version.ok) << version.text;
+    EXPECT_EQ(version.text, SLICK_SIM_VERSION);
+    EXPECT_NE(version.text, "");   // one CMake variable fills both, so a rename empties both sides
+
     const auto current = env().sim().cli(slick::sim::integration::CliCommand::SET_LOG_LEVEL, "sim");
     EXPECT_TRUE(current.ok) << current.text;
     EXPECT_TRUE(current.contains("log level INFO")) << current.text;

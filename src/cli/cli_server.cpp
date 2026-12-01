@@ -165,13 +165,14 @@ void CliServer::dispatch(int client_id) {
                                     client_id, request_id, target, to_string(request.command), flag,
                                     arg.empty() ? "" : " ", arg);
 
-        if (request.command == CliCommandType::LIST_TARGETS) {
-            send_reply(client_id, request.request_id, CliStatus::OK, list_targets());
-            continue;
-        }
-        if (request.command == CliCommandType::LIST_FEEDS) {
-            send_reply(client_id, request.request_id, CliStatus::OK, feeds_);
-            continue;
+        const auto answer = [&](std::string_view text) {
+            send_reply(client_id, request.request_id, CliStatus::OK, text);
+        };
+        switch (request.command) {
+        case CliCommandType::LIST_TARGETS: answer(list_targets()); continue;
+        case CliCommandType::LIST_FEEDS: answer(feeds_); continue;
+        case CliCommandType::GET_VERSION: answer(version_); continue;
+        default: break;
         }
         if (!known(request.command)) {
             send_reply(client_id, request.request_id, CliStatus::FAILED,

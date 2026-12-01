@@ -354,6 +354,22 @@ TEST(CliServerTest, ListsTheFeedsItWasGiven) {
     }
 }
 
+TEST(CliServerTest, SaysItsVersionWhateverTheTarget) {
+    Served sim("sim");
+    auto server = make_server();
+    server->add_endpoints("sim", {&sim.endpoint});
+    server->set_version("1.2.3");
+    ASSERT_TRUE(server->start());
+    Client client(server->listen_port());
+    for (const char *target : {"", "sim", "nyse"}) {
+        auto reply = client.call(target, CliCommandType::GET_VERSION);
+        ASSERT_TRUE(reply);
+        EXPECT_EQ(reply->status, CliStatus::OK);
+        EXPECT_EQ(reply->text, "1.2.3");
+    }
+    server->stop();
+}
+
 // Clients poll `status` and `feeds`, which at INFO would fill the log. The rest log at INFO.
 TEST(CliServerTest, PolledCommandsAreLoggedAtDebugAndTheOthersAtInfo) {
     using slick::logger::LogLevel;

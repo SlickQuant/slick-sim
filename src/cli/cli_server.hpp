@@ -53,6 +53,8 @@ public:
 
     /// What LIST_FEEDS is answered with (exch::list_feeds). Before start().
     void set_feeds(std::string feeds) { feeds_ = std::move(feeds); }
+    /// What GET_VERSION is answered with (main.cpp's SLICK_SIM_VERSION). Before start().
+    void set_version(std::string version) { version_ = std::move(version); }
 
     /// False when the port could not be bound.
     bool start();
@@ -94,8 +96,8 @@ private:
     };
 
     /// Starts the client's next request unless one is being answered. A request the
-    /// server answers itself, such as LIST_TARGETS, LIST_FEEDS or a refusal, is answered
-    /// here, and it moves on to the next.
+    /// server answers itself, like LIST_TARGETS, LIST_FEEDS, GET_VERSION or a refusal,
+    /// gets its reply here and the client moves on to its next one.
     void dispatch(int client_id);
     void on_reply(size_t endpoint, uint64_t ticket, CliStatus status, std::string_view text);
     /// Answers the request with what its endpoints said, and starts the client's next.
@@ -110,6 +112,7 @@ private:
     std::map<std::string, std::vector<size_t>, std::less<>> targets_;
     /// Fixed once started.
     std::string feeds_;
+    std::string version_;
 
     // Server thread only.
     ControlStreams streams_{sizeof(CliRequestMessage)};

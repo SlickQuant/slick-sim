@@ -245,7 +245,7 @@ CliReply SimHarness::cli(CliCommand command,
     request.header.length = static_cast<uint16_t>(sizeof(request));
     request.header.type = slick::sim::ControlMessageType::CLI_REQUEST;
     request.request_id = ++next_request;
-    request.command = static_cast<slick::sim::CliCommandType>(static_cast<uint8_t>(command));
+    request.command = command;
     request.flag = flag;
     // copy() rather than memcpy: an empty view's data() may be null, which memcpy forbids even
     // for a zero length (UBSan halts on it).

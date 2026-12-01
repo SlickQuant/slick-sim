@@ -263,6 +263,7 @@ int main(int argc, char *argv[])
         // No group: `pcap`, `pcap/cme` and so on come from the names, and `cme` stays the gateways'.
         cli_server->add_endpoints({}, feed_endpoints);
         cli_server->set_feeds(exch::list_feeds(feeds));
+        cli_server->set_version(SLICK_SIM_VERSION);
         if (!cli_server->start())
         {
             std::cerr << "CLI failed to start on port " << tcp.port << "\n";

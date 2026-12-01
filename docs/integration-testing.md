@@ -53,7 +53,7 @@ the process.
 | Market data | `l2_data` snapshot and updates (including other clients' liquidity, and deletes when a level empties), `market_trades` with trade ids stable across clients, `ticker` snapshot |
 | Sequences | A new socket's first market-data message is numbered zero, and no gap is reported |
 | Heartbeats | A client survives several ping intervals and can still trade afterwards |
-| CLI | `targets`, `log-level` get/set, `shutdown`; exit code 0; every port released |
+| CLI | `targets`, `feeds`, `version`, `log-level` get/set, `shutdown`; exit code 0; every port released |
 | Self-match prevention | `cancel_newest` rejects the crossing order with `SMP` and leaves the resting order working |
 
 Each test owns a product, so the suite does not depend on test order: BTC-USD is the FIFO and

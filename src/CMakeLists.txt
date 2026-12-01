@@ -19,6 +19,13 @@ target_link_libraries(slick_sim_core INTERFACE
     Boost::multiprecision
 )
 
+# SLICK_SIM_VERSION, for the executable that reports it and the integration suite that
+# checks it. Kept off slick_sim_core, where a version bump would rebuild everything under
+# src/ and hand the macro to every out-of-tree venue.
+add_library(slick_sim_version INTERFACE)
+add_library(slick::sim_version ALIAS slick_sim_version)
+target_compile_definitions(slick_sim_version INTERFACE SLICK_SIM_VERSION="${ExchangeSimulator_VERSION}")
+
 add_subdirectory(md_feed)
 add_subdirectory(exchange)
 add_subdirectory(matching_engine)
@@ -29,7 +36,7 @@ add_subdirectory(cli)
 add_subdirectory(venues)
 
 add_executable(slick-sim sim/main.cpp)
-target_link_libraries(slick-sim PRIVATE exchange)
+target_link_libraries(slick-sim PRIVATE exchange slick::sim_version)
 if(TARGET slick_sim_cli)
     target_link_libraries(slick-sim PRIVATE slick_sim_cli)
 endif()
