@@ -1,5 +1,8 @@
 var NAVTREEINDEX9 =
 {
+"structslick_1_1sim_1_1TradeSummaryInfo.html#a32dca98252bd88be91d48a4aee54503f":[2,0,0,0,32,2],
+"structslick_1_1sim_1_1TradeSummaryInfo.html#a6cb0dcb7f356688d18c936d46ba39f32":[0,0,1,0,33,6],
+"structslick_1_1sim_1_1TradeSummaryInfo.html#a6cb0dcb7f356688d18c936d46ba39f32":[2,0,0,0,32,6],
 "structslick_1_1sim_1_1TradeSummaryInfo.html#a6d9b66266269d71dc7b4b4d675d993e9":[0,0,1,0,33,1],
 "structslick_1_1sim_1_1TradeSummaryInfo.html#a6d9b66266269d71dc7b4b4d675d993e9":[2,0,0,0,32,1],
 "structslick_1_1sim_1_1TradeSummaryInfo.html#a7267fb3eb434472d8543d0f13c5ead21":[0,0,1,0,33,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX9 =
 "structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#aeec887d12e2088da24e36b469eaaf24e":[2,0,0,0,4,7,0],
 "structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html":[0,0,1,0,5,10,0],
 "structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html":[2,0,0,0,4,10,0],
-"structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#a07fbef8987103bbcc9b921a1de4ea288":[0,0,1,0,5,10,0,3],
-"structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#a07fbef8987103bbcc9b921a1de4ea288":[2,0,0,0,4,10,0,3],
-"structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#a1844e6df9878ba76dd176d8a11aa0528":[0,0,1,0,5,10,0,2],
-"structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#a1844e6df9878ba76dd176d8a11aa0528":[2,0,0,0,4,10,0,2]
+"structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#a07fbef8987103bbcc9b921a1de4ea288":[0,0,1,0,5,10,0,3]
 };

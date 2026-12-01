@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html":[0,0,1,0,3,0],
+"classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html":[2,0,0,0,2,0],
 "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html#a2013ea29a0557b2ed8c88ad8d7665121":[0,0,1,0,3,0,5],
 "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html#a2013ea29a0557b2ed8c88ad8d7665121":[2,0,0,0,2,0,5],
 "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html#a4288b4a6a9f86f0f6681504012525be7":[0,0,1,0,3,0,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a1b30cf60efa900b595e2f3979997d617":[0,0,1,0,6,10,4],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a1b30cf60efa900b595e2f3979997d617":[2,0,0,0,5,9,4],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a33fdfc55e030e3140d52743018546cb8":[0,0,1,0,6,10,9],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a33fdfc55e030e3140d52743018546cb8":[2,0,0,0,5,9,9],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a4048fed8cb49dc718e3b49b288d9f340":[0,0,1,0,6,10,3],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a4048fed8cb49dc718e3b49b288d9f340":[2,0,0,0,5,9,3]
+"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a33fdfc55e030e3140d52743018546cb8":[2,0,0,0,5,9,9]
 };

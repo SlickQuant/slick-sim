@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.1</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -204,6 +204,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a54e7615108785bedbfff453eb21bfec2aa5c59ee5bff2704c21ac7100df0f7630">PCAP_STATUS</a> = 8
 , <br />
 &#160;&#160;<a class="el" href="#a54e7615108785bedbfff453eb21bfec2ac5bc2f3969a49bb6061cc3a345f9a24e">LIST_FEEDS</a> = 9
+, <a class="el" href="#a54e7615108785bedbfff453eb21bfec2a3e4d39d03ce99d4daaab3749af67ff13">GET_VERSION</a> = 10
 <br />
  }</td></tr>
 <tr class="memdesc:a54e7615108785bedbfff453eb21bfec2"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a CLI request asks for. The values are on the wire: append, never renumber.  <a href="#a54e7615108785bedbfff453eb21bfec2">More...</a><br /></td></tr>
@@ -770,6 +771,8 @@ Variables</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a54e7615108785bedbfff453eb21bfec2ac5bc2f3969a49bb6061cc3a345f9a24e" name="a54e7615108785bedbfff453eb21bfec2ac5bc2f3969a49bb6061cc3a345f9a24e"></a>LIST_FEEDS&#160;</td><td class="fielddoc"><p>Any target. The CLI server answers with every enabled market-data feed. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="a54e7615108785bedbfff453eb21bfec2a3e4d39d03ce99d4daaab3749af67ff13" name="a54e7615108785bedbfff453eb21bfec2a3e4d39d03ce99d4daaab3749af67ff13"></a>GET_VERSION&#160;</td><td class="fielddoc"><p>Any target. The CLI server answers with slick-sim's version. </p>
+</td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="control__messages_8hpp_source.html#l00045">45</a> of file <a class="el" href="control__messages_8hpp_source.html">control_messages.hpp</a>.</p>
@@ -800,7 +803,7 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="ae9032b4504f4da6b281e59c8dda15bb1ab9e14d9b2886bcff408b85aefa780419" name="ae9032b4504f4da6b281e59c8dda15bb1ab9e14d9b2886bcff408b85aefa780419"></a>FAILED&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="control__messages_8hpp_source.html#l00073">73</a> of file <a class="el" href="control__messages_8hpp_source.html">control_messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="control__messages_8hpp_source.html#l00075">75</a> of file <a class="el" href="control__messages_8hpp_source.html">control_messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -1970,9 +1973,9 @@ template&lt;<a class="el" href="#a2ff671868618aeab6ba2eeef566a32bd">Side</a> S&g
 
 <p>The command's name, as the CLI client spells it. </p>
 
-<p class="definition">Definition at line <a class="el" href="control__messages_8hpp_source.html#l00058">58</a> of file <a class="el" href="control__messages_8hpp_source.html">control_messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="control__messages_8hpp_source.html#l00059">59</a> of file <a class="el" href="control__messages_8hpp_source.html">control_messages.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00054">LIST_FEEDS</a>, <a class="el" href="control__messages_8hpp_source.html#l00051">LIST_REJECTS</a>, <a class="el" href="control__messages_8hpp_source.html#l00046">LIST_TARGETS</a>, <a class="el" href="control__messages_8hpp_source.html#l00053">PCAP_STATUS</a>, <a class="el" href="control__messages_8hpp_source.html#l00049">REJECT_LOGON</a>, <a class="el" href="control__messages_8hpp_source.html#l00050">REJECT_NEW_ORDERS</a>, <a class="el" href="control__messages_8hpp_source.html#l00047">SET_LOG_LEVEL</a>, <a class="el" href="control__messages_8hpp_source.html#l00048">SHUTDOWN</a>, and <a class="el" href="control__messages_8hpp_source.html#l00052">START_REPLAY</a>.</p>
+<p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00055">GET_VERSION</a>, <a class="el" href="control__messages_8hpp_source.html#l00054">LIST_FEEDS</a>, <a class="el" href="control__messages_8hpp_source.html#l00051">LIST_REJECTS</a>, <a class="el" href="control__messages_8hpp_source.html#l00046">LIST_TARGETS</a>, <a class="el" href="control__messages_8hpp_source.html#l00053">PCAP_STATUS</a>, <a class="el" href="control__messages_8hpp_source.html#l00049">REJECT_LOGON</a>, <a class="el" href="control__messages_8hpp_source.html#l00050">REJECT_NEW_ORDERS</a>, <a class="el" href="control__messages_8hpp_source.html#l00047">SET_LOG_LEVEL</a>, <a class="el" href="control__messages_8hpp_source.html#l00048">SHUTDOWN</a>, and <a class="el" href="control__messages_8hpp_source.html#l00052">START_REPLAY</a>.</p>
 
 </div>
 </div>

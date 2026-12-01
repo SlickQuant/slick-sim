@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.0</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.1</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -356,42 +356,43 @@ $(function(){initNavTree('main_8cpp_source.html','',''); });
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="comment">// No group: `pcap`, `pcap/cme` and so on come from the names, and `cme` stays the gateways&#39;.</span></div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        cli_server-&gt;add_endpoints({}, feed_endpoints);</div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        cli_server-&gt;set_feeds(<a class="code hl_function" href="namespaceslick_1_1sim_1_1exch.html#acb9bb17c695792f60025064bb8c2d7e8">exch::list_feeds</a>(feeds));</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        <span class="keywordflow">if</span> (!cli_server-&gt;start())</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        {</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;CLI failed to start on port &quot;</span> &lt;&lt; tcp.port &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            <span class="comment">// Not left to ~Exchange(), which joins a thread that has lost its venue&#39;s members.</span></div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>            stop_exchanges();</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            <span class="keywordflow">return</span> EXIT_FAILURE;</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        }</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        cli_running = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        LOG_WARN(<span class="stringliteral">&quot;\&quot;cli\&quot; is configured, but this build has no CLI: it needs SLICK_SIM_ENABLE_TCP_GATEWAY&quot;</span>);</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    }</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="comment">// Wait for user input to stop</span></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    LOG_INFO(<span class="stringliteral">&quot;Press Ctrl+C to stop the server...&quot;</span>);</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="keywordflow">while</span> (run.load(std::memory_order_relaxed))</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    {</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        sim_cli.<a class="code hl_function" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html#a07c5d41ef868a9e11090139028957d5e">serve</a>(serve_sim_command);</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        std::this_thread::sleep_for(cli_running ? std::chrono::milliseconds(10) : std::chrono::milliseconds(1000));</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    }</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span><span class="preprocessor">#ifdef SLICK_SIM_HAS_CLI</span></div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordflow">if</span> (cli_server)</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    {</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        <span class="comment">// Lets the answer to a SHUTDOWN go out, then stops the server before the</span></div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        <span class="comment">// exchanges, whose gateways own its endpoints.</span></div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        cli_server-&gt;flush(std::chrono::milliseconds(500));</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        cli_server-&gt;stop();</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    }</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span> </div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    stop_exchanges();</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    LOG_INFO(<span class="stringliteral">&quot;ExchangeSimulator stopped&quot;</span>);</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>}</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        cli_server-&gt;set_version(SLICK_SIM_VERSION);</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keywordflow">if</span> (!cli_server-&gt;start())</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        {</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;CLI failed to start on port &quot;</span> &lt;&lt; tcp.port &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>            <span class="comment">// Not left to ~Exchange(), which joins a thread that has lost its venue&#39;s members.</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            stop_exchanges();</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>            <span class="keywordflow">return</span> EXIT_FAILURE;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        }</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        cli_running = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        LOG_WARN(<span class="stringliteral">&quot;\&quot;cli\&quot; is configured, but this build has no CLI: it needs SLICK_SIM_ENABLE_TCP_GATEWAY&quot;</span>);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    }</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span> </div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="comment">// Wait for user input to stop</span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    LOG_INFO(<span class="stringliteral">&quot;Press Ctrl+C to stop the server...&quot;</span>);</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="keywordflow">while</span> (run.load(std::memory_order_relaxed))</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    {</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        sim_cli.<a class="code hl_function" href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html#a07c5d41ef868a9e11090139028957d5e">serve</a>(serve_sim_command);</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        std::this_thread::sleep_for(cli_running ? std::chrono::milliseconds(10) : std::chrono::milliseconds(1000));</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    }</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span> </div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span><span class="preprocessor">#ifdef SLICK_SIM_HAS_CLI</span></div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordflow">if</span> (cli_server)</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    {</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        <span class="comment">// Lets the answer to a SHUTDOWN go out, then stops the server before the</span></div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        <span class="comment">// exchanges, whose gateways own its endpoints.</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        cli_server-&gt;flush(std::chrono::milliseconds(500));</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        cli_server-&gt;stop();</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    stop_exchanges();</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    LOG_INFO(<span class="stringliteral">&quot;ExchangeSimulator stopped&quot;</span>);</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>}</div>
 </div>
 <div class="ttc" id="aclassslick_1_1sim_1_1cli_1_1CliEndpoint_html"><div class="ttname"><a href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html">slick::sim::cli::CliEndpoint</a></div><div class="ttdoc">Where the CLI server&#39;s commands reach a thread that owns some state (the main thread,...</div><div class="ttdef"><b>Definition</b> <a href="cli__endpoint_8hpp_source.html#l00087">cli_endpoint.hpp:87</a></div></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1cli_1_1CliEndpoint_html_a07c5d41ef868a9e11090139028957d5e"><div class="ttname"><a href="classslick_1_1sim_1_1cli_1_1CliEndpoint.html#a07c5d41ef868a9e11090139028957d5e">slick::sim::cli::CliEndpoint::serve</a></div><div class="ttdeci">void serve(Handler &amp;&amp;handler)</div><div class="ttdoc">Owner thread.</div><div class="ttdef"><b>Definition</b> <a href="cli__endpoint_8hpp_source.html#l00106">cli_endpoint.hpp:106</a></div></div>

@@ -10,6 +10,7 @@ var classslick_1_1sim_1_1cli_1_1CliServer =
     [ "onClientDisconnected", "classslick_1_1sim_1_1cli_1_1CliServer.html#a83738176963c78d3641d1d548f814b01", null ],
     [ "onPoll", "classslick_1_1sim_1_1cli_1_1CliServer.html#adc60def780464f8c92fca5dacadd8e5f", null ],
     [ "set_feeds", "classslick_1_1sim_1_1cli_1_1CliServer.html#a31ba6ee4a46e5b543b01ecf029ce6729", null ],
+    [ "set_version", "classslick_1_1sim_1_1cli_1_1CliServer.html#abc2d9d0ec4a6d8803ec1cfd8c8d7327e", null ],
     [ "start", "classslick_1_1sim_1_1cli_1_1CliServer.html#a312abd9cd1a2d03db7939a92f5bf4567", null ],
     [ "stop", "classslick_1_1sim_1_1cli_1_1CliServer.html#a9587164746136712e0c0db8ce775b1c5", null ],
     [ "DEFAULT_IDLE_TIMEOUT", "classslick_1_1sim_1_1cli_1_1CliServer.html#a8e9f96329caf19280d51e0c1b64e1d50", null ],

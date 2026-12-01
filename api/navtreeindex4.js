@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a4048fed8cb49dc718e3b49b288d9f340":[0,0,1,0,6,10,3],
+"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a4048fed8cb49dc718e3b49b288d9f340":[2,0,0,0,5,9,3],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a498d0f411352905de415a3e44104c348":[0,0,1,0,6,10,7],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a498d0f411352905de415a3e44104c348":[2,0,0,0,5,9,7],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a6485a1e8df7e8dd9f7da9d88c2990151":[0,0,1,0,6,10,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "functions_func.html":[2,3,1,0],
 "functions_func_b.html":[2,3,1,1],
 "functions_func_c.html":[2,3,1,2],
-"functions_func_d.html":[2,3,1,3],
-"functions_func_e.html":[2,3,1,4],
-"functions_func_f.html":[2,3,1,5]
+"functions_func_d.html":[2,3,1,3]
 };

@@ -66,16 +66,16 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html#a1af57c49f093f6b5fff373dd50f7db6f",
-"classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#aa6c4c02dde5f07c31c1be99c72eab243",
-"classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html#a2013ea29a0557b2ed8c88ad8d7665121",
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a498d0f411352905de415a3e44104c348",
-"functions_func_g.html",
-"namespaceslick_1_1sim.html#a77a6fca48956c6f98d257c78f08f1685a4267df522115e504279015e5c53247e9",
-"namespaceslick_1_1sim_1_1utils.html#a5bf3f327c89fbcb34908cdff45211fa9",
-"structslick_1_1sim_1_1MDTradeUpdate.html",
-"structslick_1_1sim_1_1TradeSummaryInfo.html#a6d9b66266269d71dc7b4b4d675d993e9",
-"structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#acb73b67e06624a856f74d42d55551b21"
+"classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html",
+"classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a83edb7ab40257b31771ebb85cab4f36c",
+"classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html",
+"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a4048fed8cb49dc718e3b49b288d9f340",
+"functions_func_e.html",
+"namespaceslick_1_1sim.html#a77a6fca48956c6f98d257c78f08f1685a289cfb895383cca61d3d12b2c61cd8cb",
+"namespaceslick_1_1sim_1_1utils.html#a400f25a88a2756eacfe57dd456cb19fe",
+"structslick_1_1sim_1_1MDTradeSnapshotResponse.html#a462ee9ecff2dc1797c4da3e56de6e80f",
+"structslick_1_1sim_1_1TradeSummaryInfo.html#a32dca98252bd88be91d48a4aee54503f",
+"structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#a07fbef8987103bbcc9b921a1de4ea288"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

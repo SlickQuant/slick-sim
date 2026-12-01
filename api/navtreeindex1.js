@@ -1,5 +1,7 @@
 var NAVTREEINDEX1 =
 {
+"classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html":[0,0,1,0,4,5],
+"classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html":[2,0,0,0,3,5],
 "classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html#a1af57c49f093f6b5fff373dd50f7db6f":[0,0,1,0,4,5,4],
 "classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html#a1af57c49f093f6b5fff373dd50f7db6f":[2,0,0,0,3,5,4],
 "classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html#a8da2a20b6d80b543ca9112b6f28a5f13":[0,0,1,0,4,5,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a3a36181343102d802b6d851b8447c4f7":[0,0,1,0,5,14,0],
 "classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a3a36181343102d802b6d851b8447c4f7":[2,0,0,0,4,14,0],
 "classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a550181c7716cfefe49a9cc6acd15540d":[0,0,1,0,5,14,3],
-"classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a550181c7716cfefe49a9cc6acd15540d":[2,0,0,0,4,14,3],
-"classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a83edb7ab40257b31771ebb85cab4f36c":[0,0,1,0,5,14,2],
-"classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a83edb7ab40257b31771ebb85cab4f36c":[2,0,0,0,4,14,2]
+"classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a550181c7716cfefe49a9cc6acd15540d":[2,0,0,0,4,14,3]
 };
