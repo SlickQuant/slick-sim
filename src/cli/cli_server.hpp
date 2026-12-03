@@ -31,6 +31,12 @@ namespace slick::sim::cli {
 /// A client has one request answered at a time, so its replies come in order; the rest
 /// wait in the server. A client that sends anything malformed is disconnected.
 ///
+/// A WATCH_STATUS whose answer is OK is kept until the client leaves. Whenever one of its
+/// target's endpoints says it changed(), the server asks the target again, one at a time
+/// and logged at trace, and sends the client the answer under the watch's request id if it
+/// differs from the last. A refresh an endpoint missed is asked again, and watching the
+/// same target again moves the client's replies to its new request id.
+///
 /// Like every slick-socket server it listens on all interfaces, with no authentication.
 ///
 /// stop() must run before the endpoints go; the destructor does it.
@@ -84,24 +90,45 @@ private:
         std::string text;
     };
     struct Pending {
-        int client_id;            ///< -1 once the client has gone.
+        int client_id;            ///< -1 once the client has gone, and for a refresh.
         uint32_t request_id;
-        std::vector<Answer> answers;
-        size_t remaining;
-        std::chrono::steady_clock::time_point deadline;
+        // Defaulted, so {client_id, request_id} raises no -Wmissing-field-initializers.
+        std::vector<Answer> answers{};
+        size_t remaining = 0;
+        std::chrono::steady_clock::time_point deadline{};
+        std::string watch{};      ///< The target of a WATCH_STATUS or a refresh; else empty.
+        std::vector<uint64_t> seen{};   ///< A WATCH_STATUS's endpoints' changes() when posted.
+        bool refresh = false;     ///< The server's own, for a watch.
     };
     struct Client {
         std::deque<CliRequestMessage> waiting;
         uint64_t ticket = 0;      ///< The request being answered; 0 for none.
+    };
+    /// A watched target.
+    struct Watch {
+        std::vector<size_t> endpoints;   ///< Indices into endpoints_.
+        std::vector<uint64_t> seen;      ///< Their changes() when last asked.
+        std::unordered_map<int, uint32_t> clients;   ///< Client id to its watch's request id.
+        uint64_t ticket = 0;             ///< The refresh being answered; 0 for none.
+        bool missed = false;             ///< An endpoint didn't answer the last refresh, so ask again.
+        CliStatus status = CliStatus::OK;
+        std::string text;                ///< What the clients were last told.
     };
 
     /// Starts the client's next request unless one is being answered. A request the
     /// server answers itself, like LIST_TARGETS, LIST_FEEDS, GET_VERSION or a refusal,
     /// gets its reply here and the client moves on to its next one.
     void dispatch(int client_id);
+    [[nodiscard]] bool busy(const std::vector<size_t> &endpoints) const;
+    /// Sends `command` to each of `endpoints`, none busy, to be answered as `pending`. Its ticket.
+    uint64_t post(const std::vector<size_t> &endpoints, Command command, Pending pending);
+    /// Asks each watched target again whose endpoints changed() since it was last asked.
+    void refresh_watches();
     void on_reply(size_t endpoint, uint64_t ticket, CliStatus status, std::string_view text);
     /// Answers the request with what its endpoints said, and starts the client's next.
     void finish(uint64_t ticket);
+    /// Keeps the client's watch, which `text` answered.
+    void add_watch(const Pending &pending, std::string_view text);
     void send_reply(int client_id, uint32_t request_id, CliStatus status, std::string_view text);
     [[nodiscard]] std::string list_targets() const;
 
@@ -118,6 +145,7 @@ private:
     ControlStreams streams_{sizeof(CliRequestMessage)};
     std::unordered_map<int, Client> clients_;
     std::unordered_map<uint64_t, Pending> pending_;
+    std::map<std::string, Watch, std::less<>> watches_;   ///< By target.
     uint64_t next_ticket_ = 1;
     std::vector<uint8_t> reply_;
     std::vector<uint64_t> expired_;

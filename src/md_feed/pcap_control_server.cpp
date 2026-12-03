@@ -67,6 +67,7 @@ void PcapControlServer::publish_status(const FeedStatusMessage &status, std::str
     slot.message_size = static_cast<uint16_t>(
         cli::cut_text(message, sizeof(slot.message)).copy(slot.message, sizeof(slot.message)));
     outbox_.publish(index);
+    cli_.changed();
 }
 
 void PcapControlServer::onClientConnected(int client_id, const std::string &client_address) {
@@ -131,6 +132,7 @@ bool PcapControlServer::serve_cli(const cli::Command &command, std::string &out)
     }
     switch (command.command) {
     case CliCommandType::PCAP_STATUS:
+    case CliCommandType::WATCH_STATUS:
         describe(status, message, out);
         return true;
     case CliCommandType::START_REPLAY:

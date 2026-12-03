@@ -268,6 +268,20 @@ TEST(PcapFeedCliTest, StatusReportsTheStateAndChangesNothing) {
     EXPECT_FALSE(h.gate->is_open());
 }
 
+// Each status the feed publishes tells the CLI, whose watch is answered as `status` is.
+TEST(PcapFeedCliTest, WatchIsAnsweredAsStatusAndEachStatusTellsTheCli) {
+    Harness h(/*speed=*/0);
+    const uint64_t before = h.feed->cliEndpoint()->changes();
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    EXPECT_GT(h.feed->cliEndpoint()->changes(), before);
+    const auto status = cli_call(*h.feed->cliEndpoint(), CliCommandType::PCAP_STATUS);
+    const auto watch = cli_call(*h.feed->cliEndpoint(), CliCommandType::WATCH_STATUS);
+    ASSERT_TRUE(status);
+    ASSERT_TRUE(watch);
+    EXPECT_EQ(watch->status, CliStatus::OK);
+    EXPECT_EQ(watch->text, status->text);
+}
+
 TEST(PcapFeedCliTest, OtherCommandsAreRefused) {
     Harness h(/*speed=*/0);
     const auto answer = cli_call(*h.feed->cliEndpoint(), CliCommandType::REJECT_LOGON, 1, "X");

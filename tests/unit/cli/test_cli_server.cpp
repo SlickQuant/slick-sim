@@ -93,6 +93,42 @@ private:
     std::thread thread_;
 };
 
+/// A served endpoint that answers with its state. set() changes it and tells the CLI.
+class Watched {
+public:
+    explicit Watched(std::string name)
+        : served(std::move(name), [this](const cli::Command &command, std::string &out) {
+              std::lock_guard lock(mutex_);
+              out = state_;
+              refreshes_ += command.refresh;
+              return true;
+          })
+    {
+        served.serve();
+    }
+
+    void set(std::string state) {
+        {
+            std::lock_guard lock(mutex_);
+            state_ = std::move(state);
+        }
+        served.endpoint.changed();
+    }
+    /// The commands the server sent of its own.
+    size_t refreshes() const {
+        std::lock_guard lock(mutex_);
+        return refreshes_;
+    }
+
+private:
+    mutable std::mutex mutex_;
+    std::string state_ = "IDLE";
+    size_t refreshes_ = 0;
+
+public:
+    Served served;   // last: its thread stops before the rest goes
+};
+
 struct Reply {
     uint32_t request_id;
     CliStatus status;
@@ -370,7 +406,8 @@ TEST(CliServerTest, SaysItsVersionWhateverTheTarget) {
     server->stop();
 }
 
-// Clients poll `status` and `feeds`, which at INFO would fill the log. The rest log at INFO.
+// Clients poll `status` and `feeds`, or watch `pcap`, which at INFO would fill the log. A watch's
+// refreshes go at trace. The rest log at INFO.
 TEST(CliServerTest, PolledCommandsAreLoggedAtDebugAndTheOthersAtInfo) {
     using slick::logger::LogLevel;
     LogCapture log;
@@ -384,21 +421,174 @@ TEST(CliServerTest, PolledCommandsAreLoggedAtDebugAndTheOthersAtInfo) {
         ASSERT_TRUE(client.call("pcap", CliCommandType::PCAP_STATUS));
         ASSERT_TRUE(client.call("ice", CliCommandType::PCAP_STATUS));   // no such target
         ASSERT_TRUE(client.call("", CliCommandType::LIST_FEEDS));
+        ASSERT_TRUE(client.call("pcap", CliCommandType::WATCH_STATUS));
         ASSERT_TRUE(client.call("pcap", CliCommandType::START_REPLAY));
         server->stop();
     }
     size_t polled = 0, replay = 0;
     for (const auto &line : log.take()) {
         const auto names = [&line](const char *command) { return line.text.find(command) != std::string::npos; };
-        const bool is_polled = names(" status 0") || names(" feeds 0");
+        const bool is_polled = names(" status 0") || names(" feeds 0") || names(" watch 0");
         if (!is_polled && !names(" replay 0")) {
             continue;
         }
         EXPECT_EQ(line.level, is_polled ? LogLevel::L_DEBUG : LogLevel::L_INFO) << line.text;
         ++(is_polled ? polled : replay);
     }
-    EXPECT_EQ(polled, 4u);   // three requests, and the one answer an endpoint gave
+    EXPECT_EQ(polled, 6u);   // four requests, and the two answers an endpoint gave
     EXPECT_EQ(replay, 2u);
+    EXPECT_EQ(cli::log_level(cli::Command{0, CliCommandType::WATCH_STATUS, 0, {}, true}), LogLevel::L_TRACE);
+}
+
+// A watch is answered as `status` is, then sent each new answer under its request id. The
+// same answer again isn't sent, so the next reply is the next request's.
+TEST(CliServerTest, AWatchIsToldOfEachChange) {
+    Watched feed(cli::pcap_feed_path("CME", "f1"));
+    auto server = make_server();
+    server->add_endpoints({}, {&feed.served.endpoint});
+    ASSERT_TRUE(server->start());
+    Client client(server->listen_port());
+
+    auto reply = client.call("pcap", CliCommandType::WATCH_STATUS);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->status, CliStatus::OK);
+    EXPECT_EQ(reply->text, "pcap/cme/f1: IDLE");
+
+    feed.set("LOADING");
+    reply = client.read();
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->request_id, 1u);
+    EXPECT_EQ(reply->status, CliStatus::OK);
+    EXPECT_EQ(reply->text, "pcap/cme/f1: LOADING");
+
+    feed.set("LOADING");
+    ASSERT_TRUE(eventually([&]() { return feed.refreshes() == 2; }));
+    reply = client.call("", CliCommandType::GET_VERSION);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->request_id, 2u);
+    server->stop();
+}
+
+// Clients watching one target are each told. Once none is left, a change asks nothing.
+TEST(CliServerTest, AWatchEndsWithItsClient) {
+    Watched feed(cli::pcap_feed_path("CME", "f1"));
+    auto server = make_server();
+    server->add_endpoints({}, {&feed.served.endpoint});
+    ASSERT_TRUE(server->start());
+    Client first(server->listen_port()), second(server->listen_port());
+    ASSERT_TRUE(first.call("pcap", CliCommandType::WATCH_STATUS));
+    ASSERT_TRUE(second.call("pcap", CliCommandType::WATCH_STATUS));
+
+    feed.set("LOADING");
+    for (Client *client : {&first, &second}) {
+        auto reply = client->read();
+        ASSERT_TRUE(reply);
+        EXPECT_EQ(reply->text, "pcap/cme/f1: LOADING");
+    }
+    first.disconnect();
+    feed.set("READY");
+    auto reply = second.read();
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->text, "pcap/cme/f1: READY");
+
+    second.disconnect();
+    // However long the server takes to see it go, a change then asks nothing.
+    int changes = 0;
+    EXPECT_TRUE(eventually([&]() {
+        const size_t refreshes = feed.refreshes();
+        feed.set(std::format("STATE {}", ++changes));
+        std::this_thread::sleep_for(50ms);
+        return feed.refreshes() == refreshes;
+    }));
+    server->stop();
+}
+
+// A refresh an endpoint didn't answer in time is sent as failed, then asked again with no new
+// change, so the watch doesn't stay on "no answer" at READY, where nothing changes.
+TEST(CliServerTest, ARefreshThatTimedOutIsAskedAgain) {
+    std::atomic<int> asked{0};
+    std::atomic_bool open{false};
+    Served feed(cli::pcap_feed_path("CME", "f1"), [&](const cli::Command &, std::string &out) {
+        if (++asked == 2) {   // the first refresh
+            eventually([&]() { return open.load(); });
+        }
+        out = "READY";
+        return true;
+    });
+    feed.serve();
+    auto server = make_server(100ms);
+    server->add_endpoints({}, {&feed.endpoint});
+    ASSERT_TRUE(server->start());
+    Client client(server->listen_port());
+    ASSERT_TRUE(client.call("pcap", CliCommandType::WATCH_STATUS));
+
+    feed.endpoint.changed();
+    auto reply = client.read();
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->status, CliStatus::FAILED);
+    EXPECT_EQ(reply->text, "pcap/cme/f1: no answer within 100 ms");
+    open = true;
+    reply = client.read();
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->request_id, 1u);
+    EXPECT_EQ(reply->status, CliStatus::OK);
+    EXPECT_EQ(reply->text, "pcap/cme/f1: READY");
+    server->stop();
+}
+
+// A watch whose answer failed isn't kept.
+TEST(CliServerTest, AWatchThatFailedIsNotKept) {
+    std::atomic<int> asked{0};
+    Served gateway("cme/a", [&](const cli::Command &, std::string &out) {
+        ++asked;
+        out = "no";
+        return false;
+    });
+    gateway.serve();
+    auto server = make_server();
+    server->add_endpoints("cme", {&gateway.endpoint});
+    ASSERT_TRUE(server->start());
+    Client client(server->listen_port());
+
+    auto reply = client.call("cme", CliCommandType::WATCH_STATUS);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->status, CliStatus::FAILED);
+    EXPECT_EQ(reply->text, "cme/a: no");
+    gateway.endpoint.changed();
+    std::this_thread::sleep_for(50ms);
+    EXPECT_EQ(asked.load(), 1);
+    server->stop();
+}
+
+// A change after the endpoint answered the watch, but before the server kept it, is sent.
+TEST(CliServerTest, AChangeWhileAWatchIsAnsweredIsSent) {
+    std::atomic_bool entered{false}, open{false};
+    std::atomic<int> state{0};
+    Served feed(cli::pcap_feed_path("CME", "f1"), [&](const cli::Command &, std::string &out) {
+        out = std::format("state {}", state.load());
+        if (!entered.exchange(true)) {
+            eventually([&]() { return open.load(); });
+        }
+        return true;
+    });
+    feed.serve();
+    auto server = make_server();
+    server->add_endpoints({}, {&feed.endpoint});
+    ASSERT_TRUE(server->start());
+    Client client(server->listen_port());
+
+    ASSERT_TRUE(client.send(Client::request(1, "pcap", CliCommandType::WATCH_STATUS)));
+    ASSERT_TRUE(eventually([&]() { return entered.load(); }));
+    state = 1;
+    feed.endpoint.changed();
+    open = true;
+    for (const char *text : {"pcap/cme/f1: state 0", "pcap/cme/f1: state 1"}) {
+        auto reply = client.read();
+        ASSERT_TRUE(reply);
+        EXPECT_EQ(reply->request_id, 1u);
+        EXPECT_EQ(reply->text, text);
+    }
+    server->stop();
 }
 
 TEST(CliServerTest, AnUnknownTargetOrCommandIsRefusedAndTheConnectionKept) {

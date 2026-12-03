@@ -16,7 +16,7 @@ struct CliAnswer {
 
 /// A command to `cli::Command`, ticket and all.
 inline cli::Command cli_command(uint64_t ticket, CliCommandType type, uint8_t flag = 0, std::string_view arg = {}) {
-    cli::Command command{ticket, type, flag, {}};
+    cli::Command command{ticket, type, flag, {}, false};
     // Not memcpy: an empty view's data() can be null, which memcpy may not take.
     arg.copy(command.arg, sizeof(command.arg));
     return command;

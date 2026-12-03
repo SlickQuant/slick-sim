@@ -39,11 +39,12 @@ tools/slick_sim_cli.py --port 17400 sim log-level debug
 tools/slick_sim_cli.py --port 17400 sim shutdown
 tools/slick_sim_cli.py --port 17400 replay     # every loaded pcap feed; same as `pcap replay`
 tools/slick_sim_cli.py --port 17400 pcap/cme status
+tools/slick_sim_cli.py --port 17400 watch      # status, then each change, until Ctrl+C
 tools/slick_sim_cli.py --port 17400            # a prompt taking the same commands
 ```
 
-Each ID goes as a request of its own. `replay` and `status` without a target go to `pcap`. The exit
-code is 1 if any reply failed.
+Each ID goes as a request of its own. `replay`, `status` and `watch` without a target go to `pcap`. The
+exit code is 1 if any reply failed.
 
 ## Targets
 
@@ -69,11 +70,13 @@ once, a line per endpoint, and fails if any of them failed.
 | `shutdown` | `sim` | Stops the simulator, as Ctrl+C does. |
 | `replay` | `pcap` | Starts each feed's replay, as a control-channel `START` does: now at `READY`, or once it gets there. A feed already replaying or finished says so and is OK. One in `ERROR` fails. |
 | `status` | `pcap` | Each feed's state, progress, capture time, window and speed, and the reason in `ERROR`. Answers OK even for a feed in `ERROR`; `replay` is what fails there. |
+| `watch` | `pcap` | Answers as `status`, and again whenever that answer changes, until the client disconnects, so the client sends nothing more. |
 | `feeds` | none | The market-data feeds the config enables, live and pcap, one per line: `live coinbase`, `pcap cme/<feed>`. A live feed takes its exchange's path for a name (`cme/<segment>`), and with no feed the answer is empty. |
-| `version` | none | slick-sim's version, such as `0.10.1`. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version. |
+| `version` | none | slick-sim's version, such as `0.10.2`. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version. |
 
-`status` and `feeds` are logged at `debug`, since clients poll them, and the rest at `info`,
-connections included, so a client that polls should keep one connection open.
+`status`, `feeds` and `watch` are logged at `debug`, since clients poll or watch them, and the rest at
+`info`, connections included, so a client that polls should keep one connection open. The answers a
+watch gets without asking are logged at `trace`.
 
 The CME and ICE commands need slick-sim-cme or slick-sim-ice 0.5.0 or later built in. `pcap` needs a
 pcap feed configured. Without a venue that serves them, there are only `targets`, `feeds`, `version`,
@@ -99,7 +102,7 @@ Little-endian and packed, framed like the [pcap control channel](pcap-replay.md#
 |---|---|---|
 | `header` | 3 bytes | |
 | `request_id` | u32 | Echoed in the reply |
-| `command` | u8 | 1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status, 9 feeds, 10 version |
+| `command` | u8 | 1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status, 9 feeds, 10 version, 11 watch |
 | `flag` | u8 | 1 on, 0 off |
 | `target` | char[32] | NUL-padded |
 | `arg` | char[64] | The ID or level, NUL-padded |
@@ -110,6 +113,13 @@ the commands the server answers itself carry no endpoint. `targets` gets one tar
 `(N endpoints)` after one that reaches more than one, `feeds` one `<live|pcap> <name>` per line, and
 `version` just the version. An endpoint's answer is cut at 4096 bytes, ending in `...`, and the whole
 text at 65527 so `length` fits its u16. Neither cut splits a UTF-8 character.
+
+A `watch` answered OK keeps sending replies under its `request_id`, each time a feed publishes a status
+that changes the answer: on a state change, and about once a second while a feed loads or replays.
+Those can come between the replies to later requests. A feed that misses the 2 s for one shows as
+`no answer`, and the server asks it again. Watching the same target again moves them to the new
+`request_id`, and a watch that failed isn't kept. A watched connection that goes silent for
+`idle_timeout`, as one waiting at `READY` can, is still closed.
 
 A client can send several requests at once, but they're answered one at a time and in order. Up to
 64 can wait behind the one being answered, and one more closes the connection, as anything malformed

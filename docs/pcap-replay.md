@@ -133,8 +133,9 @@ it and starts when it gets there. It is ignored once the replay has started, and
 from any client begins it for every client. Any other message disconnects the client.
 
 **From the [CLI](cli.md).** `tools/slick_sim_cli.py replay` does the same for every loaded feed at once,
-so nobody has to connect to each control port, and `status` reports each feed's state. A feed is the
-target `pcap/<venue>/<feed>`, so `pcap/cme replay` starts only the CME ones.
+so nobody has to connect to each control port. `status` reports each feed's state, and `watch` keeps
+reporting it as it changes. A feed is the target `pcap/<venue>/<feed>`, so `pcap/cme replay` starts only
+the CME ones.
 
 **What `START` changes.** Until it arrives the publisher holds back market data on the multicast
 groups. The venue may still send its static traffic, such as instrument definitions or a channel reset.

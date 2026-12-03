@@ -13,14 +13,17 @@ Runs the command on the command line, or with none, reads commands from a prompt
     tools/slick_sim_cli.py --port 17400 sim shutdown
     tools/slick_sim_cli.py --port 17400 replay
     tools/slick_sim_cli.py --port 17400 pcap/cme status
+    tools/slick_sim_cli.py --port 17400 watch
     tools/slick_sim_cli.py --port 17400
 
 A target is `sim`, a venue's config key (`cme` is every segment) or a path under it
 (`cme/<segment>`, `ice/<silo>`, `ice/<silo>/bgw0`); `targets` lists them. The pcap
-feeds are under `pcap` (`pcap/cme/<feed>`), and a bare `replay` or `status` goes to all
-of them. `feeds` lists the enabled market-data feeds, live and pcap. `version` gives
-slick-sim's version. Neither takes a target. IDs are FIRM:SESSION for CME and the
-gateway ID for ICE, one request each. Exits 1 if any reply failed.
+feeds are under `pcap` (`pcap/cme/<feed>`), and a bare `replay`, `status` or `watch` goes
+to all of them. `watch` prints the status, then each change, until Ctrl+C. `feeds` lists
+the enabled market-data feeds, live and pcap. `version` gives slick-sim's version. Neither
+takes a target. IDs are FIRM:SESSION for CME and the gateway ID for ICE, one request each.
+Exits 1 if any reply failed. A `watch` ends with Ctrl+C and exits 0. Ctrl+C cutting anything
+else short exits 130.
 
 The wire format is in slick-sim's docs/cli.md (common/control_messages.hpp).
 """
@@ -34,7 +37,7 @@ REQUEST = struct.Struct("<HBIBB32s64s")   # length, type, request id, command, f
 REPLY = struct.Struct("<HBIB")            # length, type, request id, status; then the text
 CLI_REQUEST, CLI_REPLY = 3, 4
 (TARGETS, LOG_LEVEL, SHUTDOWN, REJECT_LOGON, REJECT_NEW_ORDERS, REJECTS, REPLAY, STATUS, FEEDS,
- VERSION) = range(1, 11)
+ VERSION, WATCH) = range(1, 12)
 # Commands with no target.
 LISTS = {"targets": TARGETS, "feeds": FEEDS, "version": VERSION}
 # name: (command, takes on|off, IDs: "+" one or more, "?" at most one, "" none)
@@ -46,9 +49,10 @@ COMMANDS = {
     "shutdown": (SHUTDOWN, False, ""),
     "replay": (REPLAY, False, ""),
     "status": (STATUS, False, ""),
+    "watch": (WATCH, False, ""),
 }
 # Commands that may leave out the target, and the one they go to then.
-DEFAULT_TARGETS = {"replay": "pcap", "status": "pcap"}
+DEFAULT_TARGETS = {"replay": "pcap", "status": "pcap", "watch": "pcap"}
 USAGE = (f"<target> <command> [on|off] [ID ...], {', '.join(LISTS)}, or {' or '.join(DEFAULT_TARGETS)} alone. "
          f"Commands: {', '.join(COMMANDS)}")
 
@@ -57,6 +61,7 @@ class Cli:
     def __init__(self, host, port, timeout):
         self.address, self.timeout = (host, port), timeout
         self.next_id = 1
+        self.watching = False   # in a watch, which Ctrl+C ends
         self.connect()
 
     def connect(self):
@@ -70,26 +75,54 @@ class Cli:
         try:
             return self.send(target, command, flag, arg)
         except ConnectionError:
-            self.sock.close()
-            self.connect()
+            self.reconnect()
             return self.send(target, command, flag, arg)
 
+    def reconnect(self):
+        self.sock.close()
+        self.connect()
+
     def send(self, target, command, flag, arg):
-        request_id, self.next_id = self.next_id, self.next_id + 1
-        self.sock.sendall(REQUEST.pack(REQUEST.size, CLI_REQUEST, request_id, command, flag,
+        self.request_id, self.next_id = self.next_id, self.next_id + 1
+        self.sock.sendall(REQUEST.pack(REQUEST.size, CLI_REQUEST, self.request_id, command, flag,
                                        target.encode(), arg.encode()))
+        return self.receive()
+
+    def receive(self):
+        """(ok, text) from the next reply to the last request sent, skipping the rest."""
         while True:
             if len(self.buffer) >= REPLY.size:
                 length, kind, reply_id, status = REPLY.unpack_from(self.buffer)
                 if len(self.buffer) >= length:
                     text, self.buffer = self.buffer[REPLY.size:length], self.buffer[length:]
-                    if kind == CLI_REPLY and reply_id == request_id:
+                    if kind == CLI_REPLY and reply_id == self.request_id:
                         return status == 0, text.decode(errors="replace")
                     continue
             data = self.sock.recv(65536)
             if not data:
                 raise ConnectionError("the CLI port closed the connection")
             self.buffer += data
+
+    def watch(self, target, command, flag, arg):
+        """Prints the answer, then each one slick-sim sends as it changes, until Ctrl+C. A watch
+        lasts as long as its connection, so one the server closes after cli.idle_timeout is
+        started again. False when the watch failed."""
+        self.watching = True
+        while True:
+            ok, text = self.call(target, command, flag, arg)
+            show(ok, text)
+            if not ok:
+                self.watching = False
+                return False
+            self.sock.settimeout(1)   # so Ctrl+C gets through, Windows included
+            try:
+                while True:
+                    try:
+                        show(*self.receive())
+                    except socket.timeout:
+                        pass
+            except ConnectionError:
+                self.reconnect()
 
 
 def parse(words):
@@ -118,13 +151,19 @@ def parse(words):
     return [(target, command, flag, arg) for arg in (rest or [""])]
 
 
+def show(ok, text):
+    print(text if ok else f"failed: {text}", file=sys.stdout if ok else sys.stderr, flush=True)
+
+
 def run(cli, words):
     """Runs one command line and prints the replies. True when all were OK."""
     ok = True
     for request in parse(words):
+        if request[1] == WATCH:
+            return cli.watch(*request)
         good, text = cli.call(*request)
         ok &= good
-        print(text if good else f"failed: {text}", file=sys.stdout if good else sys.stderr, flush=True)
+        show(good, text)
     return ok
 
 
@@ -149,6 +188,10 @@ def prompt(cli):
             run(cli, words)
         except ValueError as error:
             print(error, file=sys.stderr)
+        except KeyboardInterrupt:   # out of a watch, which ends with its connection
+            print()
+            cli.watching = False
+            cli.reconnect()
 
 
 def main():
@@ -159,6 +202,7 @@ def main():
     parser.add_argument("command", nargs=argparse.REMAINDER, help="a command; none for a prompt")
     args = parser.parse_args()
 
+    cli = None
     try:
         cli = Cli(args.host, args.port, args.timeout)
         if not args.command:
@@ -167,6 +211,8 @@ def main():
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
+    except KeyboardInterrupt:   # how a watch ends; anything else was cut short
+        return 0 if cli is not None and cli.watching else 130
 
 
 if __name__ == "__main__":

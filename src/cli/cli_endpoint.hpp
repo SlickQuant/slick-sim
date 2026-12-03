@@ -3,6 +3,7 @@
 #include <common/control_messages.hpp>
 #include <slick/logger.hpp>
 #include <slick/queue.hpp>
+#include <atomic>
 #include <cstdint>
 #include <cstring>
 #include <string>
@@ -58,6 +59,7 @@ struct Command {
     CliCommandType command;
     uint8_t flag;
     char arg[sizeof(CliRequestMessage::arg)];   ///< NUL-padded, as on the wire.
+    bool refresh;             ///< The server's own, asking a watched target again. Logged at trace.
 
     [[nodiscard]] std::string_view arg_view() const noexcept { return {arg, strnlen(arg, sizeof(arg))}; }
 };
@@ -69,10 +71,15 @@ inline bool refuse_unserved(const Command &command, std::string &out) {
     return false;
 }
 
-/// What a command and its answer are logged at: DEBUG for what clients poll.
+/// What a command and its answer are logged at: DEBUG for what clients poll or watch.
 [[nodiscard]] constexpr slick::logger::LogLevel log_level(CliCommandType command) noexcept {
-    const bool polled = command == CliCommandType::PCAP_STATUS || command == CliCommandType::LIST_FEEDS;
+    const bool polled = command == CliCommandType::PCAP_STATUS || command == CliCommandType::LIST_FEEDS ||
+                        command == CliCommandType::WATCH_STATUS;
     return polled ? slick::logger::LogLevel::L_DEBUG : slick::logger::LogLevel::L_INFO;
+}
+
+[[nodiscard]] constexpr slick::logger::LogLevel log_level(const Command &command) noexcept {
+    return command.refresh ? slick::logger::LogLevel::L_TRACE : log_level(command.command);
 }
 
 /// Where the CLI server's commands reach a thread that owns some state (the main
@@ -111,7 +118,7 @@ public:
             }
             text_.clear();
             const bool ok = handler(static_cast<const Command &>(*command), text_);
-            SLICK_LOGGER_LOG_IF_ENABLED(log_level(command->command), "CLI {} {}: {}", name_,
+            SLICK_LOGGER_LOG_IF_ENABLED(log_level(*command), "CLI {} {}: {}", name_,
                                         ok ? "did" : "refused", text_);
             reply(command->ticket, ok ? CliStatus::OK : CliStatus::FAILED, text_);
         }
@@ -132,6 +139,12 @@ public:
     /// CLI server thread. MAX_IN_FLIGHT commands posted and not yet answered through
     /// take_replies(), however long ago: one more would lap the inbox.
     [[nodiscard]] bool busy() const noexcept { return in_flight_ >= MAX_IN_FLIGHT; }
+
+    /// Any thread, once the status a WATCH_STATUS reports has changed: the CLI server asks
+    /// each watcher's target again, and a command posted after this is answered with the change.
+    void changed() noexcept { changes_.fetch_add(1, std::memory_order_release); }
+    /// CLI server thread. Moves with each changed().
+    [[nodiscard]] uint64_t changes() const noexcept { return changes_.load(std::memory_order_acquire); }
 
     /// CLI server thread. Runs `on_reply(uint64_t ticket, CliStatus, std::string_view)`
     /// on each reply waiting.
@@ -186,6 +199,7 @@ private:
     std::string text_;             ///< Owner thread. Reused, so a reply allocates once.
     uint64_t outbox_cursor_ = 0;   ///< CLI server thread.
     uint32_t in_flight_ = 0;       ///< CLI server thread.
+    std::atomic<uint64_t> changes_{0};
 };
 
 }   // namespace slick::sim::cli

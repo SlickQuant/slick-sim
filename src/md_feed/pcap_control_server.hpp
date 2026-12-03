@@ -30,8 +30,9 @@ namespace slick::sim::md_feed {
 /// disconnected.
 ///
 /// The CLI reaches it too, through cli(): `replay` starts the replay as START does, and
-/// `status` reports the last status. The server thread serves both; when it never started,
-/// the exchange thread does, through serve_unstarted().
+/// `status` or `watch` reports the last status; each new one tells the CLI server to ask the
+/// watchers again. The server thread serves them; when it never started, the exchange thread
+/// does, through serve_unstarted().
 ///
 /// Threads: the server thread owns the sockets and parses what arrives; the exchange
 /// thread calls publish_status() and take_start(). Status goes through a lock-free

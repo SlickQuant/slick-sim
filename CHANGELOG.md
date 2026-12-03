@@ -1,3 +1,12 @@
+# v0.10.2 - 12-02-2026
+
+## Added
+
+- CLI `watch` answers as `status`, then again under the same request id each time a pcap feed's
+  status changes, until the client disconnects, so a client doesn't have to poll `status` while a
+  capture loads. `CliEndpoint::changed()` tells the server, and `slick_sim_cli.py watch` prints each
+  change until Ctrl+C.
+
 # v0.10.1 - 12-01-2026
 
 ## Added

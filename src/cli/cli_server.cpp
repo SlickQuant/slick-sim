@@ -5,6 +5,7 @@
 #include <cassert>
 #include <cstring>
 #include <format>
+#include <iterator>
 #include <thread>
 
 namespace slick::sim::cli {
@@ -100,6 +101,11 @@ void CliServer::onClientDisconnected(int client_id) {
         pending->second.client_id = -1;
     }
     clients_.erase(it);
+    // A refresh still under way finds its watch gone, and is dropped.
+    for (auto watch = watches_.begin(); watch != watches_.end();) {
+        watch->second.clients.erase(client_id);
+        watch = watch->second.clients.empty() ? watches_.erase(watch) : std::next(watch);
+    }
 }
 
 void CliServer::onClientData(int client_id, const uint8_t *data, size_t length) {
@@ -132,6 +138,7 @@ void CliServer::onPoll() {
             on_reply(i, ticket, status, text);
         });
     }
+    refresh_watches();
     if (pending_.empty()) {
         return;
     }
@@ -186,26 +193,63 @@ void CliServer::dispatch(int client_id) {
             continue;
         }
         const auto &indices = route->second;
-        if (std::any_of(indices.begin(), indices.end(), [this](size_t i) { return endpoints_[i]->busy(); })) {
+        if (busy(indices)) {
             send_reply(client_id, request.request_id, CliStatus::FAILED, std::format("'{}' is busy", target));
             continue;
         }
 
-        const uint64_t ticket = next_ticket_++;
-        Command command{ticket, request.command, request.flag, {}};
+        Command command{0, request.command, request.flag, {}, false};
         std::memcpy(command.arg, request.arg, sizeof(command.arg));
-        Pending pending{client_id, request.request_id, {}, indices.size(),
-                        std::chrono::steady_clock::now() + reply_timeout_};
-        pending.answers.reserve(indices.size());
-        for (size_t index : indices) {
-            pending.answers.push_back(Answer{index, false, CliStatus::FAILED, {}});
-            // None was busy, and a target names each endpoint once.
-            [[maybe_unused]] const bool posted = endpoints_[index]->post(command);
-            assert(posted);
+        Pending pending{client_id, request.request_id};
+        if (request.command == CliCommandType::WATCH_STATUS) {
+            // Read before posting, so a change after it gets asked again.
+            pending.watch = route->first;
+            for (size_t index : indices) {
+                pending.seen.push_back(endpoints_[index]->changes());
+            }
         }
-        pending_.emplace(ticket, std::move(pending));
-        pending_count_.store(pending_.size(), std::memory_order_release);
-        client.ticket = ticket;
+        client.ticket = post(indices, command, std::move(pending));
+    }
+}
+
+bool CliServer::busy(const std::vector<size_t> &endpoints) const {
+    return std::any_of(endpoints.begin(), endpoints.end(), [this](size_t i) { return endpoints_[i]->busy(); });
+}
+
+uint64_t CliServer::post(const std::vector<size_t> &endpoints, Command command, Pending pending) {
+    command.ticket = next_ticket_++;
+    pending.remaining = endpoints.size();
+    pending.deadline = std::chrono::steady_clock::now() + reply_timeout_;
+    pending.answers.reserve(endpoints.size());
+    for (size_t index : endpoints) {
+        pending.answers.push_back(Answer{index, false, CliStatus::FAILED, {}});
+        // None was busy, and a target names each endpoint once.
+        [[maybe_unused]] const bool posted = endpoints_[index]->post(command);
+        assert(posted);
+    }
+    pending_.emplace(command.ticket, std::move(pending));
+    pending_count_.store(pending_.size(), std::memory_order_release);
+    return command.ticket;
+}
+
+void CliServer::refresh_watches() {
+    for (auto &[target, watch] : watches_) {
+        if (watch.ticket != 0 || busy(watch.endpoints)) {
+            continue;
+        }
+        bool changed = std::exchange(watch.missed, false);
+        for (size_t i = 0; i < watch.endpoints.size(); ++i) {
+            const uint64_t changes = endpoints_[watch.endpoints[i]]->changes();
+            changed |= changes != watch.seen[i];
+            watch.seen[i] = changes;
+        }
+        if (changed) {
+            Pending pending{-1, 0};
+            pending.watch = target;
+            pending.refresh = true;
+            watch.ticket = post(watch.endpoints, Command{0, CliCommandType::WATCH_STATUS, 0, {}, true},
+                                std::move(pending));
+        }
     }
 }
 
@@ -242,7 +286,9 @@ void CliServer::finish(uint64_t ticket) {
         if (!answer.answered) {
             status = CliStatus::FAILED;
             text += std::format("{}: no answer within {} ms\n", name, reply_timeout_.count());
-            LOG_WARN("CLI: {} did not answer request {} within {} ms", name, pending.request_id,
+            LOG_WARN("CLI: {} did not answer {} within {} ms", name,
+                     pending.refresh ? std::format("a refresh of watch '{}'", pending.watch)
+                                     : std::format("request {}", pending.request_id),
                      reply_timeout_.count());
             continue;
         }
@@ -263,7 +309,28 @@ void CliServer::finish(uint64_t ticket) {
         text.pop_back();
     }
 
+    if (pending.refresh) {
+        if (auto found = watches_.find(pending.watch); found != watches_.end()) {
+            Watch &watch = found->second;
+            watch.ticket = 0;
+            // Else its "no answer" would stand until the next change, which at READY may never come.
+            watch.missed = std::any_of(pending.answers.begin(), pending.answers.end(),
+                                       [](const Answer &answer) { return !answer.answered; });
+            if (status != watch.status || text != watch.text) {
+                watch.status = status;
+                watch.text = std::move(text);
+                for (const auto &[client_id, request_id] : watch.clients) {
+                    send_reply(client_id, request_id, watch.status, watch.text);
+                }
+            }
+        }
+        pending_count_.store(pending_.size(), std::memory_order_release);
+        return;
+    }
     if (pending.client_id >= 0) {
+        if (!pending.watch.empty() && status == CliStatus::OK) {
+            add_watch(pending, text);
+        }
         send_reply(pending.client_id, pending.request_id, status, text);
         if (auto client = clients_.find(pending.client_id); client != clients_.end()) {
             client->second.ticket = 0;
@@ -273,6 +340,20 @@ void CliServer::finish(uint64_t ticket) {
     if (pending.client_id >= 0) {
         dispatch(pending.client_id);
     }
+}
+
+void CliServer::add_watch(const Pending &pending, std::string_view text) {
+    auto [it, added] = watches_.try_emplace(pending.watch);
+    Watch &watch = it->second;
+    if (added) {
+        for (const auto &answer : pending.answers) {
+            watch.endpoints.push_back(answer.endpoint);
+        }
+        watch.seen = pending.seen;
+        watch.text = text;
+    }
+    // Already watched, so any change since it was last asked brings this client the answer too.
+    watch.clients[pending.client_id] = pending.request_id;
 }
 
 void CliServer::send_reply(int client_id, uint32_t request_id, CliStatus status, std::string_view text) {

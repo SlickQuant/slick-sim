@@ -53,6 +53,7 @@ enum class CliCommandType : uint8_t {
     PCAP_STATUS = 8,        ///< `pcap`. Each feed's state, progress and window.
     LIST_FEEDS = 9,         ///< Any target. The CLI server answers with every enabled market-data feed.
     GET_VERSION = 10,       ///< Any target. The CLI server answers with slick-sim's version.
+    WATCH_STATUS = 11,      ///< `pcap`. Answered as PCAP_STATUS, then again each time that answer changes.
 };
 
 /// The command's name, as the CLI client spells it.
@@ -68,6 +69,7 @@ enum class CliCommandType : uint8_t {
     case CliCommandType::PCAP_STATUS: return "status";
     case CliCommandType::LIST_FEEDS: return "feeds";
     case CliCommandType::GET_VERSION: return "version";
+    case CliCommandType::WATCH_STATUS: return "watch";
     }
     return "unknown";
 }
@@ -125,7 +127,8 @@ struct CliRequestMessage {
 
 /// The answer to a CliRequestMessage. Its text follows, up to `header.length` (the whole
 /// message's length): UTF-8, one line per endpoint the command reached, each
-/// "<endpoint>: <what it said>". A reply the server makes itself names no endpoint.
+/// "<endpoint>: <what it said>". A reply the server makes itself names no endpoint. A
+/// WATCH_STATUS's request_id comes back on every later answer to it, between other replies.
 struct CliReplyMessage {
     ControlHeader header;
     uint32_t request_id;

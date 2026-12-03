@@ -16,7 +16,7 @@ ICE when configured.
 A live feed lets your orders compete against real quoted liquidity. Without one, the books contain
 only client orders. CME and ICE can also replay recorded multicast captures ([PCAP replay](https://slickquant.github.io/slick-sim/pcap-replay/)). See [Operating modes](https://slickquant.github.io/slick-sim/architecture/#operating-modes).
 
-Built in C++23. The executable is `slick-sim` (CMake project name `ExchangeSimulator`, currently `v0.10.1`).
+Built in C++23. The executable is `slick-sim` (CMake project name `ExchangeSimulator`, currently `v0.10.2`).
 
 ## Documentation
 
