@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.1</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.2</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -100,7 +100,7 @@ $(function(){initNavTree('classslick_1_1sim_1_1cli_1_1CliEndpoint.html','','clas
 <div class="dynheader">
 Collaboration diagram for slick::sim::cli::CliEndpoint:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1cli_1_1CliEndpoint__coll__graph.svg" width="188" height="284"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1cli_1_1CliEndpoint__coll__graph.svg" width="188" height="330"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -119,6 +119,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a34425c4dd3865ea5e9767986a395df0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">CLI server thread. False, posting nothing, while <a class="el" href="#a53e5f1a730b01b33d12f2a31a60826f2" title="CLI server thread.">busy()</a>.  <br /></td></tr>
 <tr class="memitem:a53e5f1a730b01b33d12f2a31a60826f2" id="r_a53e5f1a730b01b33d12f2a31a60826f2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53e5f1a730b01b33d12f2a31a60826f2">busy</a> () const noexcept</td></tr>
 <tr class="memdesc:a53e5f1a730b01b33d12f2a31a60826f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">CLI server thread.  <br /></td></tr>
+<tr class="memitem:a8512c81ad44ce8eaac85f406c381407c" id="r_a8512c81ad44ce8eaac85f406c381407c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8512c81ad44ce8eaac85f406c381407c">changed</a> () noexcept</td></tr>
+<tr class="memdesc:a8512c81ad44ce8eaac85f406c381407c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Any thread, once the status a WATCH_STATUS reports has changed: the CLI server asks each watcher's target again, and a command posted after this is answered with the change.  <br /></td></tr>
+<tr class="memitem:a7cb591e6ebd03dcbd181e399f68b49ff" id="r_a7cb591e6ebd03dcbd181e399f68b49ff"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7cb591e6ebd03dcbd181e399f68b49ff">changes</a> () const noexcept</td></tr>
+<tr class="memdesc:a7cb591e6ebd03dcbd181e399f68b49ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">CLI server thread. Moves with each <a class="el" href="#a8512c81ad44ce8eaac85f406c381407c" title="Any thread, once the status a WATCH_STATUS reports has changed: the CLI server asks each watcher&#39;s ta...">changed()</a>.  <br /></td></tr>
 <tr class="memitem:afe92c098d611d0e721af1081e770aeb7" id="r_afe92c098d611d0e721af1081e770aeb7"><td class="memTemplParams" colspan="2">template&lt;typename OnReply&gt; </td></tr>
 <tr class="memitem:afe92c098d611d0e721af1081e770aeb7 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe92c098d611d0e721af1081e770aeb7">take_replies</a> (OnReply &amp;&amp;on_reply)</td></tr>
 <tr class="memdesc:afe92c098d611d0e721af1081e770aeb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">CLI server thread.  <br /></td></tr>
@@ -134,7 +138,7 @@ Static Public Attributes</h2></td></tr>
 <p>Two lock-free slick::queues, one each way. The CLI server thread is the only one that posts and takes replies, the owner thread the only one that serves. <a class="el" href="#a34425c4dd3865ea5e9767986a395df0c" title="CLI server thread. False, posting nothing, while busy().">post()</a> refuses while MAX_IN_FLIGHT commands are unanswered, so neither ring, lossy when lapped, is lapped.</p>
 <p>The owner calls <a class="el" href="#a07c5d41ef868a9e11090139028957d5e" title="Owner thread.">serve()</a> from its loop. With nothing waiting it is one acquire load. </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00087">87</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00094">94</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afcf6dd3b0d7eb3f68a3bf6f57be702ef" name="afcf6dd3b0d7eb3f68a3bf6f57be702ef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afcf6dd3b0d7eb3f68a3bf6f57be702ef">&#9670;&#160;</a></span>CliEndpoint() <span class="overload">[1/2]</span></h2>
@@ -159,9 +163,9 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00093">93</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00100">100</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00098">name()</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00105">name()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a32d38a02e5b250032f22b3f7e6b7509a">CliEndpoint()</a>, and <a class="el" href="#ab39488442091dc992b670da75f27685b">operator=()</a>.</p>
 
@@ -190,7 +194,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00093">CliEndpoint()</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00100">CliEndpoint()</a>.</p>
 
 </div>
 </div>
@@ -221,11 +225,69 @@ Static Public Attributes</h2></td></tr>
 <p>CLI server thread. </p>
 <p>MAX_IN_FLIGHT commands posted and not yet answered through <a class="el" href="#afe92c098d611d0e721af1081e770aeb7" title="CLI server thread.">take_replies()</a>, however long ago: one more would lap the inbox. </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00134">134</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00141">141</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00089">MAX_IN_FLIGHT</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00096">MAX_IN_FLIGHT</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cli__endpoint_8hpp_source.html#l00121">post()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cli__endpoint_8hpp_source.html#l00128">post()</a>.</p>
+
+</div>
+</div>
+<a id="a8512c81ad44ce8eaac85f406c381407c" name="a8512c81ad44ce8eaac85f406c381407c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8512c81ad44ce8eaac85f406c381407c">&#9670;&#160;</a></span>changed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void slick::sim::cli::CliEndpoint::changed </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Any thread, once the status a WATCH_STATUS reports has changed: the CLI server asks each watcher's target again, and a command posted after this is answered with the change. </p>
+
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00145">145</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7cb591e6ebd03dcbd181e399f68b49ff" name="a7cb591e6ebd03dcbd181e399f68b49ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cb591e6ebd03dcbd181e399f68b49ff">&#9670;&#160;</a></span>changes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t slick::sim::cli::CliEndpoint::changes </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>CLI server thread. Moves with each <a class="el" href="#a8512c81ad44ce8eaac85f406c381407c" title="Any thread, once the status a WATCH_STATUS reports has changed: the CLI server asks each watcher&#39;s ta...">changed()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00147">147</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
 </div>
 </div>
@@ -254,9 +316,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>How the CLI addresses it, <span class="tt">/</span>-separated from the venue down: <span class="tt">cme/&lt;segment&gt;</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00098">98</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00105">105</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cli__endpoint_8hpp_source.html#l00093">CliEndpoint()</a>, and <a class="el" href="cli__endpoint_8hpp_source.html#l00100">set_name()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cli__endpoint_8hpp_source.html#l00100">CliEndpoint()</a>, and <a class="el" href="cli__endpoint_8hpp_source.html#l00107">set_name()</a>.</p>
 
 </div>
 </div>
@@ -283,7 +345,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00093">CliEndpoint()</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00100">CliEndpoint()</a>.</p>
 
 </div>
 </div>
@@ -312,9 +374,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>CLI server thread. False, posting nothing, while <a class="el" href="#a53e5f1a730b01b33d12f2a31a60826f2" title="CLI server thread.">busy()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00121">121</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00128">128</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00134">busy()</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00141">busy()</a>.</p>
 
 </div>
 </div>
@@ -346,9 +408,9 @@ template&lt;typename Handler&gt; </div>
 <p>Owner thread. </p>
 <p>Runs <span class="tt">bool handler(const <a class="el" href="structslick_1_1sim_1_1cli_1_1Command.html" title="One command, as the CLI server hands it to the thread that runs it.">Command</a> &amp;, std::string &amp;text)</span> on each command waiting, logs what it said and posts <span class="tt">text</span> back, OK when the handler returned true. </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00106">106</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00113">113</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00077">slick::sim::FAILED</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00073">slick::sim::cli::log_level()</a>, and <a class="el" href="control__messages_8hpp_source.html#l00076">slick::sim::OK</a>.</p>
+<p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00079">slick::sim::FAILED</a>, <a class="el" href="cli__endpoint_8hpp_source.html#l00075">slick::sim::cli::log_level()</a>, and <a class="el" href="control__messages_8hpp_source.html#l00078">slick::sim::OK</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00086">main()</a>.</p>
 
@@ -379,9 +441,9 @@ template&lt;typename Handler&gt; </div>
 
 <p>Before the endpoint is given to the CLI server. </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00100">100</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00107">107</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00098">name()</a>.</p>
+<p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00105">name()</a>.</p>
 
 </div>
 </div>
@@ -413,7 +475,7 @@ template&lt;typename OnReply&gt; </div>
 <p>CLI server thread. </p>
 <p>Runs <span class="tt">on_reply(uint64_t ticket, CliStatus, std::string_view)</span> on each reply waiting. </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00139">139</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00152">152</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
 </div>
 </div>
@@ -438,9 +500,9 @@ template&lt;typename OnReply&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00089">89</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00096">96</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cli__endpoint_8hpp_source.html#l00134">busy()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cli__endpoint_8hpp_source.html#l00141">busy()</a>.</p>
 
 </div>
 </div>
@@ -466,7 +528,7 @@ template&lt;typename OnReply&gt; </div>
 
 <p>A longer reply is cut, ending in "...". </p>
 
-<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00091">91</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cli__endpoint_8hpp_source.html#l00098">98</a> of file <a class="el" href="cli__endpoint_8hpp_source.html">cli_endpoint.hpp</a>.</p>
 
 </div>
 </div>

@@ -1105,10 +1105,11 @@ a build with <code>SLICK_SIM_ENABLE_TCP_GATEWAY</code> (the default); without on
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>sim<span class="w"> </span>shutdown
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>replay<span class="w">     </span><span class="c1"># every loaded pcap feed; same as `pcap replay`</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>pcap/cme<span class="w"> </span>status
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w">            </span><span class="c1"># a prompt taking the same commands</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>watch<span class="w">      </span><span class="c1"># status, then each change, until Ctrl+C</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w">            </span><span class="c1"># a prompt taking the same commands</span>
 </code></pre></div>
-<p>Each ID goes as a request of its own. <code>replay</code> and <code>status</code> without a target go to <code>pcap</code>. The exit
-code is 1 if any reply failed.</p>
+<p>Each ID goes as a request of its own. <code>replay</code>, <code>status</code> and <code>watch</code> without a target go to <code>pcap</code>. The
+exit code is 1 if any reply failed.</p>
 <h2 id="targets">Targets<a class="headerlink" href="#targets" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1185,6 +1186,11 @@ once, a line per endpoint, and fails if any of them failed.</p>
 <td>Each feed's state, progress, capture time, window and speed, and the reason in <code>ERROR</code>. Answers OK even for a feed in <code>ERROR</code>; <code>replay</code> is what fails there.</td>
 </tr>
 <tr>
+<td><code>watch</code></td>
+<td><code>pcap</code></td>
+<td>Answers as <code>status</code>, and again whenever that answer changes, until the client disconnects, so the client sends nothing more.</td>
+</tr>
+<tr>
 <td><code>feeds</code></td>
 <td>none</td>
 <td>The market-data feeds the config enables, live and pcap, one per line: <code>live coinbase</code>, <code>pcap cme/&lt;feed&gt;</code>. A live feed takes its exchange's path for a name (<code>cme/&lt;segment&gt;</code>), and with no feed the answer is empty.</td>
@@ -1192,12 +1198,13 @@ once, a line per endpoint, and fails if any of them failed.</p>
 <tr>
 <td><code>version</code></td>
 <td>none</td>
-<td>slick-sim's version, such as <code>0.10.1</code>. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version.</td>
+<td>slick-sim's version, such as <code>0.10.2</code>. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version.</td>
 </tr>
 </tbody>
 </table>
-<p><code>status</code> and <code>feeds</code> are logged at <code>debug</code>, since clients poll them, and the rest at <code>info</code>,
-connections included, so a client that polls should keep one connection open.</p>
+<p><code>status</code>, <code>feeds</code> and <code>watch</code> are logged at <code>debug</code>, since clients poll or watch them, and the rest at
+<code>info</code>, connections included, so a client that polls should keep one connection open. The answers a
+watch gets without asking are logged at <code>trace</code>.</p>
 <p>The CME and ICE commands need slick-sim-cme or slick-sim-ice 0.5.0 or later built in. <code>pcap</code> needs a
 pcap feed configured. Without a venue that serves them, there are only <code>targets</code>, <code>feeds</code>, <code>version</code>,
 <code>log-level</code> and <code>shutdown</code>.</p>
@@ -1251,7 +1258,7 @@ config.</p>
 <tr>
 <td><code>command</code></td>
 <td>u8</td>
-<td>1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status, 9 feeds, 10 version</td>
+<td>1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status, 9 feeds, 10 version, 11 watch</td>
 </tr>
 <tr>
 <td><code>flag</code></td>
@@ -1276,6 +1283,12 @@ the commands the server answers itself carry no endpoint. <code>targets</code> g
 <code>(N endpoints)</code> after one that reaches more than one, <code>feeds</code> one <code>&lt;live|pcap&gt; &lt;name&gt;</code> per line, and
 <code>version</code> just the version. An endpoint's answer is cut at 4096 bytes, ending in <code>...</code>, and the whole
 text at 65527 so <code>length</code> fits its u16. Neither cut splits a UTF-8 character.</p>
+<p>A <code>watch</code> answered OK keeps sending replies under its <code>request_id</code>, each time a feed publishes a status
+that changes the answer: on a state change, and about once a second while a feed loads or replays.
+Those can come between the replies to later requests. A feed that misses the 2 s for one shows as
+<code>no answer</code>, and the server asks it again. Watching the same target again moves them to the new
+<code>request_id</code>, and a watch that failed isn't kept. A watched connection that goes silent for
+<code>idle_timeout</code>, as one waiting at <code>READY</code> can, is still closed.</p>
 <p>A client can send several requests at once, but they're answered one at a time and in order. Up to
 64 can wait behind the one being answered, and one more closes the connection, as anything malformed
 does. An endpoint that doesn't answer within 2 s fails the request, though the command stays queued

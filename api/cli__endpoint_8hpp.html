@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.1</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.2</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -95,6 +95,7 @@ $(function(){initNavTree('cli__endpoint_8hpp.html','',''); });
 <div class="textblock"><code>#include &lt;<a class="el" href="control__messages_8hpp_source.html">common/control_messages.hpp</a>&gt;</code><br />
 <code>#include &lt;slick/logger.hpp&gt;</code><br />
 <code>#include &lt;slick/queue.hpp&gt;</code><br />
+<code>#include &lt;atomic&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;cstring&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
@@ -139,7 +140,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a5f7bd601cdecce1aee23e8c0575c40b1" id="r_a5f7bd601cdecce1aee23e8c0575c40b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a5f7bd601cdecce1aee23e8c0575c40b1">slick::sim::cli::refuse_unserved</a> (const <a class="el" href="structslick_1_1sim_1_1cli_1_1Command.html">Command</a> &amp;command, std::string &amp;out)</td></tr>
 <tr class="memdesc:a5f7bd601cdecce1aee23e8c0575c40b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">A handler's answer to a command it doesn't serve: says so in <span class="tt">out</span>, false.  <br /></td></tr>
 <tr class="memitem:a8d7a5169ddb9058fe4a632636f02835e" id="r_a8d7a5169ddb9058fe4a632636f02835e"><td class="memItemLeft" align="right" valign="top">constexpr slick::logger::LogLevel&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a8d7a5169ddb9058fe4a632636f02835e">slick::sim::cli::log_level</a> (<a class="el" href="namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2">CliCommandType</a> command) noexcept</td></tr>
-<tr class="memdesc:a8d7a5169ddb9058fe4a632636f02835e"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a command and its answer are logged at: DEBUG for what clients poll.  <br /></td></tr>
+<tr class="memdesc:a8d7a5169ddb9058fe4a632636f02835e"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a command and its answer are logged at: DEBUG for what clients poll or watch.  <br /></td></tr>
+<tr class="memitem:a0168bfad9d4249887d8b4bf0de17b619" id="r_a0168bfad9d4249887d8b4bf0de17b619"><td class="memItemLeft" align="right" valign="top">constexpr slick::logger::LogLevel&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceslick_1_1sim_1_1cli.html#a0168bfad9d4249887d8b4bf0de17b619">slick::sim::cli::log_level</a> (const <a class="el" href="structslick_1_1sim_1_1cli_1_1Command.html">Command</a> &amp;command) noexcept</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

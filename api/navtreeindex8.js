@@ -1,5 +1,11 @@
 var NAVTREEINDEX8 =
 {
+"structslick_1_1sim_1_1MDTrade.html#af6e5f158cf9b944bd3cf7663d3200814":[2,0,0,0,21,4],
+"structslick_1_1sim_1_1MDTradeSnapshotResponse.html":[0,0,1,0,24],
+"structslick_1_1sim_1_1MDTradeSnapshotResponse.html":[2,0,0,0,23],
+"structslick_1_1sim_1_1MDTradeSnapshotResponse.html#a28f835b44ea2ec0cb166176f15ac4ac5":[0,0,1,0,24,1],
+"structslick_1_1sim_1_1MDTradeSnapshotResponse.html#a28f835b44ea2ec0cb166176f15ac4ac5":[2,0,0,0,23,1],
+"structslick_1_1sim_1_1MDTradeSnapshotResponse.html#a462ee9ecff2dc1797c4da3e56de6e80f":[0,0,1,0,24,2],
 "structslick_1_1sim_1_1MDTradeSnapshotResponse.html#a462ee9ecff2dc1797c4da3e56de6e80f":[2,0,0,0,23,2],
 "structslick_1_1sim_1_1MDTradeSnapshotResponse.html#aac01f07702155407dc408979a1682b78":[0,0,1,0,24,0],
 "structslick_1_1sim_1_1MDTradeSnapshotResponse.html#aac01f07702155407dc408979a1682b78":[2,0,0,0,23,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX8 =
 "structslick_1_1sim_1_1TradeSummary.html#ab35205748c240fa1155424b7b9c989ec":[2,0,0,0,31,2],
 "structslick_1_1sim_1_1TradeSummary.html#ac9da722bd89aaab4f429621a547e410f":[0,0,1,0,32,6],
 "structslick_1_1sim_1_1TradeSummary.html#ac9da722bd89aaab4f429621a547e410f":[2,0,0,0,31,6],
-"structslick_1_1sim_1_1TradeSummary.html#adcda19ae17d213c5cd385d7a96f62130":[0,0,1,0,32,7],
-"structslick_1_1sim_1_1TradeSummary.html#adcda19ae17d213c5cd385d7a96f62130":[2,0,0,0,31,7],
-"structslick_1_1sim_1_1TradeSummaryInfo.html":[0,0,1,0,33],
-"structslick_1_1sim_1_1TradeSummaryInfo.html":[2,0,0,0,32],
-"structslick_1_1sim_1_1TradeSummaryInfo.html#a282d47a9315d656d4ebda3bea5a6e89a":[0,0,1,0,33,5],
-"structslick_1_1sim_1_1TradeSummaryInfo.html#a282d47a9315d656d4ebda3bea5a6e89a":[2,0,0,0,32,5],
-"structslick_1_1sim_1_1TradeSummaryInfo.html#a32dca98252bd88be91d48a4aee54503f":[0,0,1,0,33,2]
+"structslick_1_1sim_1_1TradeSummary.html#adcda19ae17d213c5cd385d7a96f62130":[0,0,1,0,32,7]
 };

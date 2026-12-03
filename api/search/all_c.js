@@ -44,7 +44,7 @@ var searchData=
   ['listen_5fsocket_5f_41',['listen_socket_',['../classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html#a36fe6659ad4ccbac6df2b518d00ec8c3',1,'slick::sim::md_publisher::WebsocketMarketDataPublisher::listen_socket_'],['../classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a498d0f411352905de415a3e44104c348',1,'slick::sim::order_gateway::RestWsOrderGateway::listen_socket_']]],
   ['live_42',['LIVE',['../namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1af35d25277cc50c27cf7b5d69181dd381',1,'slick::sim::md_feed']]],
   ['loading_43',['LOADING',['../namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8af9f6955ebca09a484157c05f80acd65e',1,'slick::sim']]],
-  ['log_5flevel_44',['log_level',['../namespaceslick_1_1sim_1_1cli.html#a8d7a5169ddb9058fe4a632636f02835e',1,'slick::sim::cli']]],
+  ['log_5flevel_44',['log_level',['../namespaceslick_1_1sim_1_1cli.html#a8d7a5169ddb9058fe4a632636f02835e',1,'slick::sim::cli::log_level(CliCommandType command) noexcept'],['../namespaceslick_1_1sim_1_1cli.html#a0168bfad9d4249887d8b4bf0de17b619',1,'slick::sim::cli::log_level(const Command &amp;command) noexcept']]],
   ['logger_45',['Logger',['../namespaceslick_1_1sim_1_1engine.html#a745127267dc81dcb64ba938c869e0950',1,'slick::sim::engine']]],
   ['logon_5freject_46',['LOGON_REJECT',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a7aeff389ed16ff9ffc718c5abfbc1e83',1,'slick::sim']]],
   ['logon_5freply_47',['LOGON_REPLY',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a1fa1a9650f4f6f0e119982c9b1de3fbd',1,'slick::sim']]],

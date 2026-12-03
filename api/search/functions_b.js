@@ -8,6 +8,6 @@ var searchData=
   ['list_5ffeeds_5',['list_feeds',['../namespaceslick_1_1sim_1_1exch.html#acb9bb17c695792f60025064bb8c2d7e8',1,'slick::sim::exch']]],
   ['list_5fids_6',['list_ids',['../namespaceslick_1_1sim_1_1cli.html#a26f90c2db25acb5250cc97f8fa4886a4',1,'slick::sim::cli']]],
   ['listen_5fport_7',['listen_port',['../classslick_1_1sim_1_1cli_1_1CliServer.html#a10b4d1be83875994bae0823397ac0a5f',1,'slick::sim::cli::CliServer::listen_port()'],['../classslick_1_1sim_1_1md__feed_1_1PcapControlServer.html#a82ad55b1eb6b6faedd1197c5e52b79e3',1,'slick::sim::md_feed::PcapControlServer::listen_port()'],['../classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html#ae4640d0f3be0029817c78a0b19e7d3f2',1,'slick::sim::order_gateway::TcpOrderGateway::listen_port()']]],
-  ['log_5flevel_8',['log_level',['../namespaceslick_1_1sim_1_1cli.html#a8d7a5169ddb9058fe4a632636f02835e',1,'slick::sim::cli']]],
+  ['log_5flevel_8',['log_level',['../namespaceslick_1_1sim_1_1cli.html#a8d7a5169ddb9058fe4a632636f02835e',1,'slick::sim::cli::log_level(CliCommandType command) noexcept'],['../namespaceslick_1_1sim_1_1cli.html#a0168bfad9d4249887d8b4bf0de17b619',1,'slick::sim::cli::log_level(const Command &amp;command) noexcept']]],
   ['loss_5fcount_9',['loss_count',['../classslick_1_1sim_1_1md__feed_1_1MulticastPacketFeed.html#a83930a55a2563fc0daa8d8b6c5685a86',1,'slick::sim::md_feed::MulticastPacketFeed']]]
 ];

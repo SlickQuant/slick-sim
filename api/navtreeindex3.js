@@ -1,5 +1,9 @@
 var NAVTREEINDEX3 =
 {
+"classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html":[0,0,1,0,3,7],
+"classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html":[2,0,0,0,2,7],
+"classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html#a66fa7d38ec86d781811843672334a3a4":[0,0,1,0,3,7,0],
+"classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html#a66fa7d38ec86d781811843672334a3a4":[2,0,0,0,2,7,0],
 "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html":[0,0,1,0,3,0],
 "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html":[2,0,0,0,2,0],
 "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html#a2013ea29a0557b2ed8c88ad8d7665121":[0,0,1,0,3,0,5],
@@ -245,9 +249,5 @@ var NAVTREEINDEX3 =
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a0dae9c694aff5c6057ccf057ca8218ee":[0,0,1,0,6,10,5],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a0dae9c694aff5c6057ccf057ca8218ee":[2,0,0,0,5,9,5],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a190f5ee752dfc394a6806fd55d86f9dc":[0,0,1,0,6,10,10],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a190f5ee752dfc394a6806fd55d86f9dc":[2,0,0,0,5,9,10],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a1b30cf60efa900b595e2f3979997d617":[0,0,1,0,6,10,4],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a1b30cf60efa900b595e2f3979997d617":[2,0,0,0,5,9,4],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a33fdfc55e030e3140d52743018546cb8":[0,0,1,0,6,10,9],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a33fdfc55e030e3140d52743018546cb8":[2,0,0,0,5,9,9]
+"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a190f5ee752dfc394a6806fd55d86f9dc":[2,0,0,0,5,9,10]
 };
