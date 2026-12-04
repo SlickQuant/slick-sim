@@ -2,8 +2,8 @@
 #include "pcap_replay_source.hpp"
 #include <slick/logger.hpp>
 #include <utils/timestamp.hpp>
-#include <charconv>
 #include <chrono>
+#include <cstdlib>
 #include <cstring>
 #include <format>
 #include <iterator>
@@ -142,9 +142,14 @@ bool PcapControlServer::serve_cli(const cli::Command &command, std::string &out)
         // The argument is a speed, in place of the configured one. None keeps the configured.
         std::optional<double> speed;
         if (const auto text = command.arg_view(); !text.empty()) {
-            double value = 0;
-            const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
-            if (error != std::errc() || end != text.data() + text.size() || !ReplayPacer::valid_speed(value)) {
+            // strtod, not floating-point from_chars: libc++ marks that unavailable below macOS 26.
+            // strtod is looser: it skips leading blanks, takes a '+', and reads hex, inf and nan.
+            // from_chars took none of those, so only a plain decimal form gets to it.
+            const std::string copy(text);
+            const bool plain = (copy[0] != '+') && copy.find_first_not_of("0123456789.eE+-") == std::string::npos;
+            char *end = nullptr;
+            const double value = plain ? std::strtod(copy.c_str(), &end) : 0.0;
+            if (!plain || end != copy.c_str() + copy.size() || !ReplayPacer::valid_speed(value)) {
                 out = std::format("replay: speed '{}' must be 0 (unpaced) or above", text);
                 return false;
             }
