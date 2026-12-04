@@ -96,8 +96,8 @@ $(function(){initNavTree('pcap__control__server_8cpp_source.html','',''); });
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;<a class="code" href="pcap__replay__source_8hpp.html">pcap_replay_source.hpp</a>&quot;</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;slick/logger.hpp&gt;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;<a class="code" href="timestamp_8hpp.html">utils/timestamp.hpp</a>&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;charconv&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;cstdlib&gt;</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;format&gt;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;iterator&gt;</span></div>
@@ -255,41 +255,46 @@ $(function(){initNavTree('pcap__control__server_8cpp_source.html','',''); });
 <div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <span class="comment">// The argument is a speed, in place of the configured one. None keeps the configured.</span></div>
 <div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        std::optional&lt;double&gt; speed;</div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keyword">auto</span> text = command.arg_view(); !text.empty()) {</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>            <span class="keywordtype">double</span> value = 0;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <span class="keyword">const</span> <span class="keyword">auto</span> [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <span class="keywordflow">if</span> (error != std::errc() || end != text.data() + text.size() || !<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1ReplayPacer.html#afc6c0529a82be77d8241f22f2b4a0369">ReplayPacer::valid_speed</a>(value)) {</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>                out = std::format(<span class="stringliteral">&quot;replay: speed &#39;{}&#39; must be 0 (unpaced) or above&quot;</span>, text);</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            }</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            speed = <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1ReplayPacer.html#acf6499c19704676792ab47424f3cbfc6">ReplayPacer::canonical_speed</a>(value);</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        }</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keyword">const</span> std::string at = speed ? std::format(<span class="stringliteral">&quot; at speed {}&quot;</span>, *speed) : std::string();</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="keyword">const</span> std::string ignored = speed ? std::format(<span class="stringliteral">&quot;; speed {} ignored&quot;</span>, *speed) : std::string();</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="keywordflow">switch</span> (status.state) {</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        case FeedState::ERROR:</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            out = <span class="stringliteral">&quot;cannot start; &quot;</span>;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            describe(status, message, out);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            return false;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        case FeedState::READY: out = <span class="stringliteral">&quot;starting&quot;</span> + at + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        case FeedState::REPLAYING: out = <span class="stringliteral">&quot;already replaying&quot;</span> + ignored + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        case FeedState::FINISHED: out = <span class="stringliteral">&quot;already finished&quot;</span> + ignored + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        default: out = <span class="stringliteral">&quot;starts once READY&quot;</span> + at + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        }</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        <span class="comment">// Even once started: the exchange thread ignores it then, as it does a second START.</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        if (speed &amp;&amp; status.state != <a class="code hl_enumvalue" href="namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8a50dbec1b3fc5ed30a0749aff023bf935">FeedState::REPLAYING</a> &amp;&amp; status.state != <a class="code hl_enumvalue" href="namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8a2c616b2713e2e0aed04b4c4752c88133">FeedState::FINISHED</a>) {</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            request_start(*speed);</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            request_start();</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        }</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        describe(status, message, out);</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    }</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceslick_1_1sim_1_1cli.html#a5f7bd601cdecce1aee23e8c0575c40b1">cli::refuse_unserved</a>(command, out);</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    }</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>}</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>}   <span class="comment">// namespace slick::sim::md_feed</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>            <span class="comment">// strtod, not floating-point from_chars: libc++ marks that unavailable below macOS 26.</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <span class="comment">// strtod is looser: it skips leading blanks, takes a &#39;+&#39;, and reads hex, inf and nan.</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <span class="comment">// from_chars took none of those, so only a plain decimal form gets to it.</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            <span class="keyword">const</span> std::string copy(text);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>            <span class="keyword">const</span> <span class="keywordtype">bool</span> plain = (copy[0] != <span class="charliteral">&#39;+&#39;</span>) &amp;&amp; copy.find_first_not_of(<span class="stringliteral">&quot;0123456789.eE+-&quot;</span>) == std::string::npos;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            <span class="keywordtype">char</span> *end = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>            <span class="keyword">const</span> <span class="keywordtype">double</span> value = plain ? std::strtod(copy.c_str(), &amp;end) : 0.0;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            <span class="keywordflow">if</span> (!plain || end != copy.c_str() + copy.size() || !<a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1ReplayPacer.html#afc6c0529a82be77d8241f22f2b4a0369">ReplayPacer::valid_speed</a>(value)) {</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                out = std::format(<span class="stringliteral">&quot;replay: speed &#39;{}&#39; must be 0 (unpaced) or above&quot;</span>, text);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>            }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            speed = <a class="code hl_function" href="classslick_1_1sim_1_1md__feed_1_1ReplayPacer.html#acf6499c19704676792ab47424f3cbfc6">ReplayPacer::canonical_speed</a>(value);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keyword">const</span> std::string at = speed ? std::format(<span class="stringliteral">&quot; at speed {}&quot;</span>, *speed) : std::string();</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keyword">const</span> std::string ignored = speed ? std::format(<span class="stringliteral">&quot;; speed {} ignored&quot;</span>, *speed) : std::string();</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        <span class="keywordflow">switch</span> (status.state) {</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        case FeedState::ERROR:</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            out = <span class="stringliteral">&quot;cannot start; &quot;</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            describe(status, message, out);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            return false;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        case FeedState::READY: out = <span class="stringliteral">&quot;starting&quot;</span> + at + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        case FeedState::REPLAYING: out = <span class="stringliteral">&quot;already replaying&quot;</span> + ignored + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>        case FeedState::FINISHED: out = <span class="stringliteral">&quot;already finished&quot;</span> + ignored + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        default: out = <span class="stringliteral">&quot;starts once READY&quot;</span> + at + <span class="stringliteral">&quot;; &quot;</span>; break;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="comment">// Even once started: the exchange thread ignores it then, as it does a second START.</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        if (speed &amp;&amp; status.state != <a class="code hl_enumvalue" href="namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8a50dbec1b3fc5ed30a0749aff023bf935">FeedState::REPLAYING</a> &amp;&amp; status.state != <a class="code hl_enumvalue" href="namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8a2c616b2713e2e0aed04b4c4752c88133">FeedState::FINISHED</a>) {</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            request_start(*speed);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            request_start();</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        describe(status, message, out);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    }</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceslick_1_1sim_1_1cli.html#a5f7bd601cdecce1aee23e8c0575c40b1">cli::refuse_unserved</a>(command, out);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>}   <span class="comment">// namespace slick::sim::md_feed</span></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapControlServer_html_a222051fc83eab9e80f7c4f864efee623"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapControlServer.html#a222051fc83eab9e80f7c4f864efee623">slick::sim::md_feed::PcapControlServer::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdef"><b>Definition</b> <a href="#l00062">pcap_control_server.cpp:62</a></div></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapControlServer_html_a22a3968147a291ac8fb0c5f444e6a8f0"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapControlServer.html#a22a3968147a291ac8fb0c5f444e6a8f0">slick::sim::md_feed::PcapControlServer::publish_status</a></div><div class="ttdeci">void publish_status(const FeedStatusMessage &amp;status, std::string_view message)</div><div class="ttdoc">Sends status to every client now connected, and to each one that connects before the next.</div><div class="ttdef"><b>Definition</b> <a href="#l00066">pcap_control_server.cpp:66</a></div></div>
 <div class="ttc" id="aclassslick_1_1sim_1_1md__feed_1_1PcapControlServer_html_a373053a420b420b737c1644be4e23b39"><div class="ttname"><a href="classslick_1_1sim_1_1md__feed_1_1PcapControlServer.html#a373053a420b420b737c1644be4e23b39">slick::sim::md_feed::PcapControlServer::onPoll</a></div><div class="ttdeci">void onPoll()</div><div class="ttdef"><b>Definition</b> <a href="#l00107">pcap_control_server.cpp:107</a></div></div>
