@@ -1,6 +1,8 @@
 #include "pcap_control_server.hpp"
+#include "pcap_replay_source.hpp"
 #include <slick/logger.hpp>
 #include <utils/timestamp.hpp>
+#include <charconv>
 #include <chrono>
 #include <cstring>
 #include <format>
@@ -136,21 +138,39 @@ bool PcapControlServer::serve_cli(const cli::Command &command, std::string &out)
     case CliCommandType::WATCH_STATUS:
         describe(status, message, out);
         return true;
-    case CliCommandType::START_REPLAY:
+    case CliCommandType::START_REPLAY: {
+        // The argument is a speed, in place of the configured one. None keeps the configured.
+        std::optional<double> speed;
+        if (const auto text = command.arg_view(); !text.empty()) {
+            double value = 0;
+            const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
+            if (error != std::errc() || end != text.data() + text.size() || !ReplayPacer::valid_speed(value)) {
+                out = std::format("replay: speed '{}' must be 0 (unpaced) or above", text);
+                return false;
+            }
+            speed = ReplayPacer::canonical_speed(value);
+        }
+        const std::string at = speed ? std::format(" at speed {}", *speed) : std::string();
+        const std::string ignored = speed ? std::format("; speed {} ignored", *speed) : std::string();
         switch (status.state) {
         case FeedState::ERROR:
             out = "cannot start; ";
             describe(status, message, out);
             return false;
-        case FeedState::READY: out = "starting; "; break;
-        case FeedState::REPLAYING: out = "already replaying; "; break;
-        case FeedState::FINISHED: out = "already finished; "; break;
-        default: out = "starts once READY; "; break;
+        case FeedState::READY: out = "starting" + at + "; "; break;
+        case FeedState::REPLAYING: out = "already replaying" + ignored + "; "; break;
+        case FeedState::FINISHED: out = "already finished" + ignored + "; "; break;
+        default: out = "starts once READY" + at + "; "; break;
         }
         // Even once started: the exchange thread ignores it then, as it does a second START.
-        request_start();
+        if (speed && status.state != FeedState::REPLAYING && status.state != FeedState::FINISHED) {
+            request_start(*speed);
+        } else {
+            request_start();
+        }
         describe(status, message, out);
         return true;
+    }
     default:
         return cli::refuse_unserved(command, out);
     }

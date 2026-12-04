@@ -12,6 +12,8 @@ Runs the command on the command line, or with none, reads commands from a prompt
     tools/slick_sim_cli.py --port 17400 sim log-level debug
     tools/slick_sim_cli.py --port 17400 sim shutdown
     tools/slick_sim_cli.py --port 17400 replay
+    tools/slick_sim_cli.py --port 17400 replay 0
+    tools/slick_sim_cli.py --port 17400 pcap/cme/CME replay 10
     tools/slick_sim_cli.py --port 17400 pcap/cme status
     tools/slick_sim_cli.py --port 17400 watch
     tools/slick_sim_cli.py --port 17400
@@ -19,7 +21,9 @@ Runs the command on the command line, or with none, reads commands from a prompt
 A target is `sim`, a venue's config key (`cme` is every segment) or a path under it
 (`cme/<segment>`, `ice/<silo>`, `ice/<silo>/bgw0`); `targets` lists them. The pcap
 feeds are under `pcap` (`pcap/cme/<feed>`), and a bare `replay`, `status` or `watch` goes
-to all of them. `watch` prints the status, then each change, until Ctrl+C. `feeds` lists
+to all of them. `replay` takes a speed, replacing the one configured for the feeds it starts:
+`replay 0` is unpaced, `replay 10` is 10 times faster than the capture. Without one, each feed uses
+its configured speed. A sim built before this change ignores the speed. `watch` prints the status, then each change, until Ctrl+C. `feeds` lists
 the enabled market-data feeds, live and pcap. `version` gives slick-sim's version. Neither
 takes a target. IDs are FIRM:SESSION for CME and the gateway ID for ICE, one request each.
 Exits 1 if any reply failed. A `watch` ends with Ctrl+C and exits 0. Ctrl+C cutting anything
@@ -47,13 +51,14 @@ COMMANDS = {
     "rejects": (REJECTS, False, ""),
     "log-level": (LOG_LEVEL, False, "?"),
     "shutdown": (SHUTDOWN, False, ""),
-    "replay": (REPLAY, False, ""),
+    "replay": (REPLAY, False, "?"),
     "status": (STATUS, False, ""),
     "watch": (WATCH, False, ""),
 }
 # Commands that may leave out the target, and the one they go to then.
 DEFAULT_TARGETS = {"replay": "pcap", "status": "pcap", "watch": "pcap"}
-USAGE = (f"<target> <command> [on|off] [ID ...], {', '.join(LISTS)}, or {' or '.join(DEFAULT_TARGETS)} alone. "
+USAGE = (f"<target> <command> [on|off] [ID ...], {', '.join(LISTS)}, or {' or '.join(DEFAULT_TARGETS)} without a target "
+         f"(replay may take a speed: replay 10). "
          f"Commands: {', '.join(COMMANDS)}")
 
 
@@ -129,8 +134,9 @@ def parse(words):
     """The requests one command line makes, as (target, command, flag, arg)."""
     if len(words) == 1 and words[0] in LISTS:
         return [("", LISTS[words[0]], 0, "")]
-    if len(words) == 1 and words[0] in DEFAULT_TARGETS:
-        words = [DEFAULT_TARGETS[words[0]], words[0]]
+    # A command that may leave out its target: `replay` alone, or `replay 10`.
+    if words and words[0] in DEFAULT_TARGETS and (len(words) == 1 or words[1] not in COMMANDS):
+        words = [DEFAULT_TARGETS[words[0]], *words]
     if len(words) < 2:
         raise ValueError(USAGE)
     target, name, rest = words[0], words[1], words[2:]

@@ -369,6 +369,27 @@ TEST(CliServerTest, PcapFeedsAreReachedByTheirNamesAloneWithReplayAndStatus) {
     server->stop();
 }
 
+// `replay` carries a speed in its argument, up to the 64 bytes an argument has.
+TEST(CliServerTest, ReplayCarriesItsSpeedArgumentToTheFeeds) {
+    Served cme_feed(cli::pcap_feed_path("CME", "f1")), ice_feed(cli::pcap_feed_path("ICE", "f2"));
+    cme_feed.serve();
+    ice_feed.serve();
+    auto server = make_server();
+    server->add_endpoints({}, {&cme_feed.endpoint, &ice_feed.endpoint});
+    ASSERT_TRUE(server->start());
+    Client client(server->listen_port());
+
+    auto reply = client.call("pcap", CliCommandType::START_REPLAY, 0, "2.5");
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->text, "pcap/cme/f1: replay 0 2.5\npcap/ice/f2: replay 0 2.5");
+    // One feed alone, and an argument as long as the field.
+    const std::string longest(sizeof(CliRequestMessage::arg), '7');
+    reply = client.call("pcap/ice/f2", CliCommandType::START_REPLAY, 0, longest);
+    ASSERT_TRUE(reply);
+    EXPECT_EQ(reply->text, "pcap/ice/f2: replay 0 " + longest);
+    server->stop();
+}
+
 // Whatever the target, as with `targets`. No feeds is an empty answer, and OK.
 TEST(CliServerTest, ListsTheFeedsItWasGiven) {
     for (const std::string feeds : {"", "live coinbase\npcap cme/310"}) {

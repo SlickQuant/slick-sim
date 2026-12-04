@@ -49,7 +49,7 @@ enum class CliCommandType : uint8_t {
     REJECT_LOGON = 4,       ///< A venue. `flag` 1 refuses the logons of ID `arg` from now on, 0 stops.
     REJECT_NEW_ORDERS = 5,  ///< A venue. `flag` 1 rejects every new order of ID `arg`, 0 stops.
     LIST_REJECTS = 6,       ///< A venue. The IDs both of the above apply to.
-    START_REPLAY = 7,       ///< `pcap`. Starts each feed's replay, as a control-channel START does.
+    START_REPLAY = 7,       ///< `pcap`. Starts each feed's replay, as a control-channel START does. `arg` is a speed, empty for the configured one.
     PCAP_STATUS = 8,        ///< `pcap`. Each feed's state, progress and window.
     LIST_FEEDS = 9,         ///< Any target. The CLI server answers with every enabled market-data feed.
     GET_VERSION = 10,       ///< Any target. The CLI server answers with slick-sim's version.
@@ -103,7 +103,7 @@ struct FeedStatusMessage {
     uint64_t end_ns;
     uint64_t current_ns;
     uint16_t progress_permille;   ///< 0-1000 through the window, by capture time.
-    double speed;                 ///< The configured replay speed; 0 is unpaced.
+    double speed;                 ///< The replay speed in effect, 0 unpaced: the configured one, unless a CLI `replay` gave another.
     /// Free text, NUL-terminated. The reason, in ERROR. Cut to fit; CLI `status` reports more of it.
     char message[96];
 };

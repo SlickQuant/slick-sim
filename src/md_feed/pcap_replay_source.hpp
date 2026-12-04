@@ -493,9 +493,20 @@ private:
 /// sooner; speed 0 never waits. Not thread-safe.
 class ReplayPacer {
 public:
-    explicit ReplayPacer(double speed = 1.0) : speed_(speed >= 0 && std::isfinite(speed) ? speed : 0) {}
+    explicit ReplayPacer(double speed = 1.0) : speed_(canonical_speed(speed)) {}
 
     [[nodiscard]] double speed() const { return speed_; }
+
+    /// Changes the speed. Meant for before anchor(): due times are measured from the anchor
+    /// at the new speed, so a change mid-replay would move packets already due. A speed that
+    /// isn't finite and non-negative means unpaced, as in the constructor.
+    void set_speed(double speed) { speed_ = canonical_speed(speed); }
+
+    /// A bad speed becomes 0 (unpaced), and -0.0 becomes +0.0 so it prints as 0.
+    [[nodiscard]] static constexpr double canonical_speed(double speed) { return valid_speed(speed) ? speed + 0.0 : 0.0; }
+
+    /// True for a speed a replay can use: finite and at least 0 (0 is unpaced).
+    [[nodiscard]] static constexpr bool valid_speed(double speed) { return speed >= 0 && std::isfinite(speed); }
 
     /// Pins the capture time `capture_ns` to the wall time `wall_ns`. Call when the replay
     /// starts, with the first packet's time.

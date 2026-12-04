@@ -1,4 +1,15 @@
-# Unreleased
+# v0.10.3 - 12-04-2026
+
+## Added
+
+- CLI `replay` takes an optional speed, `replay 0` or `pcap/cme/<feed> replay 10`. It replaces the
+  feed's configured `speed` for that start, so the same loaded capture can be replayed unpaced or at
+  another pace without a restart and another slow `LOADING`. Without a speed each feed keeps its
+  configured one. A bad speed fails the command and starts nothing. A speed sent after the replay has
+  started is ignored, and one sent while loading is kept until `READY`. The speed travels in the
+  request's existing `arg`, so the wire format is unchanged and a sim older than this ignores it.
+  `status` and `FEED_STATUS.speed` report the speed the replay has, or will have once it starts.
+  `ReplayPacer::set_speed()` sets it.
 
 ## Changed
 

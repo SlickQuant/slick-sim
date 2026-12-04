@@ -12,7 +12,9 @@
 // After slick-socket, so the logger this brings in leaves slick-socket's logging here as it was.
 #include <cli/cli_endpoint.hpp>
 #include <atomic>
+#include <bit>
 #include <cstdint>
+#include <limits>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -40,7 +42,7 @@ namespace slick::sim::md_feed {
 /// Threads: the server thread owns the sockets and parses what arrives; the exchange
 /// thread calls publish_status() and take_start(). Status goes through a lock-free
 /// slick::queue, which overwrites the oldest entry if the server thread falls
-/// QUEUE_SLOTS behind; START is an atomic flag.
+/// QUEUE_SLOTS behind; START is an atomic flag, and so is the speed that CLI `replay` may add.
 ///
 /// stop() must run before destruction, as with TcpOrderGateway; the destructor does it.
 class PcapControlServer : public slick::socket::TCPServerBase<PcapControlServer> {
@@ -67,8 +69,20 @@ public:
     /// The exchange thread (one producer at a time).
     void publish_status(const FeedStatusMessage &status, std::string_view message);
 
-    /// True once, after a client has sent START. Exchange thread.
-    [[nodiscard]] bool take_start() noexcept { return start_requested_.exchange(false, std::memory_order_acq_rel); }
+    /// True once, after a client has sent START or CLI `replay`. When that was a `replay` with a
+    /// speed, `speed` is set to it; otherwise it is left as it was. Exchange thread.
+    [[nodiscard]] bool take_start(std::optional<double> &speed) noexcept {
+        if (!start_requested_.exchange(false, std::memory_order_acq_rel)) {
+            return false;
+        }
+        // Stored before the flag was, so it is visible now. A speed from a later `replay` can arrive
+        // in between; it is taken with this start, and the later start finds none.
+        const uint64_t bits = start_speed_bits_.exchange(NO_SPEED, std::memory_order_acq_rel);
+        if (bits != NO_SPEED) {
+            speed = std::bit_cast<double>(bits);
+        }
+        return true;
+    }
 
     /// The feed's CLI endpoint, served on the server thread while it runs.
     [[nodiscard]] cli::CliEndpoint &cli() noexcept { return cli_; }
@@ -92,7 +106,16 @@ private:
         char message[MAX_MESSAGE];   // only message_size of it is written
     };
 
+    /// A speed no replay has (NaN), for "none given".
+    static constexpr uint64_t NO_SPEED = std::bit_cast<uint64_t>(std::numeric_limits<double>::quiet_NaN());
+
     void request_start() noexcept { start_requested_.store(true, std::memory_order_release); }
+    /// A start that replays at `speed` instead of the configured one. The last speed given wins;
+    /// a START from a client has none and leaves a pending one alone.
+    void request_start(double speed) noexcept {
+        start_speed_bits_.store(std::bit_cast<uint64_t>(speed), std::memory_order_release);
+        request_start();
+    }
     /// Sends the queued statuses to the clients and keeps the last.
     void deliver();
     bool serve_cli(const cli::Command &command, std::string &out);
@@ -100,6 +123,7 @@ private:
     std::string name_;
     slick::queue<StatusSlot> outbox_{QUEUE_SLOTS};   // exchange thread -> server thread
     std::atomic<bool> start_requested_{false};       // server thread -> exchange thread
+    std::atomic<uint64_t> start_speed_bits_{NO_SPEED};   // with it: a double's bits, set before the flag
     cli::CliEndpoint cli_;                           // CLI server thread <-> server thread
 
     // Server thread only.

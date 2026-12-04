@@ -284,6 +284,29 @@ TEST(ReplayPacerTest, SpeedScalesTheGap) {
     EXPECT_EQ(pacer.due_ns(108 * SEC), 5002 * SEC);
 }
 
+TEST(ReplayPacerTest, SetSpeedChangesWhatTheNextAnchorMeasures) {
+    ReplayPacer pacer(1.0);
+    pacer.set_speed(4.0);
+    EXPECT_EQ(pacer.speed(), 4.0);
+    pacer.anchor(100 * SEC, 5000 * SEC);
+    EXPECT_EQ(pacer.due_ns(108 * SEC), 5002 * SEC);
+    pacer.set_speed(0);
+    EXPECT_EQ(pacer.speed(), 0.0);
+    EXPECT_TRUE(pacer.is_due(100000 * SEC, 5000 * SEC));
+}
+
+TEST(ReplayPacerTest, SetSpeedTakesTheSameSpeedsAsTheConstructor) {
+    for (const double speed : {std::nan(""), std::numeric_limits<double>::infinity(), -2.0}) {
+        ReplayPacer pacer(3.0);
+        pacer.set_speed(speed);
+        EXPECT_EQ(pacer.speed(), 0.0);
+        EXPECT_FALSE(ReplayPacer::valid_speed(speed));
+    }
+    EXPECT_TRUE(ReplayPacer::valid_speed(0));
+    EXPECT_TRUE(ReplayPacer::valid_speed(0.25));
+    EXPECT_TRUE(ReplayPacer::valid_speed(1000));
+}
+
 TEST(ReplayPacerTest, SpeedZeroNeverWaits) {
     ReplayPacer pacer(0);
     pacer.anchor(100 * SEC, 5000 * SEC);
@@ -315,4 +338,13 @@ TEST(PcapReplaySourceTest, SkipsFilesTheNextOneAlreadyCovers) {
     ASSERT_EQ(got.size(), 2u);
     EXPECT_EQ(got[0].tag, 4);
     EXPECT_EQ(got[1].tag, 6);
+}
+
+TEST(ReplayPacerTest, ANegativeZeroSpeedBecomesPositiveZero) {
+    ReplayPacer pacer(-0.0);
+    EXPECT_FALSE(std::signbit(pacer.speed()));
+    pacer.set_speed(5);
+    pacer.set_speed(-0.0);
+    EXPECT_FALSE(std::signbit(pacer.speed()));
+    EXPECT_EQ(pacer.speed(), 0.0);
 }

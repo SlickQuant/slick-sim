@@ -89,6 +89,17 @@ its own: the handlers' gap timers and the timestamps on client orders stay on th
 as in live mode. At a high `speed`, gap handling therefore behaves like a slow network, and the
 replay is not deterministic.
 
+A client can replace the configured `speed` when it starts the replay, with `replay <speed>` on the
+[CLI](cli.md): `replay 0` for unpaced, `replay 10` for ten times the capture's pace. It applies to the
+feeds that command reaches, and only to the start: a speed sent after the replay began is ignored. One
+sent while the feed is still loading is kept until `READY`. The `START` of the control channel has no
+speed, so it leaves a speed the CLI already gave alone. `status` and `FEED_STATUS` report the speed the
+replay has, or will have once it starts.
+
+The reply to `replay` can lag the feed by one status. If it reaches a feed just as the replay begins,
+the answer may say `starting at speed N` while the replay keeps its old speed. The replay itself runs
+at the right one.
+
 ### Timestamps
 
 The market data published during a replay is stamped with the **wall clock**, not with the capture's
@@ -124,7 +135,7 @@ change, and about once a second while the feed is `LOADING`, `SYNCING` or `REPLA
 | `begin_ns`, `end_ns` | u64 | The configured window |
 | `current_ns` | u64 | Capture time reached |
 | `progress_permille` | u16 | 0 to 1000 through the window, by capture time |
-| `speed` | f64 | The configured speed |
+| `speed` | f64 | The configured speed, or the one a CLI `replay` gave (shown as soon as the feed has it) |
 | `message` | char[96] | NUL-terminated; the reason in `ERROR`. Cut at 95 bytes; the CLI's `status` reports up to 512 |
 
 `START` is the header alone (`length` 3). Send it once the status says `READY`, or earlier: the sim keeps
@@ -132,8 +143,8 @@ it and starts when it gets there. It is ignored once the replay has started, and
 `ERROR`, where the status already says why nothing will come. The replay is shared: the first `START`
 from any client begins it for every client. Any other message disconnects the client.
 
-**From the [CLI](cli.md).** `tools/slick_sim_cli.py replay` does the same for every loaded feed at once,
-so nobody has to connect to each control port. `status` reports each feed's state, and `watch` keeps
+**From the [CLI](cli.md).** `tools/slick_sim_cli.py replay [speed]` does the same for every loaded feed at
+once, so nobody has to connect to each control port. It can also start them at another speed. `status` reports each feed's state, and `watch` keeps
 reporting it as it changes. A feed is the target `pcap/<venue>/<feed>`, so `pcap/cme replay` starts only
 the CME ones.
 

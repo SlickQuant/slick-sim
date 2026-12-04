@@ -8,7 +8,9 @@
 #include <atomic>
 #include <chrono>
 #include <cstring>
+#include <format>
 #include <functional>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <thread>
@@ -282,6 +284,185 @@ TEST(PcapFeedCliTest, WatchIsAnsweredAsStatusAndEachStatusTellsTheCli) {
     EXPECT_EQ(watch->text, status->text);
 }
 
+namespace {
+
+/// `replay` with `speed` as its argument, the way the CLI client sends it.
+std::optional<slick::sim::test::CliAnswer> replay_at(Harness &h, std::string_view speed) {
+    return cli_call(*h.feed->cliEndpoint(), CliCommandType::START_REPLAY, 0, speed);
+}
+
+std::string status_of(Harness &h) {
+    const auto answer = cli_call(*h.feed->cliEndpoint(), CliCommandType::PCAP_STATUS);
+    return answer ? answer->text : std::string();
+}
+
+/// Seconds from `since` to now.
+double since_s(std::chrono::steady_clock::time_point since) {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - since).count();
+}
+
+}   // namespace
+
+// Paced at 1x with 200 ms gaps, the replay after the sync takes 0.6 s. Unpaced it takes milliseconds.
+TEST(PcapFeedCliTest, ReplayWithASpeedOverridesTheConfiguredOne) {
+    Harness h(/*speed=*/1.0, /*gap_ns=*/200'000'000ull);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    EXPECT_NE(status_of(h).find("speed 1"), std::string::npos);
+    const auto began = std::chrono::steady_clock::now();
+    const auto answer = replay_at(h, "0");
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::OK);
+    EXPECT_TRUE(answer->text.starts_with("starting at speed 0; READY")) << answer->text;
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_LT(since_s(began), 0.4);
+    EXPECT_EQ(h.feed->seen.size(), 7u);
+    // The status says what was used, not what was configured.
+    EXPECT_TRUE(status_of(h).ends_with("speed 0")) << status_of(h);
+    // And the control channel's clients are told the same.
+    ASSERT_TRUE(h.pump([&] { return h.client->saw(FeedState::FINISHED); }));
+    const double told = h.client->statuses.back().speed;   // a copy: the field is packed
+    EXPECT_EQ(told, 0.0);
+}
+
+TEST(PcapFeedCliTest, ReplayWithASpeedCanPaceAnUnpacedFeed) {
+    Harness h(/*speed=*/0, /*gap_ns=*/200'000'000ull);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    const auto answer = replay_at(h, "5");
+    ASSERT_TRUE(answer);
+    EXPECT_TRUE(answer->text.starts_with("starting at speed 5; READY")) << answer->text;
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    // Tag 3 anchors the replay and tag 6 is three 200 ms gaps later: 120 ms at 5x.
+    const FakeFeed::Seen *three = nullptr, *six = nullptr;
+    for (const auto &s : h.feed->seen) {
+        if (s.line == 0 && s.tag == 3) three = &s;
+        if (s.line == 0 && s.tag == 6) six = &s;
+    }
+    ASSERT_TRUE(three && six);
+    EXPECT_GE(six->at_ns - three->at_ns, 100'000'000ull);
+    EXPECT_LT(six->at_ns - three->at_ns, 450'000'000ull);
+    EXPECT_TRUE(status_of(h).ends_with("speed 5")) << status_of(h);
+}
+
+TEST(PcapFeedCliTest, ReplayWithoutASpeedUsesTheConfiguredOne) {
+    Harness h(/*speed=*/2.5, /*gap_ns=*/1'000'000ull);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    const auto answer = replay_at(h, "");
+    ASSERT_TRUE(answer);
+    EXPECT_TRUE(answer->text.starts_with("starting; READY")) << answer->text;
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_TRUE(status_of(h).ends_with("speed 2.5")) << status_of(h);
+}
+
+// 1e999 is out of a double's range, and the others are not speeds. Each is refused before
+// anything starts, and the feed is as it was: a plain `replay` then works.
+TEST(PcapFeedCliTest, AnInvalidSpeedIsRefusedAndStartsNothing) {
+    Harness h(/*speed=*/0);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    for (const char *speed : {"abc", "-1", "-0.5", "nan", "inf", "-inf", "1x", " 5", "5 ", "1e999", "+5", "0x10"}) {
+        const auto answer = replay_at(h, speed);
+        ASSERT_TRUE(answer) << speed;
+        EXPECT_EQ(answer->status, CliStatus::FAILED) << speed;
+        EXPECT_EQ(answer->text, std::format("replay: speed '{}' must be 0 (unpaced) or above", speed));
+    }
+    h.pump([] { return false; }, std::chrono::milliseconds(50));
+    EXPECT_EQ(h.feed->state(), FeedState::READY);
+    EXPECT_FALSE(h.gate->is_open());
+    EXPECT_TRUE(status_of(h).ends_with("speed 0")) << status_of(h);
+
+    const auto answer = replay_at(h, "");
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::OK);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+}
+
+// A signed zero is a valid speed, and it must read as 0 in the reply and in the status.
+TEST(PcapFeedCliTest, ANegativeZeroSpeedIsReportedAsZero) {
+    Harness h(/*speed=*/1.0, /*gap_ns=*/200'000'000ull);
+    const auto answer = replay_at(h, "-0.0");
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::OK);
+    EXPECT_TRUE(answer->text.starts_with("starts once READY at speed 0; LOADING")) << answer->text;
+    const auto began = std::chrono::steady_clock::now();
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_LT(since_s(began), 0.4);
+    EXPECT_TRUE(status_of(h).ends_with("speed 0")) << status_of(h);
+}
+
+TEST(PcapFeedCliTest, ASpeedSentWhileLoadingIsKeptUntilReady) {
+    Harness h(/*speed=*/1.0, /*gap_ns=*/200'000'000ull);
+    // Not polled yet, so still loading.
+    const auto answer = replay_at(h, "0");
+    ASSERT_TRUE(answer);
+    EXPECT_TRUE(answer->text.starts_with("starts once READY at speed 0; LOADING")) << answer->text;
+    const auto began = std::chrono::steady_clock::now();
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_LT(since_s(began), 0.4);
+    EXPECT_TRUE(status_of(h).ends_with("speed 0")) << status_of(h);
+}
+
+TEST(PcapFeedCliTest, TheLastSpeedBeforeTheStartWins) {
+    Harness h(/*speed=*/5.0, /*gap_ns=*/200'000'000ull);
+    ASSERT_TRUE(replay_at(h, "7"));
+    ASSERT_TRUE(replay_at(h, "0"));
+    const auto began = std::chrono::steady_clock::now();
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_LT(since_s(began), 0.4);
+    EXPECT_TRUE(status_of(h).ends_with("speed 0")) << status_of(h);
+}
+
+// START has no speed to say, so it must not undo one a client already gave through the CLI.
+TEST(PcapFeedCliTest, AControlChannelStartKeepsASpeedTheCliGave) {
+    Harness h(/*speed=*/1.0, /*gap_ns=*/200'000'000ull);
+    ASSERT_TRUE(h.client->connected());
+    ASSERT_TRUE(replay_at(h, "0"));
+    h.client->start_replay();
+    const auto began = std::chrono::steady_clock::now();
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_LT(since_s(began), 0.4);
+    EXPECT_TRUE(status_of(h).ends_with("speed 0")) << status_of(h);
+}
+
+TEST(PcapFeedCliTest, ASpeedAfterTheStartIsIgnored) {
+    Harness h(/*speed=*/1.0, /*gap_ns=*/200'000'000ull);
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::READY; }));
+    ASSERT_TRUE(replay_at(h, ""));
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::REPLAYING; }));
+    const auto began = std::chrono::steady_clock::now();
+    const auto during = replay_at(h, "1000");
+    ASSERT_TRUE(during);
+    EXPECT_EQ(during->status, CliStatus::OK);
+    EXPECT_TRUE(during->text.starts_with("already replaying; speed 1000 ignored; REPLAYING")) << during->text;
+    ASSERT_TRUE(h.pump([&] { return h.feed->state() == FeedState::FINISHED; }));
+    EXPECT_GT(since_s(began), 0.4);   // still paced at 1x: tags 4..6 are 0.6 s on
+    EXPECT_TRUE(status_of(h).ends_with("speed 1")) << status_of(h);
+
+    const auto after = replay_at(h, "0");
+    ASSERT_TRUE(after);
+    EXPECT_EQ(after->status, CliStatus::OK);
+    EXPECT_TRUE(after->text.starts_with("already finished; speed 0 ignored; FINISHED")) << after->text;
+    EXPECT_TRUE(status_of(h).ends_with("speed 1")) << status_of(h);
+}
+
+TEST(PcapFeedCliTest, AFeedInErrorRefusesAReplayWithASpeedToo) {
+    TempDir dir;
+    PcapFeedConfig config;
+    config.root = dir.path();
+    config.end_ns = 100 * SEC;
+    FakeFeed feed("fake", Venue::CME, config, {{0, "224.0.31.1", 14310, {}}}, std::make_shared<ReplayGate>());
+    feed.start();
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (feed.state() != FeedState::ERROR && std::chrono::steady_clock::now() < deadline) {
+        feed.poll(wall_ns());
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    ASSERT_EQ(feed.state(), FeedState::ERROR);
+    const auto answer = cli_call(*feed.cliEndpoint(), CliCommandType::START_REPLAY, 0, "0");
+    ASSERT_TRUE(answer);
+    EXPECT_EQ(answer->status, CliStatus::FAILED);
+    EXPECT_TRUE(answer->text.starts_with("cannot start; ERROR")) << answer->text;
+    feed.stop();
+}
+
 TEST(PcapFeedCliTest, OtherCommandsAreRefused) {
     Harness h(/*speed=*/0);
     const auto answer = cli_call(*h.feed->cliEndpoint(), CliCommandType::REJECT_LOGON, 1, "X");
@@ -411,6 +592,43 @@ TEST(PcapFeedCliTest, LoadingStatusShowsHowFarTheReaderIs) {
     EXPECT_EQ(ready.find("reading up to"), std::string::npos) << ready;
     feed.stop();
 }
+// A speed the feed accepted while it still loads shows in the status at once, not a heartbeat
+// later and not only after the replay began.
+TEST(PcapFeedCliTest, AStatusShowsAPendingSpeedWhileLoading) {
+    TempDir dir;
+    constexpr uint64_t FRAMES = 40;
+    std::vector<TestFrame> inc;
+    for (uint64_t i = 1; i <= FRAMES; ++i) {
+        inc.push_back({i * SEC, "224.0.31.1", 14310, std::vector<uint8_t>(100, 1)});
+    }
+    inc.push_back({10'200 * SEC, "224.0.31.1", 14310, {2}});
+    const auto bytes = pcap_bytes(inc, dir.path() + "/scratch.pcap");
+    write_pcap(dir.path() + "/snap.pcap", {{10'100 * SEC, "224.0.32.3", 15312, {SNAPSHOT_END}}});
+    PcapFeedConfig config;
+    config.begin_ns = 10'000 * SEC;
+    config.end_ns = 20'000 * SEC;
+    config.speed = 1.0;
+    FakeFeed feed("fake", Venue::CME, config,
+                  {{0, "224.0.31.1", 14310, {dir.path() + "/inc.pcap"}}, {1, "224.0.32.3", 15312, {dir.path() + "/snap.pcap"}}},
+                  std::make_shared<ReplayGate>());
+    HeldCapture held(dir.path() + "/inc.pcap", bytes, 24 + (bytes.size() - 24) / FRAMES);
+    feed.start();
+    auto status = [&] {
+        const auto answer = cli_call(*feed.cliEndpoint(), CliCommandType::PCAP_STATUS);
+        return answer ? answer->text : std::string();
+    };
+    EXPECT_TRUE(status().ends_with("speed 1")) << status();
+
+    const auto answer = cli_call(*feed.cliEndpoint(), CliCommandType::START_REPLAY, 0, "0");
+    ASSERT_TRUE(answer);
+    EXPECT_TRUE(answer->text.starts_with("starts once READY at speed 0; LOADING")) << answer->text;
+    feed.poll(wall_ns());   // takes the speed, and says so
+    EXPECT_EQ(feed.state(), FeedState::LOADING);
+    EXPECT_TRUE(status().ends_with("speed 0")) << status();
+    held.release();
+    feed.stop();
+}
+
 #endif
 
 TEST(PcapFeedTest, MissingFilesAreAnError) {

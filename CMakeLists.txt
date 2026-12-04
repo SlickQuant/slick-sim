@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(ExchangeSimulator VERSION 0.10.2 LANGUAGES CXX)
+project(ExchangeSimulator VERSION 0.10.3 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

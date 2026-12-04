@@ -90,7 +90,7 @@ PcapFeedConfig PcapFeedConfig::from_json(const nlohmann::json &config, const std
         throw std::runtime_error(std::format("pcap feed {}: 'end' must be after 'begin'", feed));
     }
     c.speed = config.value("speed", 1.0);
-    if (!(c.speed >= 0) || !std::isfinite(c.speed)) {
+    if (!ReplayPacer::valid_speed(c.speed)) {
         throw std::runtime_error(std::format("pcap feed {}: 'speed' must be 0 (unpaced) or above", feed));
     }
     if (!config.contains("control_channel") || !config["control_channel"].contains("port")) {
@@ -217,21 +217,31 @@ void PcapFeedBase::publish_status(uint64_t now_ns) {
     const uint64_t span = config_.end_ns - config_.begin_ns;
     status.progress_permille = state_ == FeedState::FINISHED ? 1000 : static_cast<uint16_t>(
         std::min<uint64_t>(1000, (status.current_ns - config_.begin_ns) * 1000 / span));
-    status.speed = config_.speed;
+    // The speed the replay has or will have: a CLI start can have replaced the configured one.
+    status.speed = start_speed_ ? *start_speed_ : pacer_.speed();
     copy_text(status.message, sizeof(status.message), message_);
     control_.publish_status(status, message_);
     // start() has no clock yet (now_ns 0); the first poll arms the heartbeat.
     next_heartbeat_ns_ = now_ns == 0 ? 0 : now_ns + HEARTBEAT_NS;
 }
 
-void PcapFeedBase::serve_control() {
-    if (control_.take_start()) {
+bool PcapFeedBase::serve_control() {
+    std::optional<double> speed;
+    bool latched = false;
+    if (control_.take_start(speed)) {
         start_requested_ = true;
+        // A speed arriving once the replay runs, or failed, changes nothing. Before that it is
+        // kept, with the start, until READY.
+        if (speed && state_ != FeedState::REPLAYING && state_ != FeedState::FINISHED && state_ != FeedState::ERROR) {
+            start_speed_ = speed;
+            latched = true;
+        }
     }
+    return latched;
 }
 
 void PcapFeedBase::poll(uint64_t now_ns) {
-    serve_control();
+    const bool speed_latched = serve_control();
     if (state_ == FeedState::IDLE || state_ == FeedState::FINISHED || state_ == FeedState::ERROR) {
         if (control_down_) {
             // No control thread answers the CLI. Unanswered, each command waits out the CLI's
@@ -241,6 +251,10 @@ void PcapFeedBase::poll(uint64_t now_ns) {
         return;
     }
     feed(now_ns);
+    if (speed_latched && (state_ == FeedState::LOADING || state_ == FeedState::SYNCING)) {
+        // Say so now: the status shows the pending speed, and the next heartbeat can be a second away.
+        publish_status(now_ns);
+    }
     if (next_heartbeat_ns_ == 0) {
         next_heartbeat_ns_ = now_ns + HEARTBEAT_NS;
     }
@@ -314,6 +328,11 @@ void PcapFeedBase::feed(uint64_t now_ns) {
     if (state_ == FeedState::READY) {
         if (!start_requested_) {
             return;
+        }
+        // The speed a client asked for, if one did, instead of the configured: it is measured from the anchor below.
+        if (start_speed_) {
+            pacer_.set_speed(*start_speed_);
+            start_speed_.reset();
         }
         // The held book is published from now, even if no packet is left to replay.
         gate_->open();

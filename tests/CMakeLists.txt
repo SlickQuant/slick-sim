@@ -215,3 +215,10 @@ add_custom_target(run_tests
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
     COMMENT "Running unit tests for slick-sim"
 )
+
+# The CLI client's command-line parsing needs no build, only Python 3.
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(Python3_Interpreter_FOUND)
+    add_test(NAME slick_sim_cli_parse
+        COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/unit/cli/test_slick_sim_cli.py)
+endif()

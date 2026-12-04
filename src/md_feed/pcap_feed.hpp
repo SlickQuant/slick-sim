@@ -11,6 +11,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <string>
 #include <string_view>
@@ -121,7 +122,8 @@ private:
     static constexpr uint32_t MAX_PACKETS_PER_POLL = 4096;
     static constexpr uint64_t HEARTBEAT_NS = 1'000'000'000;
 
-    void serve_control();
+    /// True when it kept a new speed for the start.
+    bool serve_control();
     void enter(FeedState next, uint64_t now_ns, std::string message = {});
     void publish_status(uint64_t now_ns);
     void feed(uint64_t now_ns);
@@ -137,6 +139,8 @@ private:
     ReplayPacer pacer_;
 
     bool start_requested_ = false;
+    /// A speed a client's start asked for, to replace the configured one when the replay begins.
+    std::optional<double> start_speed_;
     /// The control channel failed to start, so poll() answers the CLI. Not !is_running(): stop()
     /// clears that while the server thread may still be in onPoll(), on the same queues.
     bool control_down_ = false;

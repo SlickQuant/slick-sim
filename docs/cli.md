@@ -38,6 +38,8 @@ tools/slick_sim_cli.py --port 17400 cme rejects
 tools/slick_sim_cli.py --port 17400 sim log-level debug
 tools/slick_sim_cli.py --port 17400 sim shutdown
 tools/slick_sim_cli.py --port 17400 replay     # every loaded pcap feed; same as `pcap replay`
+tools/slick_sim_cli.py --port 17400 replay 0   # the same, unpaced instead of the configured speed
+tools/slick_sim_cli.py --port 17400 pcap/cme/CME replay 10   # one feed, 10 times faster
 tools/slick_sim_cli.py --port 17400 pcap/cme status
 tools/slick_sim_cli.py --port 17400 watch      # status, then each change, until Ctrl+C
 tools/slick_sim_cli.py --port 17400            # a prompt taking the same commands
@@ -68,11 +70,11 @@ once, a line per endpoint, and fails if any of them failed.
 | `rejects` | CME, ICE | Lists both. |
 | `log-level [level]` | `sim` | Sets the log level, or reports it. |
 | `shutdown` | `sim` | Stops the simulator, as Ctrl+C does. |
-| `replay` | `pcap` | Starts each feed's replay, as a control-channel `START` does: now at `READY`, or once it gets there. A feed already replaying or finished says so and is OK. One in `ERROR` fails. |
+| `replay [speed]` | `pcap` | Starts each feed's replay, as a control-channel `START` does: now at `READY`, or once it gets there. The optional speed replaces the feed's configured `speed` for this replay: `0` is unpaced and `10` is ten times faster than the capture. Without one, each feed uses its configured speed. A bad speed (not a number, negative, `nan`, `inf`) fails and starts nothing. A feed already replaying or finished says so, ignores the speed, and is OK. One in `ERROR` fails. A sim built before this change ignores the speed. The speed is the request's `arg`. `status` then reports the speed the replay has, or will have once it starts. |
 | `status` | `pcap` | Each feed's state, progress, capture time, window and speed, and the reason in `ERROR`. Answers OK even for a feed in `ERROR`; `replay` is what fails there. |
 | `watch` | `pcap` | Answers as `status`, and again whenever that answer changes, until the client disconnects, so the client sends nothing more. |
 | `feeds` | none | The market-data feeds the config enables, live and pcap, one per line: `live coinbase`, `pcap cme/<feed>`. A live feed takes its exchange's path for a name (`cme/<segment>`), and with no feed the answer is empty. |
-| `version` | none | slick-sim's version, such as `0.10.2`. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version. |
+| `version` | none | slick-sim's version, such as `0.10.3`. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version. |
 
 `status`, `feeds` and `watch` are logged at `debug`, since clients poll or watch them, and the rest at
 `info`, connections included, so a client that polls should keep one connection open. The answers a
@@ -105,7 +107,7 @@ Little-endian and packed, framed like the [pcap control channel](pcap-replay.md#
 | `command` | u8 | 1 targets, 2 log_level, 3 shutdown, 4 reject_logon, 5 reject_new_orders, 6 rejects, 7 replay, 8 status, 9 feeds, 10 version, 11 watch |
 | `flag` | u8 | 1 on, 0 off |
 | `target` | char[32] | NUL-padded |
-| `arg` | char[64] | The ID or level, NUL-padded |
+| `arg` | char[64] | The ID, level or speed, NUL-padded |
 
 `CliReplyMessage` is the header, `request_id` (u32) and `status` (u8, 0 OK and 1 FAILED), then UTF-8
 text up to `length`. A command's answer is one line per endpoint, each `<endpoint>: <what it said>`;
