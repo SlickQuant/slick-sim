@@ -1225,6 +1225,15 @@ equals the capture-time gap divided by <code>speed</code>. At <code>0</code> it 
 its own: the handlers' gap timers and the timestamps on client orders stay on the wall clock exactly
 as in live mode. At a high <code>speed</code>, gap handling therefore behaves like a slow network, and the
 replay is not deterministic.</p>
+<p>A client can replace the configured <code>speed</code> when it starts the replay, with <code>replay &lt;speed&gt;</code> on the
+<a href="../cli/">CLI</a>: <code>replay 0</code> for unpaced, <code>replay 10</code> for ten times the capture's pace. It applies to the
+feeds that command reaches, and only to the start: a speed sent after the replay began is ignored. One
+sent while the feed is still loading is kept until <code>READY</code>. The <code>START</code> of the control channel has no
+speed, so it leaves a speed the CLI already gave alone. <code>status</code> and <code>FEED_STATUS</code> report the speed the
+replay has, or will have once it starts.</p>
+<p>The reply to <code>replay</code> can lag the feed by one status. If it reaches a feed just as the replay begins,
+the answer may say <code>starting at speed N</code> while the replay keeps its old speed. The replay itself runs
+at the right one.</p>
 <h3 id="timestamps">Timestamps<a class="headerlink" href="#timestamps" title="Permanent link">&para;</a></h3>
 <p>The market data published during a replay is stamped with the <strong>wall clock</strong>, not with the capture's
 time: an event is stamped with the wall time at which it was due. A client that compares market-data
@@ -1307,7 +1316,7 @@ change, and about once a second while the feed is <code>LOADING</code>, <code>SY
 <tr>
 <td><code>speed</code></td>
 <td>f64</td>
-<td>The configured speed</td>
+<td>The configured speed, or the one a CLI <code>replay</code> gave (shown as soon as the feed has it)</td>
 </tr>
 <tr>
 <td><code>message</code></td>
@@ -1320,8 +1329,8 @@ change, and about once a second while the feed is <code>LOADING</code>, <code>SY
 it and starts when it gets there. It is ignored once the replay has started, and in <code>FINISHED</code> or
 <code>ERROR</code>, where the status already says why nothing will come. The replay is shared: the first <code>START</code>
 from any client begins it for every client. Any other message disconnects the client.</p>
-<p><strong>From the <a href="../cli/">CLI</a>.</strong> <code>tools/slick_sim_cli.py replay</code> does the same for every loaded feed at once,
-so nobody has to connect to each control port. <code>status</code> reports each feed's state, and <code>watch</code> keeps
+<p><strong>From the <a href="../cli/">CLI</a>.</strong> <code>tools/slick_sim_cli.py replay [speed]</code> does the same for every loaded feed at
+once, so nobody has to connect to each control port. It can also start them at another speed. <code>status</code> reports each feed's state, and <code>watch</code> keeps
 reporting it as it changes. A feed is the target <code>pcap/&lt;venue&gt;/&lt;feed&gt;</code>, so <code>pcap/cme replay</code> starts only
 the CME ones.</p>
 <p><strong>What <code>START</code> changes.</strong> Until it arrives the publisher holds back market data on the multicast

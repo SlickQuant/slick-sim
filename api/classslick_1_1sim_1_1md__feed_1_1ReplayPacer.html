@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.2</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -100,13 +100,15 @@ $(function(){initNavTree('classslick_1_1sim_1_1md__feed_1_1ReplayPacer.html','',
 <div class="dynheader">
 Collaboration diagram for slick::sim::md_feed::ReplayPacer:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1ReplayPacer__coll__graph.svg" width="148" height="235"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1ReplayPacer__coll__graph.svg" width="156" height="302"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae5e03653a82ce2f590b70b87600420f6" id="r_ae5e03653a82ce2f590b70b87600420f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5e03653a82ce2f590b70b87600420f6">ReplayPacer</a> (double <a class="el" href="#af249e6d40011f628ae3789165b0c69df">speed</a>=1.0)</td></tr>
 <tr class="memitem:af249e6d40011f628ae3789165b0c69df" id="r_af249e6d40011f628ae3789165b0c69df"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af249e6d40011f628ae3789165b0c69df">speed</a> () const</td></tr>
+<tr class="memitem:ac16488327ed650fc77ef891f1fe792a4" id="r_ac16488327ed650fc77ef891f1fe792a4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac16488327ed650fc77ef891f1fe792a4">set_speed</a> (double <a class="el" href="#af249e6d40011f628ae3789165b0c69df">speed</a>)</td></tr>
+<tr class="memdesc:ac16488327ed650fc77ef891f1fe792a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the speed.  <br /></td></tr>
 <tr class="memitem:a24ac3f71ee86f5fd814202a51a33078a" id="r_a24ac3f71ee86f5fd814202a51a33078a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24ac3f71ee86f5fd814202a51a33078a">anchor</a> (uint64_t capture_ns, uint64_t wall_ns)</td></tr>
 <tr class="memdesc:a24ac3f71ee86f5fd814202a51a33078a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pins the capture time <span class="tt">capture_ns</span> to the wall time <span class="tt">wall_ns</span>.  <br /></td></tr>
 <tr class="memitem:a2c5a858344452f33b34b479963874453" id="r_a2c5a858344452f33b34b479963874453"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c5a858344452f33b34b479963874453">anchored</a> () const</td></tr>
@@ -116,6 +118,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad14e0059a7dc9284a4a60b9bb23b0f6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the packet may go out at wall time <span class="tt">now_ns</span>.  <br /></td></tr>
 <tr class="memitem:aec6d0350e7d5a1314e9dae0ff40afe89" id="r_aec6d0350e7d5a1314e9dae0ff40afe89"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec6d0350e7d5a1314e9dae0ff40afe89">rebase_ns</a> (uint64_t capture_ns, uint64_t now_ns) const</td></tr>
 <tr class="memdesc:aec6d0350e7d5a1314e9dae0ff40afe89"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time to stamp on a packet's events when it goes out at <span class="tt">now_ns</span>: its due time, so the replay keeps the capture's spacing, or <span class="tt">now_ns</span> when unpaced (speed 0).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:acf6499c19704676792ab47424f3cbfc6" id="r_acf6499c19704676792ab47424f3cbfc6"><td class="memItemLeft" align="right" valign="top">static constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf6499c19704676792ab47424f3cbfc6">canonical_speed</a> (double <a class="el" href="#af249e6d40011f628ae3789165b0c69df">speed</a>)</td></tr>
+<tr class="memdesc:acf6499c19704676792ab47424f3cbfc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">A bad speed becomes 0 (unpaced), and -0.0 becomes +0.0 so it prints as 0.  <br /></td></tr>
+<tr class="memitem:afc6c0529a82be77d8241f22f2b4a0369" id="r_afc6c0529a82be77d8241f22f2b4a0369"><td class="memItemLeft" align="right" valign="top">static constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc6c0529a82be77d8241f22f2b4a0369">valid_speed</a> (double <a class="el" href="#af249e6d40011f628ae3789165b0c69df">speed</a>)</td></tr>
+<tr class="memdesc:afc6c0529a82be77d8241f22f2b4a0369"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for a speed a replay can use: finite and at least 0 (0 is unpaced).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Decides when a packet captured at some time is due, on the wall clock. </p>
@@ -148,7 +157,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00496">496</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">speed()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00506">canonical_speed()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">speed()</a>.</p>
 
 </div>
 </div>
@@ -183,7 +192,7 @@ Public Member Functions</h2></td></tr>
 <p>Pins the capture time <span class="tt">capture_ns</span> to the wall time <span class="tt">wall_ns</span>. </p>
 <p>Call when the replay starts, with the first packet's time. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00502">502</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00513">513</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -210,7 +219,40 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00508">508</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00519">519</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+
+</div>
+</div>
+<a id="acf6499c19704676792ab47424f3cbfc6" name="acf6499c19704676792ab47424f3cbfc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf6499c19704676792ab47424f3cbfc6">&#9670;&#160;</a></span>canonical_speed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr double slick::sim::md_feed::ReplayPacer::canonical_speed </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>speed</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A bad speed becomes 0 (unpaced), and -0.0 becomes +0.0 so it prints as 0. </p>
+
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00506">506</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">speed()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00509">valid_speed()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00496">ReplayPacer()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00503">set_speed()</a>.</p>
 
 </div>
 </div>
@@ -239,9 +281,9 @@ Public Member Functions</h2></td></tr>
 
 <p>The wall time at which a packet captured at <span class="tt">capture_ns</span> should go out. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00511">511</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00522">522</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00519">is_due()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00526">rebase_ns()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00530">is_due()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00537">rebase_ns()</a>.</p>
 
 </div>
 </div>
@@ -274,9 +316,9 @@ Public Member Functions</h2></td></tr>
 
 <p>True when the packet may go out at wall time <span class="tt">now_ns</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00519">519</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00530">530</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00511">due_ns()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00522">due_ns()</a>.</p>
 
 </div>
 </div>
@@ -310,9 +352,41 @@ Public Member Functions</h2></td></tr>
 <p>The time to stamp on a packet's events when it goes out at <span class="tt">now_ns</span>: its due time, so the replay keeps the capture's spacing, or <span class="tt">now_ns</span> when unpaced (speed 0). </p>
 <p>Never later than <span class="tt">now_ns</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00526">526</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00537">537</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00511">due_ns()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00522">due_ns()</a>.</p>
+
+</div>
+</div>
+<a id="ac16488327ed650fc77ef891f1fe792a4" name="ac16488327ed650fc77ef891f1fe792a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac16488327ed650fc77ef891f1fe792a4">&#9670;&#160;</a></span>set_speed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void slick::sim::md_feed::ReplayPacer::set_speed </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>speed</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Changes the speed. </p>
+<p>Meant for before <a class="el" href="#a24ac3f71ee86f5fd814202a51a33078a" title="Pins the capture time capture_ns to the wall time wall_ns.">anchor()</a>: due times are measured from the anchor at the new speed, so a change mid-replay would move packets already due. A speed that isn't finite and non-negative means unpaced, as in the constructor. </p>
+
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00503">503</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00506">canonical_speed()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">speed()</a>.</p>
 
 </div>
 </div>
@@ -341,7 +415,40 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">498</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00496">ReplayPacer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00496">ReplayPacer()</a>, <a class="el" href="pcap__replay__source_8hpp_source.html#l00506">canonical_speed()</a>, <a class="el" href="pcap__replay__source_8hpp_source.html#l00503">set_speed()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00509">valid_speed()</a>.</p>
+
+</div>
+</div>
+<a id="afc6c0529a82be77d8241f22f2b4a0369" name="afc6c0529a82be77d8241f22f2b4a0369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc6c0529a82be77d8241f22f2b4a0369">&#9670;&#160;</a></span>valid_speed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool slick::sim::md_feed::ReplayPacer::valid_speed </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>speed</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True for a speed a replay can use: finite and at least 0 (0 is unpaced). </p>
+
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00509">509</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">speed()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00506">canonical_speed()</a>, and <a class="el" href="pcap__feed_8cpp_source.html#l00084">slick::sim::md_feed::PcapFeedConfig::from_json()</a>.</p>
 
 </div>
 </div>

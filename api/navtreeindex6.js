@@ -1,5 +1,11 @@
 var NAVTREEINDEX6 =
 {
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337aad801d1e2fdb686c3653e636627de7d7":[0,0,1,0,72,14],
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337ab50339a10e1de285ac99d4c3990b8693":[0,0,1,0,72,0],
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337ac5907dfe1adfab8862e5a85a0ae8a6ef":[0,0,1,0,72,16],
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337acbc98c8c29b4fd69677afc7939e2b2b4":[0,0,1,0,72,8],
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337ae32fe84f1bc0d3cfa454c5bbd2946468":[0,0,1,0,72,7],
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337aedb3c4d18c4d80ab94156b7df8669c17":[0,0,1,0,72,6],
 "namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337afeaa914d00698c44f5a10906bae54017":[0,0,1,0,72,13],
 "namespaceslick_1_1sim.html#a6527da7fbe09d382881a3bf2aa3f33e2":[0,0,1,0,106],
 "namespaceslick_1_1sim.html#a70370cf402e906a5d9300f02e7c3928d":[0,0,1,0,96],
@@ -243,11 +249,5 @@ var NAVTREEINDEX6 =
 "namespaceslick_1_1sim_1_1order__gateway.html#a21eaf560f68e2e781d35e64080dc0615a6aaac758332a8320840ac0e5f8fc28e2":[0,0,1,0,6,19,0],
 "namespaceslick_1_1sim_1_1order__gateway.html#a21eaf560f68e2e781d35e64080dc0615a96ca1ffccbabd457c1303044baa068e8":[0,0,1,0,6,19,1],
 "namespaceslick_1_1sim_1_1order__gateway.html#a21eaf560f68e2e781d35e64080dc0615a98ad0e8750ae10ad556ed7a62affb452":[0,0,1,0,6,19,3],
-"namespaceslick_1_1sim_1_1order__gateway.html#aa5b4f2e998f73c94bc327921dbd963df":[0,0,1,0,6,18],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html":[0,0,1,0,6,0],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5d":[0,0,1,0,6,0,0],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5da2f1a3e62508d88ddc31f1aa72a8334d4":[0,0,1,0,6,0,0,0],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5da7cb5f8b4a50c32d395c50b98f0ca2464":[0,0,1,0,6,0,0,1],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5dafd038fc7f319e48f3115d92bf5bdbef9":[0,0,1,0,6,0,0,2],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a2d17680cd825b3bf1a21883713423a7d":[0,0,1,0,6,0,1]
+"namespaceslick_1_1sim_1_1order__gateway.html#aa5b4f2e998f73c94bc327921dbd963df":[0,0,1,0,6,18]
 };

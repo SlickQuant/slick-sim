@@ -68,14 +68,14 @@ var NAVTREEINDEX =
 "annotated.html",
 "classslick_1_1sim_1_1engine_1_1MatchingEngine.html#ad20873d796337fd78d9268d43c9180c2aac6b236402bfb78a1345519a437326b4",
 "classslick_1_1sim_1_1md__feed_1_1CoinbaseLiveWSFeed.html#a3a36181343102d802b6d851b8447c4f7",
-"classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html#aa3781b1dfd3c939ea41e856cd0dce746",
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a190f5ee752dfc394a6806fd55d86f9dc",
-"functions_f.html",
-"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337afeaa914d00698c44f5a10906bae54017",
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a3f5338485bd169e5dcb3821f4b854e65",
-"structslick_1_1sim_1_1MDTrade.html#ae92edbf88dbfc173e46729ef04c17fdb",
-"structslick_1_1sim_1_1TradeSummary.html#ac9da722bd89aaab4f429621a547e410f",
-"structslick_1_1sim_1_1md__feed_1_1PcapPacket.html#a45f476181ab47787b3f735a8a4959f6c"
+"classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a7abd904012f7c182347c11c0429163d0",
+"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html",
+"functions_b.html",
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337aad801d1e2fdb686c3653e636627de7d7",
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html",
+"structslick_1_1sim_1_1MDTrade.html#a8bc132b1282b2ad8e6decef5aec4c514",
+"structslick_1_1sim_1_1TradeSummary.html#a9d80e37387deb9a24cc84e78296ba409",
+"structslick_1_1sim_1_1md__feed_1_1PcapLine.html#ae241c3a95cc31a69fe5a8e8799407b6b"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

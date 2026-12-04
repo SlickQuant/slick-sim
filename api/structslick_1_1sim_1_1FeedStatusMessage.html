@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.2</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -118,7 +118,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a3cae3dca0f406bc2967c85bb6682dc27" id="r_a3cae3dca0f406bc2967c85bb6682dc27"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3cae3dca0f406bc2967c85bb6682dc27">progress_permille</a></td></tr>
 <tr class="memdesc:a3cae3dca0f406bc2967c85bb6682dc27"><td class="mdescLeft">&#160;</td><td class="mdescRight">0-1000 through the window, by capture time.  <br /></td></tr>
 <tr class="memitem:a4a4dcd57d70da222a994aa10e97f4301" id="r_a4a4dcd57d70da222a994aa10e97f4301"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a4dcd57d70da222a994aa10e97f4301">speed</a></td></tr>
-<tr class="memdesc:a4a4dcd57d70da222a994aa10e97f4301"><td class="mdescLeft">&#160;</td><td class="mdescRight">The configured replay speed; 0 is unpaced.  <br /></td></tr>
+<tr class="memdesc:a4a4dcd57d70da222a994aa10e97f4301"><td class="mdescLeft">&#160;</td><td class="mdescRight">The replay speed in effect, 0 unpaced: the configured one, unless a CLI <span class="tt">replay</span> gave another.  <br /></td></tr>
 <tr class="memitem:a277cfba6ec475ecb783ba1ec9c5e19bd" id="r_a277cfba6ec475ecb783ba1ec9c5e19bd"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a277cfba6ec475ecb783ba1ec9c5e19bd">message</a> [96]</td></tr>
 <tr class="memdesc:a277cfba6ec475ecb783ba1ec9c5e19bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free text, NUL-terminated. The reason, in ERROR. Cut to fit; CLI <span class="tt">status</span> reports more of it.  <br /></td></tr>
 </table>
@@ -261,7 +261,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The configured replay speed; 0 is unpaced. </p>
+<p>The replay speed in effect, 0 unpaced: the configured one, unless a CLI <span class="tt">replay</span> gave another. </p>
 
 <p class="definition">Definition at line <a class="el" href="control__messages_8hpp_source.html#l00106">106</a> of file <a class="el" href="control__messages_8hpp_source.html">control_messages.hpp</a>.</p>
 

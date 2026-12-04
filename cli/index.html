@@ -1104,9 +1104,11 @@ a build with <code>SLICK_SIM_ENABLE_TCP_GATEWAY</code> (the default); without on
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>sim<span class="w"> </span>log-level<span class="w"> </span>debug
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>sim<span class="w"> </span>shutdown
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>replay<span class="w">     </span><span class="c1"># every loaded pcap feed; same as `pcap replay`</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>pcap/cme<span class="w"> </span>status
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>watch<span class="w">      </span><span class="c1"># status, then each change, until Ctrl+C</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w">            </span><span class="c1"># a prompt taking the same commands</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>replay<span class="w"> </span><span class="m">0</span><span class="w">   </span><span class="c1"># the same, unpaced instead of the configured speed</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>pcap/cme/CME<span class="w"> </span>replay<span class="w"> </span><span class="m">10</span><span class="w">   </span><span class="c1"># one feed, 10 times faster</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>pcap/cme<span class="w"> </span>status
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w"> </span>watch<span class="w">      </span><span class="c1"># status, then each change, until Ctrl+C</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>tools/slick_sim_cli.py<span class="w"> </span>--port<span class="w"> </span><span class="m">17400</span><span class="w">            </span><span class="c1"># a prompt taking the same commands</span>
 </code></pre></div>
 <p>Each ID goes as a request of its own. <code>replay</code>, <code>status</code> and <code>watch</code> without a target go to <code>pcap</code>. The
 exit code is 1 if any reply failed.</p>
@@ -1176,9 +1178,9 @@ once, a line per endpoint, and fails if any of them failed.</p>
 <td>Stops the simulator, as Ctrl+C does.</td>
 </tr>
 <tr>
-<td><code>replay</code></td>
+<td><code>replay [speed]</code></td>
 <td><code>pcap</code></td>
-<td>Starts each feed's replay, as a control-channel <code>START</code> does: now at <code>READY</code>, or once it gets there. A feed already replaying or finished says so and is OK. One in <code>ERROR</code> fails.</td>
+<td>Starts each feed's replay, as a control-channel <code>START</code> does: now at <code>READY</code>, or once it gets there. The optional speed replaces the feed's configured <code>speed</code> for this replay: <code>0</code> is unpaced and <code>10</code> is ten times faster than the capture. Without one, each feed uses its configured speed. A bad speed (not a number, negative, <code>nan</code>, <code>inf</code>) fails and starts nothing. A feed already replaying or finished says so, ignores the speed, and is OK. One in <code>ERROR</code> fails. A sim built before this change ignores the speed. The speed is the request's <code>arg</code>. <code>status</code> then reports the speed the replay has, or will have once it starts.</td>
 </tr>
 <tr>
 <td><code>status</code></td>
@@ -1198,7 +1200,7 @@ once, a line per endpoint, and fails if any of them failed.</p>
 <tr>
 <td><code>version</code></td>
 <td>none</td>
-<td>slick-sim's version, such as <code>0.10.2</code>. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version.</td>
+<td>slick-sim's version, such as <code>0.10.3</code>. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version.</td>
 </tr>
 </tbody>
 </table>
@@ -1273,7 +1275,7 @@ config.</p>
 <tr>
 <td><code>arg</code></td>
 <td>char[64]</td>
-<td>The ID or level, NUL-padded</td>
+<td>The ID, level or speed, NUL-padded</td>
 </tr>
 </tbody>
 </table>

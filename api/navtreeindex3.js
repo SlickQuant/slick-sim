@@ -1,5 +1,11 @@
 var NAVTREEINDEX3 =
 {
+"classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a7abd904012f7c182347c11c0429163d0":[0,0,1,0,5,0,0,2],
+"classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#a7abd904012f7c182347c11c0429163d0":[2,0,0,0,4,0,0,2],
+"classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#abef72a9d6529ff7c72b00917c56519ca":[0,0,1,0,5,0,0,4],
+"classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html#abef72a9d6529ff7c72b00917c56519ca":[2,0,0,0,4,0,0,4],
+"classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html":[0,0,1,0,3,4],
+"classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html":[2,0,0,0,2,4],
 "classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html#aa3781b1dfd3c939ea41e856cd0dce746":[0,0,1,0,3,4,0],
 "classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html#aa3781b1dfd3c939ea41e856cd0dce746":[2,0,0,0,2,4,0],
 "classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html":[0,0,1,0,3,7],
@@ -243,11 +249,5 @@ var NAVTREEINDEX3 =
 "classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html#aec7bcec7be860388520346b3af8ac953":[0,0,1,0,6,9,1],
 "classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html#aec7bcec7be860388520346b3af8ac953":[2,0,0,0,5,8,1],
 "classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html#aeeab875fce5010165fb44b91c4b55b11":[0,0,1,0,6,9,4],
-"classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html#aeeab875fce5010165fb44b91c4b55b11":[2,0,0,0,5,8,4],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html":[0,0,1,0,6,10],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html":[2,0,0,0,5,9],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a03ec5b227cca3ed4744785a8c29a4b22":[0,0,1,0,6,10,6],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a03ec5b227cca3ed4744785a8c29a4b22":[2,0,0,0,5,9,6],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a0dae9c694aff5c6057ccf057ca8218ee":[0,0,1,0,6,10,5],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a0dae9c694aff5c6057ccf057ca8218ee":[2,0,0,0,5,9,5]
+"classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html#aeeab875fce5010165fb44b91c4b55b11":[2,0,0,0,5,8,4]
 };

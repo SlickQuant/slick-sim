@@ -1,5 +1,11 @@
 var NAVTREEINDEX7 =
 {
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html":[0,0,1,0,6,0],
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5d":[0,0,1,0,6,0,0],
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5da2f1a3e62508d88ddc31f1aa72a8334d4":[0,0,1,0,6,0,0,0],
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5da7cb5f8b4a50c32d395c50b98f0ca2464":[0,0,1,0,6,0,0,1],
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5dafd038fc7f319e48f3115d92bf5bdbef9":[0,0,1,0,6,0,0,2],
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a2d17680cd825b3bf1a21883713423a7d":[0,0,1,0,6,0,1],
 "namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a3f5338485bd169e5dcb3821f4b854e65":[0,0,1,0,6,0,3],
 "namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#aa70d70cf5276df773c6287cebc8e20c3":[0,0,1,0,6,0,2],
 "namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#ad52e6c536bbdde31370c540c4853dfff":[0,0,1,0,6,0,4],
@@ -243,11 +249,5 @@ var NAVTREEINDEX7 =
 "structslick_1_1sim_1_1MDTrade.html#a060bfce8c67b4391c244944f78e819c3":[0,0,1,0,22,6],
 "structslick_1_1sim_1_1MDTrade.html#a060bfce8c67b4391c244944f78e819c3":[2,0,0,0,21,6],
 "structslick_1_1sim_1_1MDTrade.html#a7cf2e2848c976f33c9b561059044b077":[0,0,1,0,22,2],
-"structslick_1_1sim_1_1MDTrade.html#a7cf2e2848c976f33c9b561059044b077":[2,0,0,0,21,2],
-"structslick_1_1sim_1_1MDTrade.html#a8bc132b1282b2ad8e6decef5aec4c514":[0,0,1,0,22,5],
-"structslick_1_1sim_1_1MDTrade.html#a8bc132b1282b2ad8e6decef5aec4c514":[2,0,0,0,21,5],
-"structslick_1_1sim_1_1MDTrade.html#ab3b9e9f6362c264d8727751f749a9166":[0,0,1,0,22,3],
-"structslick_1_1sim_1_1MDTrade.html#ab3b9e9f6362c264d8727751f749a9166":[2,0,0,0,21,3],
-"structslick_1_1sim_1_1MDTrade.html#adeff5e1ddffe16d0d347cacabb102d62":[0,0,1,0,22,1],
-"structslick_1_1sim_1_1MDTrade.html#adeff5e1ddffe16d0d347cacabb102d62":[2,0,0,0,21,1]
+"structslick_1_1sim_1_1MDTrade.html#a7cf2e2848c976f33c9b561059044b077":[2,0,0,0,21,2]
 };
