@@ -20,6 +20,9 @@
 
 namespace slick::sim::md_feed {
 
+/// `ns` since the epoch as UTC ISO 8601, millisecond precision: "2026-11-06T13:00:00.000Z".
+[[nodiscard]] std::string format_utc_ns(uint64_t ns);
+
 /// The channel between a pcap replay and its clients, apart from the market data
 /// (multicast) and the orders (the TCP order gateway), neither of which can say that
 /// the book is still loading or ask for the replay to begin.

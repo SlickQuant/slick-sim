@@ -15,13 +15,17 @@
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
+#include <fcntl.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #endif
 #include <gtest/gtest.h>
 #include <zlib.h>
 #include <zstd.h>
 
+#include <algorithm>
 #include <atomic>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -31,6 +35,7 @@
 #include <iterator>
 #include <random>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace slick::sim::md_feed::test {
@@ -297,6 +302,76 @@ inline std::string compress(const std::string &path, const std::string &tool, si
     std::filesystem::remove(path);
     return target;
 }
+
+#ifndef _WIN32
+/// A capture served through a named pipe at `path`: its first `held` bytes straight away,
+/// the rest only after release(). A reader can then be watched partway through a file, as
+/// it would be on a day's capture that takes minutes to get through.
+class HeldCapture {
+public:
+    HeldCapture(std::string path, std::vector<uint8_t> bytes, size_t held)
+        : path_(std::move(path)), bytes_(std::move(bytes)), held_(std::min(held, bytes_.size())) {
+        EXPECT_EQ(::mkfifo(path_.c_str(), 0600), 0) << path_;
+        writer_ = std::thread([this] {
+            const int fd = ::open(path_.c_str(), O_WRONLY);   // waits for the reader
+            if (fd < 0) {
+                return;
+            }
+            write_all(fd, 0, held_);
+            while (!released_.load(std::memory_order_acquire)) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            }
+            if (!abandoned_.load(std::memory_order_acquire)) {
+                write_all(fd, held_, bytes_.size());
+            }
+            ::close(fd);
+        });
+    }
+
+    ~HeldCapture() {
+        abandoned_.store(!released_.load(std::memory_order_acquire), std::memory_order_release);
+        released_.store(true, std::memory_order_release);
+        // A writer still waiting in open() for a reader that never came: be that reader.
+        const int unblock = ::open(path_.c_str(), O_RDONLY | O_NONBLOCK);
+        writer_.join();
+        if (unblock >= 0) {
+            ::close(unblock);
+        }
+    }
+
+    HeldCapture(const HeldCapture &) = delete;
+    HeldCapture &operator=(const HeldCapture &) = delete;
+
+    /// Lets the rest of the capture through, then ends the file.
+    void release() { released_.store(true, std::memory_order_release); }
+
+private:
+    void write_all(int fd, size_t from, size_t to) {
+        while (from < to) {
+            const ssize_t n = ::write(fd, bytes_.data() + from, to - from);
+            if (n <= 0) {
+                return;   // the reader went away
+            }
+            from += static_cast<size_t>(n);
+        }
+    }
+
+    std::string path_;
+    std::vector<uint8_t> bytes_;
+    size_t held_;
+    std::atomic<bool> released_{false};
+    std::atomic<bool> abandoned_{false};
+    std::thread writer_;
+};
+
+/// The bytes of a classic pcap of `frames`, as write_pcap() would store them.
+inline std::vector<uint8_t> pcap_bytes(const std::vector<TestFrame> &frames, const std::string &scratch) {
+    write_pcap(scratch, frames);
+    auto bytes = read_file(scratch);
+    std::filesystem::remove(scratch);
+    return bytes;
+}
+#endif
 
 using slick::sim::ControlHeader;
 using slick::sim::ControlMessageType;

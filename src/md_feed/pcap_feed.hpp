@@ -125,6 +125,8 @@ private:
     void enter(FeedState next, uint64_t now_ns, std::string message = {});
     void publish_status(uint64_t now_ns);
     void feed(uint64_t now_ns);
+    /// LOADING's status message: how far the reader is toward the window's begin.
+    [[nodiscard]] std::string loading_progress() const;
 
     std::string name_;
     Venue venue_;
@@ -143,6 +145,7 @@ private:
     uint64_t current_capture_ns_ = 0;
     uint64_t event_time_ns_ = 0;
     uint64_t next_heartbeat_ns_ = 0;
+    uint64_t loading_since_ns_ = 0;   ///< Wall time of the first poll in LOADING.
 };
 
 }   // namespace slick::sim::md_feed

@@ -1,3 +1,14 @@
+# Unreleased
+
+## Changed
+
+- A pcap feed's `LOADING` status says how far the reader is toward the window's `begin`. Until the
+  first packet it says `opening the capture files`. After that it gives a percent and the capture
+  time reached (`reading up to the window's begin: 42.3%, at ...`). The window's progress stays at
+  0.0% until `begin`, and reading up to it can take minutes on a day's capture, so the feed used to
+  look stuck. The log also says how long it took. `PcapReplaySource::positioning()` reports the
+  progress.
+
 # v0.10.2 - 12-02-2026
 
 ## Added

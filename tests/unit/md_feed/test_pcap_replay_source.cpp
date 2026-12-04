@@ -155,6 +155,100 @@ TEST(PcapReplaySourceTest, FullQueueHoldsTheReaderUntilDrained) {
     EXPECT_EQ(drainToEnd(source).size(), 2000u);
 }
 
+TEST(PcapReplaySourceTest, PositioningIsZeroBeforeAnythingIsRead) {
+    TempDir dir;
+    write_pcap(dir.path() + "/a.pcap", {frame(10 * SEC, "224.0.31.1", 14310, 1)});
+    PcapReplaySource source("t", "", 5 * SEC, 100 * SEC, {{0, "224.0.31.1", 14310, {dir.path() + "/a.pcap"}}});
+    const auto at = source.positioning();   // not started
+    EXPECT_EQ(at.at_ns, 0u);
+    EXPECT_EQ(at.permille, 0u);
+}
+
+TEST(PcapReplaySourceTest, PositioningIsCompleteOncePositioned) {
+    TempDir dir;
+    std::vector<TestFrame> frames;
+    for (uint64_t i = 1; i <= 100; ++i) {
+        frames.push_back(frame(i * SEC, "224.0.31.1", 14310, uint8_t(i)));
+    }
+    write_pcap(dir.path() + "/a.pcap", frames);
+    PcapReplaySource source("t", "", 60 * SEC, 200 * SEC, {{0, "224.0.31.1", 14310, {dir.path() + "/a.pcap"}}});
+    source.start();
+    const auto got = drainToEnd(source);
+    ASSERT_TRUE(source.positioned());
+    EXPECT_EQ(got.size(), 41u);   // 60s..100s
+    const auto at = source.positioning();
+    EXPECT_EQ(at.permille, 1000u);
+    EXPECT_GE(at.at_ns, 60 * SEC);
+}
+
+TEST(PcapReplaySourceTest, PositioningIsCompleteWhenTheCaptureEndsBeforeBegin) {
+    TempDir dir;
+    write_pcap(dir.path() + "/a.pcap", {frame(10 * SEC, "224.0.31.1", 14310, 1), frame(20 * SEC, "224.0.31.1", 14310, 2)});
+    PcapReplaySource source("t", "", 50 * SEC, 100 * SEC, {{0, "224.0.31.1", 14310, {dir.path() + "/a.pcap"}}});
+    source.start();
+    EXPECT_TRUE(drainToEnd(source).empty());
+    EXPECT_EQ(source.positioning().permille, 1000u);
+    EXPECT_EQ(source.positioning().at_ns, 50 * SEC);
+}
+
+TEST(PcapReplaySourceTest, PositioningIsCompleteWhenTheCaptureStartsAfterBegin) {
+    TempDir dir;
+    write_pcap(dir.path() + "/a.pcap", {frame(80 * SEC, "224.0.31.1", 14310, 1)});
+    PcapReplaySource source("t", "", 50 * SEC, 100 * SEC, {{0, "224.0.31.1", 14310, {dir.path() + "/a.pcap"}}});
+    source.start();
+    EXPECT_EQ(drainToEnd(source).size(), 1u);
+    EXPECT_EQ(source.positioning().permille, 1000u);
+    EXPECT_EQ(source.positioning().at_ns, 80 * SEC);
+}
+
+#ifndef _WIN32
+TEST(PcapReplaySourceTest, PositioningReportsTheSlowestLinePartway) {
+    TempDir dir;
+    // 4000 frames of ~1 KB, one a second from t=1s, and begin is at 10000s. The first 2000
+    // arrive at once and the rest wait, so the reader stops partway, as it would while
+    // decompressing a large day file.
+    constexpr uint64_t FRAMES = 4000;
+    constexpr uint64_t HELD = 2000;
+    std::vector<TestFrame> frames;
+    for (uint64_t i = 1; i <= FRAMES; ++i) {
+        frames.push_back({i * SEC, "224.0.31.1", 14310, std::vector<uint8_t>(1000, uint8_t(i))});
+    }
+    const auto bytes = pcap_bytes(frames, dir.path() + "/scratch.pcap");
+    const size_t record = (bytes.size() - 24) / FRAMES;
+    // The other line is done at once: its only packet is past begin.
+    write_pcap(dir.path() + "/fast.pcap", {frame(10'500 * SEC, "224.0.32.3", 15312, 9)});
+
+    PcapReplaySource source("t", "", 10'000 * SEC, 20'000 * SEC,
+                            {{0, "224.0.31.1", 14310, {dir.path() + "/slow.pcap"}},
+                             {1, "224.0.32.3", 15312, {dir.path() + "/fast.pcap"}}});
+    // After the source, so it goes first and ends the file, should a check fail before release().
+    HeldCapture slow(dir.path() + "/slow.pcap", bytes, 24 + HELD * record);
+    source.start();
+    // The reader takes what it was given, less at most one 1 MB read still waiting to fill.
+    const uint64_t floor_ns = (HELD - (1u << 20) / record - 1) * SEC;
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (source.positioning().at_ns < floor_ns && std::chrono::steady_clock::now() < deadline) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    const auto at = source.positioning();
+    EXPECT_FALSE(source.positioned());
+    EXPECT_GE(at.at_ns, floor_ns);
+    EXPECT_LE(at.at_ns, HELD * SEC);
+    // From the first packet at 1s to begin at 10000s.
+    EXPECT_EQ(at.permille, (at.at_ns - SEC) * 1000 / (10'000 * SEC - SEC));
+    EXPECT_GT(at.permille, 0u);
+    EXPECT_LT(at.permille, 200u);
+
+    slow.release();
+    const auto got = drainToEnd(source);
+    EXPECT_TRUE(source.positioned());
+    EXPECT_TRUE(source.error().empty()) << source.error();
+    ASSERT_EQ(got.size(), 1u);   // only the fast line's packet is in the window
+    EXPECT_EQ(got[0].tag, 9);
+    EXPECT_EQ(source.positioning().permille, 1000u);
+}
+#endif
+
 TEST(PcapReplaySourceTest, StopWhileReaderIsBlockedReturns) {
     TempDir dir;
     std::vector<TestFrame> frames;

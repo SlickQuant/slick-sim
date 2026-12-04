@@ -101,6 +101,7 @@ public:
         , end_ns_(end_ns)
         , lines_(std::move(lines))
         , batches_(static_cast<uint32_t>(std::bit_ceil(std::max<size_t>(max_queued_batches, 1))))
+        , scans_(std::make_unique<Scan[]>(lines_.size()))
     {
         if (end_ns_ < begin_ns_) {
             throw std::runtime_error(std::format("replay {}: end is before begin", name_));
@@ -131,6 +132,34 @@ public:
     /// True once every line has been read up to `begin_ns` and holds a first packet (or
     /// has none), so the replay is ready to produce. Any thread.
     [[nodiscard]] bool positioned() const { return positioned_.load(std::memory_order_acquire); }
+
+    /// How far reading up to `begin_ns` has got, by the line furthest behind.
+    struct Positioning {
+        uint64_t at_ns = 0;          ///< Capture time that line has read to; 0 before it read a packet.
+        uint16_t permille = 0;       ///< From its first packet to `begin_ns`, 0-1000.
+    };
+
+    /// Progress of positioning, which decompresses everything before `begin_ns` and can take
+    /// minutes on a day's capture. Any thread.
+    [[nodiscard]] Positioning positioning() const {
+        Positioning slowest{UINT64_MAX, 1000};
+        for (size_t i = 0; i < lines_.size(); ++i) {
+            const uint64_t start = scans_[i].start_ns.load(std::memory_order_relaxed);
+            const uint64_t at = scans_[i].at_ns.load(std::memory_order_relaxed);
+            uint16_t permille = 0;
+            if (at >= begin_ns_ || (start != 0 && start >= begin_ns_)) {
+                permille = 1000;
+            } else if (start != 0 && at > start) {
+                permille = static_cast<uint16_t>((at - start) * 1000 / (begin_ns_ - start));
+            }
+            slowest.at_ns = std::min(slowest.at_ns, at);
+            slowest.permille = std::min(slowest.permille, permille);
+        }
+        if (slowest.at_ns == UINT64_MAX) {
+            slowest.at_ns = 0;   // no lines
+        }
+        return slowest;
+    }
 
     /// True when the reader has nothing more to add: the window is read out, or it failed
     /// (see error()). Packets may still be queued. Any thread.
@@ -194,6 +223,13 @@ private:
     static constexpr size_t BATCH_PACKETS = 256;
     static constexpr size_t BATCH_BYTES = 1u << 20;
 
+    /// One line's positioning progress, written by its positioning thread. A cache line each,
+    /// so the lines' threads don't contend on stores made for every packet.
+    struct alignas(64) Scan {
+        std::atomic<uint64_t> start_ns{0};   ///< First packet read.
+        std::atomic<uint64_t> at_ns{0};      ///< Latest packet read.
+    };
+
     /// One line's files, read in order, with its next packet held as `head`.
     struct Stream {
         PcapLine config;
@@ -210,6 +246,8 @@ private:
         /// After a file switch, packets up to this time were already replayed from the
         /// previous file, which overlaps this one.
         uint64_t overlap_until = 0;
+        /// Where advance() reports its reading while positioning; null after.
+        Scan *scan = nullptr;
     };
 
     /// Takes the next batch off the ring, if the reader has published one. Consumer thread.
@@ -294,6 +332,12 @@ private:
                 s.reader.reset();
                 continue;
             }
+            if (s.scan) {
+                if (s.scan->start_ns.load(std::memory_order_relaxed) == 0) {
+                    s.scan->start_ns.store(packet.ts_ns, std::memory_order_relaxed);
+                }
+                s.scan->at_ns.store(packet.ts_ns, std::memory_order_relaxed);
+            }
             if (packet.dst_addr != s.addr || packet.dst_port != s.config.port) {
                 continue;
             }
@@ -350,7 +394,12 @@ private:
                 positioning.emplace_back([&, i] {
                     try {
                         trim_files(streams[i]);
+                        streams[i].scan = &scans_[i];
                         advance(streams[i]);
+                        // Positioned, even if the line's capture ends before `begin`.
+                        scans_[i].at_ns.store(std::max(scans_[i].at_ns.load(std::memory_order_relaxed), begin_ns_),
+                                              std::memory_order_relaxed);
+                        streams[i].scan = nullptr;
                     } catch (...) {
                         failures[i] = std::current_exception();
                     }
@@ -430,6 +479,7 @@ private:
     std::atomic<bool> positioned_{false};
     std::atomic<bool> done_{false};
     std::atomic<uint64_t> read_ts_ns_{0};
+    std::unique_ptr<Scan[]> scans_;   // one per line
 
     // Consumer side.
     Batch current_;

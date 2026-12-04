@@ -17,7 +17,7 @@ IDLE → LOADING → SYNCING → READY → REPLAYING → FINISHED          (ERRO
 
 | State | What the sim is doing |
 |---|---|
-| `LOADING` | Opening the capture files and reading each one up to the window's `begin`. A `.zst` or `.gz` stream cannot be seeked, so this is decompression at roughly the speed of `zstd -d`. |
+| `LOADING` | Opening the capture files and reading each one up to the window's `begin`. A `.zst` or `.gz` stream cannot be seeked, so this is decompression at roughly the speed of `zstd -d`. A day's file starts the evening before, and a `begin` after the US open can take several minutes to reach (about 5 for CME channel 382 at 16:45 UTC). The status message shows how far the reader has got: `reading up to the window's begin: 42.3%, at <capture time>`. |
 | `SYNCING` | Feeding the venue handler at full speed, unpaced, until it reports the book built. For CME and ICE that is the first complete pass of the snapshot capture after `begin`, with the incremental packets that arrived meanwhile applied on top. No market data is published. |
 | `READY` | The book is held at the sync point. The capture is not read any further. |
 | `REPLAYING` | A client's `START` begins it. The publisher opens and sends every instrument, from the held book on, and packets are released at the capture's own pace (see [speed](#speed)). |

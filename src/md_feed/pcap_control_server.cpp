@@ -8,13 +8,13 @@
 
 namespace slick::sim::md_feed {
 
-namespace {
-
-std::string utc(uint64_t ns) {
+std::string format_utc_ns(uint64_t ns) {
     // Not the uint64_t overload: it guesses the unit from the magnitude.
     return utils::format_timestamp_iso8601(std::chrono::system_clock::time_point(
         std::chrono::duration_cast<std::chrono::system_clock::duration>(std::chrono::nanoseconds(ns))));
 }
+
+namespace {
 
 /// Appends `status` as one line: state, progress, capture time, window, speed, `message`.
 void describe(const FeedStatusMessage &status, std::string_view message, std::string &out) {
@@ -26,7 +26,8 @@ void describe(const FeedStatusMessage &status, std::string_view message, std::st
     const uint64_t end_ns = status.end_ns;
     const double speed = status.speed;
     std::format_to(std::back_inserter(out), "{} {}.{}%, capture {}, window {}..{}, speed {}", to_string(state),
-                   permille / 10, permille % 10, utc(current_ns), utc(begin_ns), utc(end_ns), speed);
+                   permille / 10, permille % 10, format_utc_ns(current_ns), format_utc_ns(begin_ns),
+                   format_utc_ns(end_ns), speed);
     if (!message.empty()) {
         out += " - ";
         out += message;

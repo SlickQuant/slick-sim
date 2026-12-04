@@ -345,6 +345,74 @@ TEST(PcapFeedTest, CaptureEndingBeforeTheBookIsBuiltIsAnError) {
     feed.stop();
 }
 
+#ifndef _WIN32
+// Reading up to `begin` can take minutes on a day's capture, and the window's progress is 0
+// all that time, so the status reports how far the reader has got.
+TEST(PcapFeedCliTest, LoadingStatusShowsHowFarTheReaderIs) {
+    TempDir dir;
+    constexpr uint64_t FRAMES = 4000;
+    constexpr uint64_t HELD = 2000;
+    std::vector<TestFrame> inc;
+    for (uint64_t i = 1; i <= FRAMES; ++i) {
+        inc.push_back({i * SEC, "224.0.31.1", 14310, std::vector<uint8_t>(1000, 1)});
+    }
+    inc.push_back({10'200 * SEC, "224.0.31.1", 14310, {2}});
+    const auto bytes = pcap_bytes(inc, dir.path() + "/scratch.pcap");
+    write_pcap(dir.path() + "/snap.pcap", {{10'100 * SEC, "224.0.32.3", 15312, {SNAPSHOT_END}}});
+    PcapFeedConfig config;
+    config.begin_ns = 10'000 * SEC;
+    config.end_ns = 20'000 * SEC;
+    config.speed = 0;
+    FakeFeed feed("fake", Venue::CME, config,
+                  {{0, "224.0.31.1", 14310, {dir.path() + "/inc.pcap"}}, {1, "224.0.32.3", 15312, {dir.path() + "/snap.pcap"}}},
+                  std::make_shared<ReplayGate>());
+    // After the feed, so it goes first and ends the file, should a check fail before release().
+    HeldCapture held(dir.path() + "/inc.pcap", bytes, 24 + HELD * ((bytes.size() - 24) / FRAMES));
+    feed.start();
+
+    auto status = [&] {
+        const auto answer = cli_call(*feed.cliEndpoint(), CliCommandType::PCAP_STATUS);
+        return answer ? answer->text : std::string();
+    };
+    // LOADING's first status, before any heartbeat, has no progress yet.
+    EXPECT_TRUE(status().starts_with("LOADING 0.0%")) << status();
+
+    // A heartbeat a second later carries it.
+    std::string text;
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (std::chrono::steady_clock::now() < deadline) {
+        feed.poll(wall_ns());
+        text = status();
+        if (text.find(" - reading up to the window's begin: ") != std::string::npos) {
+            break;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    }
+    EXPECT_EQ(feed.state(), FeedState::LOADING);
+    EXPECT_TRUE(text.starts_with("LOADING 0.0%, capture 1970-01-01T02:46:40.000Z")) << text;
+    const auto at = text.find(" - reading up to the window's begin: ");
+    ASSERT_NE(at, std::string::npos) << text;
+    // e.g. "10.3%, at 1970-01-01T00:17:12.000Z": not yet there, and on the way.
+    const std::string progress = text.substr(at + std::strlen(" - reading up to the window's begin: "));
+    EXPECT_NE(progress.find("%, at 1970-01-01T00:"), std::string::npos) << progress;
+    EXPECT_FALSE(progress.starts_with("0.0%")) << progress;
+    EXPECT_FALSE(progress.starts_with("100.0%")) << progress;
+
+    held.release();
+    const auto ready_by = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (feed.state() != FeedState::READY && std::chrono::steady_clock::now() < ready_by) {
+        feed.poll(wall_ns());
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    EXPECT_EQ(feed.state(), FeedState::READY);
+    // The progress message ends with LOADING.
+    const auto ready = status();
+    EXPECT_TRUE(ready.starts_with("READY")) << ready;
+    EXPECT_EQ(ready.find("reading up to"), std::string::npos) << ready;
+    feed.stop();
+}
+#endif
+
 TEST(PcapFeedTest, MissingFilesAreAnError) {
     TempDir dir;
     PcapFeedConfig config;

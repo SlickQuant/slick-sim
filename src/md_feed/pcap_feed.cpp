@@ -245,14 +245,30 @@ void PcapFeedBase::poll(uint64_t now_ns) {
         next_heartbeat_ns_ = now_ns + HEARTBEAT_NS;
     }
     if (now_ns >= next_heartbeat_ns_ && state_ != FeedState::READY) {
+        if (state_ == FeedState::LOADING) {
+            // The window's progress stays at 0 until it is reached, so say how close that is.
+            message_ = loading_progress();
+        }
         publish_status(now_ns);
     }
+}
+
+std::string PcapFeedBase::loading_progress() const {
+    const auto at = source_.positioning();
+    if (at.at_ns == 0) {
+        return "opening the capture files";
+    }
+    return std::format("reading up to the window's begin: {}.{}%, at {}", at.permille / 10, at.permille % 10,
+                       format_utc_ns(at.at_ns));
 }
 
 void PcapFeedBase::feed(uint64_t now_ns) {
     PcapReplaySource::Item item;
 
     if (state_ == FeedState::LOADING) {
+        if (loading_since_ns_ == 0) {
+            loading_since_ns_ = now_ns;
+        }
         if (!source_.positioned()) {
             return;
         }
@@ -260,6 +276,8 @@ void PcapFeedBase::feed(uint64_t now_ns) {
             enter(FeedState::ERROR, now_ns, error);
             return;
         }
+        LOG_INFO("pcap feed {}: read up to the window's begin in {:.1f} s", name_,
+                 static_cast<double>(now_ns - loading_since_ns_) / 1e9);
         enter(FeedState::SYNCING, now_ns);
     }
 
