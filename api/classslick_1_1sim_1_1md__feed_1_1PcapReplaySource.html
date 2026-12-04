@@ -100,13 +100,15 @@ $(function(){initNavTree('classslick_1_1sim_1_1md__feed_1_1PcapReplaySource.html
 <div class="dynheader">
 Collaboration diagram for slick::sim::md_feed::PcapReplaySource:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1PcapReplaySource__coll__graph.svg" width="179" height="391"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1md__feed_1_1PcapReplaySource__coll__graph.svg" width="179" height="414"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:Item" id="r_Item"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html">Item</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A packet at the head of the stream. <span class="tt"><a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#af00c20e94a08455086b88cc16fb2ccc7">data</a></span> is valid until <a class="el" href="#ad52c0206eeeac525e59926f676a98f0e" title="Consumes the packet peek() returned. Consumer thread.">pop()</a>.  <a href="structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Positioning" id="r_Positioning"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html">Positioning</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far reading up to <span class="tt">begin_ns</span> has got, by the line furthest behind.  <a href="structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -120,6 +122,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aacb6e46803b5b571931ed4aaef0d7e51" id="r_aacb6e46803b5b571931ed4aaef0d7e51"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aacb6e46803b5b571931ed4aaef0d7e51">stop</a> ()</td></tr>
 <tr class="memitem:a40fd18202ab46d6ca7ddd7983e96784d" id="r_a40fd18202ab46d6ca7ddd7983e96784d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40fd18202ab46d6ca7ddd7983e96784d">positioned</a> () const</td></tr>
 <tr class="memdesc:a40fd18202ab46d6ca7ddd7983e96784d"><td class="mdescLeft">&#160;</td><td class="mdescRight">True once every line has been read up to <span class="tt">begin_ns</span> and holds a first packet (or has none), so the replay is ready to produce.  <br /></td></tr>
+<tr class="memitem:a856d3a64a461408f619dd3444d322066" id="r_a856d3a64a461408f619dd3444d322066"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html">Positioning</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a856d3a64a461408f619dd3444d322066">positioning</a> () const</td></tr>
+<tr class="memdesc:a856d3a64a461408f619dd3444d322066"><td class="mdescLeft">&#160;</td><td class="mdescRight">Progress of positioning, which decompresses everything before <span class="tt">begin_ns</span> and can take minutes on a day's capture.  <br /></td></tr>
 <tr class="memitem:a2cb754f75ae350aa0379e2c75dadfe5d" id="r_a2cb754f75ae350aa0379e2c75dadfe5d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2cb754f75ae350aa0379e2c75dadfe5d">reader_done</a> () const</td></tr>
 <tr class="memdesc:a2cb754f75ae350aa0379e2c75dadfe5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the reader has nothing more to add: the window is read out, or it failed (see <a class="el" href="#a2e4b7003325e8e3e2fcae0835d649c60" title="What stopped the reader, empty when nothing did. Any thread.">error()</a>).  <br /></td></tr>
 <tr class="memitem:a5db4728a68d7cc8197e063b895117691" id="r_a5db4728a68d7cc8197e063b895117691"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5db4728a68d7cc8197e063b895117691">truncated_frames</a> () const</td></tr>
@@ -221,9 +225,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00110">110</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00111">111</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00124">stop()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00125">stop()</a>.</p>
 
 </div>
 </div>
@@ -280,7 +284,7 @@ Public Member Functions</h2></td></tr>
 
 <p>What stopped the reader, empty when nothing did. Any thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00145">145</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00174">174</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -310,7 +314,7 @@ Public Member Functions</h2></td></tr>
 <p>True when every packet has been consumed and the reader will add none. </p>
 <p>A failed reader ends the replay too: check <a class="el" href="#a2e4b7003325e8e3e2fcae0835d649c60" title="What stopped the reader, empty when nothing did. Any thread.">error()</a>. Consumer thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00175">175</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00204">204</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -367,7 +371,7 @@ Public Member Functions</h2></td></tr>
 <p>The next packet, without consuming it. </p>
 <p>False when none is ready; that is not the end of the replay, see <a class="el" href="#a9b4966a09c0431c9073f98f3d239f75d" title="True when every packet has been consumed and the reader will add none.">finished()</a>. Consumer thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00154">154</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00183">183</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00091">slick::sim::md_feed::PcapReplaySource::Item::data</a>, <a class="el" href="pcap__replay__source_8hpp_source.html#l00090">slick::sim::md_feed::PcapReplaySource::Item::line</a>, <a class="el" href="pcap__replay__source_8hpp_source.html#l00092">slick::sim::md_feed::PcapReplaySource::Item::size</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00089">slick::sim::md_feed::PcapReplaySource::Item::ts_ns</a>.</p>
 
@@ -398,7 +402,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Consumes the packet <a class="el" href="#a848fe3abb019e8ff01c5eaea096615f9" title="The next packet, without consuming it.">peek()</a> returned. Consumer thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00167">167</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00196">196</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -428,7 +432,39 @@ Public Member Functions</h2></td></tr>
 <p>True once every line has been read up to <span class="tt">begin_ns</span> and holds a first packet (or has none), so the replay is ready to produce. </p>
 <p>Any thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00133">133</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00134">134</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a856d3a64a461408f619dd3444d322066" name="a856d3a64a461408f619dd3444d322066"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a856d3a64a461408f619dd3444d322066">&#9670;&#160;</a></span>positioning()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html">Positioning</a> slick::sim::md_feed::PcapReplaySource::positioning </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Progress of positioning, which decompresses everything before <span class="tt">begin_ns</span> and can take minutes on a day's capture. </p>
+<p>Any thread. </p>
+
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00144">144</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00138">slick::sim::md_feed::PcapReplaySource::Positioning::at_ns</a>, <a class="el" href="pcap__replay__source_8hpp_source.html#l00139">slick::sim::md_feed::PcapReplaySource::Positioning::permille</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00118">start()</a>.</p>
 
 </div>
 </div>
@@ -457,7 +493,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Capture time of the last packet the reader has merged, nanoseconds. Any thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00150">150</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00179">179</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -487,7 +523,7 @@ Public Member Functions</h2></td></tr>
 <p>True when the reader has nothing more to add: the window is read out, or it failed (see <a class="el" href="#a2e4b7003325e8e3e2fcae0835d649c60" title="What stopped the reader, empty when nothing did. Any thread.">error()</a>). </p>
 <p>Packets may still be queued. Any thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00137">137</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00166">166</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -517,7 +553,9 @@ Public Member Functions</h2></td></tr>
 <p>Starts reading. </p>
 <p>Opening and positioning the files is slow (a zstd stream cannot be seeked), so it happens on the reader thread; watch <a class="el" href="#a40fd18202ab46d6ca7ddd7983e96784d" title="True once every line has been read up to begin_ns and holds a first packet (or has none),...">positioned()</a> and <a class="el" href="#a2e4b7003325e8e3e2fcae0835d649c60" title="What stopped the reader, empty when nothing did. Any thread.">error()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00117">117</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00118">118</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00144">positioning()</a>.</p>
 
 </div>
 </div>
@@ -544,9 +582,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00124">124</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00125">125</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00110">~PcapReplaySource()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00111">~PcapReplaySource()</a>.</p>
 
 </div>
 </div>
@@ -576,7 +614,7 @@ Public Member Functions</h2></td></tr>
 <p>Frames the reader skipped for being cut short or malformed (not the IGMP, ARP and other non-UDP traffic a capture always holds). </p>
 <p>A count worth reading when the replay has gaps. Any thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00142">142</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00171">171</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>

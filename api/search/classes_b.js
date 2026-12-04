@@ -12,8 +12,9 @@ var searchData=
   ['pendingresponses_9',['PendingResponses',['../classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html',1,'slick::sim::order_gateway']]],
   ['persocketdata_10',['PerSocketData',['../structslick_1_1sim_1_1md__publisher_1_1PerSocketData.html',1,'slick::sim::md_publisher::PerSocketData'],['../structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html',1,'slick::sim::order_gateway::PerSocketData']]],
   ['phantomreduction_11',['PhantomReduction',['../structslick_1_1sim_1_1exch_1_1Exchange_1_1PhantomReduction.html',1,'slick::sim::exch::Exchange']]],
-  ['postrequestdata_12',['PostRequestData',['../structslick_1_1sim_1_1order__gateway_1_1PostRequestData.html',1,'slick::sim::order_gateway']]],
-  ['prorataconfig_13',['ProRataConfig',['../structslick_1_1sim_1_1engine_1_1ProRataConfig.html',1,'slick::sim::engine']]],
-  ['proratamatchingengine_14',['ProRataMatchingEngine',['../classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html',1,'slick::sim::engine']]],
-  ['proxiedhttpresponse_15',['ProxiedHttpResponse',['../structslick_1_1sim_1_1ProxiedHttpResponse.html',1,'slick::sim']]]
+  ['positioning_12',['Positioning',['../structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html',1,'slick::sim::md_feed::PcapReplaySource']]],
+  ['postrequestdata_13',['PostRequestData',['../structslick_1_1sim_1_1order__gateway_1_1PostRequestData.html',1,'slick::sim::order_gateway']]],
+  ['prorataconfig_14',['ProRataConfig',['../structslick_1_1sim_1_1engine_1_1ProRataConfig.html',1,'slick::sim::engine']]],
+  ['proratamatchingengine_15',['ProRataMatchingEngine',['../classslick_1_1sim_1_1engine_1_1ProRataMatchingEngine.html',1,'slick::sim::engine']]],
+  ['proxiedhttpresponse_16',['ProxiedHttpResponse',['../structslick_1_1sim_1_1ProxiedHttpResponse.html',1,'slick::sim']]]
 ];

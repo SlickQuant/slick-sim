@@ -30,9 +30,10 @@ var searchData=
   ['arg_5fview_27',['arg_view',['../structslick_1_1sim_1_1cli_1_1Command.html#afe1dd0da91f79cdf5d571dfa34320382',1,'slick::sim::cli::Command']]],
   ['assign_28',['assign',['../classslick_1_1sim_1_1order__gateway_1_1ClOrdIdIndex.html#ab676fb92824bad7e2b362c76932a3edd',1,'slick::sim::order_gateway::ClOrdIdIndex::assign()'],['../classslick_1_1sim_1_1utils_1_1fixed__string.html#aa23a3cbc85ff3ba492b356586d6a3c9f',1,'slick::sim::utils::fixed_string::assign()']]],
   ['assignmatching_29',['assignMatching',['../classslick_1_1sim_1_1exch_1_1Exchange.html#aaae4f194dab763323154df94c203013a',1,'slick::sim::exch::Exchange']]],
-  ['at_5fthe_5fopening_30',['AT_THE_OPENING',['../namespaceslick_1_1sim.html#a9abd8ed6a1eecc7e9662db5ee26a5b55ad117e6770a732d85d40bba12caa3f173',1,'slick::sim']]],
-  ['authenticate_31',['authenticate',['../classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html#a1e13c3c083cb058fd0535e4c207d5f51',1,'slick::sim::order_gateway::CoinbaseRestOrderGateway']]],
-  ['authenticated_32',['authenticated',['../structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html#a84bc07bfdee736a7cd1f5c914f97e1d6',1,'slick::sim::order_gateway::PerSocketData']]],
-  ['avg_5ffill_5fprice_33',['avg_fill_price',['../structslick_1_1sim_1_1OrderResponse.html#a7c2a7af521027d3e0b09905018b68c90',1,'slick::sim::OrderResponse::avg_fill_price'],['../structslick_1_1sim_1_1Order.html#a04a6d3346a3726ddcef66d24cb019eef',1,'slick::sim::Order::avg_fill_price']]],
-  ['avg_5ffill_5fprice_5fdouble_34',['avg_fill_price_double',['../structslick_1_1sim_1_1Order.html#a8c8269f0f4a6ce78371591ba1f733f9a',1,'slick::sim::Order']]]
+  ['at_5fns_30',['at_ns',['../structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html#ab28c503f630d72733bd7e78837d38052',1,'slick::sim::md_feed::PcapReplaySource::Positioning']]],
+  ['at_5fthe_5fopening_31',['AT_THE_OPENING',['../namespaceslick_1_1sim.html#a9abd8ed6a1eecc7e9662db5ee26a5b55ad117e6770a732d85d40bba12caa3f173',1,'slick::sim']]],
+  ['authenticate_32',['authenticate',['../classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html#a1e13c3c083cb058fd0535e4c207d5f51',1,'slick::sim::order_gateway::CoinbaseRestOrderGateway']]],
+  ['authenticated_33',['authenticated',['../structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html#a84bc07bfdee736a7cd1f5c914f97e1d6',1,'slick::sim::order_gateway::PerSocketData']]],
+  ['avg_5ffill_5fprice_34',['avg_fill_price',['../structslick_1_1sim_1_1OrderResponse.html#a7c2a7af521027d3e0b09905018b68c90',1,'slick::sim::OrderResponse::avg_fill_price'],['../structslick_1_1sim_1_1Order.html#a04a6d3346a3726ddcef66d24cb019eef',1,'slick::sim::Order::avg_fill_price']]],
+  ['avg_5ffill_5fprice_5fdouble_35',['avg_fill_price_double',['../structslick_1_1sim_1_1Order.html#a8c8269f0f4a6ce78371591ba1f733f9a',1,'slick::sim::Order']]]
 ];

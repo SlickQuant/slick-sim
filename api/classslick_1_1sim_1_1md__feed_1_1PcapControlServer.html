@@ -143,7 +143,7 @@ Static Public Attributes</h2></td></tr>
 <p>Threads: the server thread owns the sockets and parses what arrives; the exchange thread calls <a class="el" href="#a22a3968147a291ac8fb0c5f444e6a8f0" title="Sends status to every client now connected, and to each one that connects before the next.">publish_status()</a> and <a class="el" href="#a774e56a2687b8cd4264cd16cc5f2a910" title="True once, after a client has sent START. Exchange thread.">take_start()</a>. Status goes through a lock-free slick::queue, which overwrites the oldest entry if the server thread falls QUEUE_SLOTS behind; START is an atomic flag.</p>
 <p><a class="el" href="#a222051fc83eab9e80f7c4f864efee623">stop()</a> must run before destruction, as with TcpOrderGateway; the destructor does it. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00043">43</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00046">46</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afb785e07889273e19ed8590379754491" name="afb785e07889273e19ed8590379754491"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afb785e07889273e19ed8590379754491">&#9670;&#160;</a></span>PcapControlServer()</h2>
@@ -171,7 +171,7 @@ Static Public Attributes</h2></td></tr>
 
 <p><span class="tt">cli_name</span> is the CLI endpoint's (<a class="el" href="namespaceslick_1_1sim_1_1cli.html#a64f3e60424402492ad87b925c3c5e92b" title="pcap/&lt;venue&gt;/&lt;feed&gt;.">cli::pcap_feed_path</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00038">38</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00039">39</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -190,9 +190,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00046">46</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00047">47</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00059">stop()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00060">stop()</a>.</p>
 
 </div>
 </div>
@@ -222,7 +222,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The feed's CLI endpoint, served on the server thread while it runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00071">71</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00074">74</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
 </div>
 </div>
@@ -251,7 +251,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The bound port; with a configured port of 0, the one the OS assigned. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00056">56</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00059">59</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
 </div>
 </div>
@@ -274,7 +274,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00073">73</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00074">74</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -302,7 +302,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00090">90</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00091">91</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00088">slick::sim::ControlHeader::length</a>, <a class="el" href="control__messages_8hpp_source.html#l00039">slick::sim::START</a>, and <a class="el" href="control__messages_8hpp_source.html#l00089">slick::sim::ControlHeader::type</a>.</p>
 
@@ -323,7 +323,7 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00084">84</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00085">85</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -342,9 +342,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00104">104</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00105">105</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__control__server_8hpp_source.html#l00075">serve_unstarted()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__control__server_8hpp_source.html#l00078">serve_unstarted()</a>.</p>
 
 </div>
 </div>
@@ -370,7 +370,7 @@ Static Public Attributes</h2></td></tr>
 <p>Sends <span class="tt">status</span> to every client now connected, and to each one that connects before the next. </p>
 <p><span class="tt">message</span> is its message before it was cut to fit, for the CLI. The exchange thread (one producer at a time). </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00063">63</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00064">64</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="cli__endpoint_8hpp_source.html#l00045">slick::sim::cli::cut_text()</a>.</p>
 
@@ -402,9 +402,9 @@ Static Public Attributes</h2></td></tr>
 <p>After <a class="el" href="#aed94f6058dba39b42d09ba30b47f8a78" title="False when the port could not be bound.">start()</a> failed, so no server thread exists: serves the CLI from the calling thread, which then owns the server thread's state. </p>
 <p>Each command sees the ERROR. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00075">75</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00078">78</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00104">onPoll()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__control__server_8cpp_source.html#l00105">onPoll()</a>.</p>
 
 </div>
 </div>
@@ -425,7 +425,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>False when the port could not be bound. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00050">50</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00051">51</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
 </div>
 </div>
@@ -444,9 +444,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00059">59</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8cpp_source.html#l00060">60</a> of file <a class="el" href="pcap__control__server_8cpp_source.html">pcap_control_server.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__control__server_8cpp_source.html#l00046">~PcapControlServer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__control__server_8cpp_source.html#l00047">~PcapControlServer()</a>.</p>
 
 </div>
 </div>
@@ -475,7 +475,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>True once, after a client has sent START. <a class="el" href="main_8cpp.html#ac60f8b1361d1ed0c465d2ea9bcbfaee8">Exchange</a> thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00068">68</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00071">71</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
 </div>
 </div>
@@ -503,7 +503,7 @@ Static Public Attributes</h2></td></tr>
 <p>How much of a status's message the CLI reports. </p>
 <p><span class="tt">FEED_STATUS</span> keeps its own field's size, since a longer one would break clients that read the message's length. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00060">60</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__control__server_8hpp_source.html#l00063">63</a> of file <a class="el" href="pcap__control__server_8hpp_source.html">pcap_control_server.hpp</a>.</p>
 
 </div>
 </div>

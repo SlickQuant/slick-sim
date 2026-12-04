@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html#aa3781b1dfd3c939ea41e856cd0dce746":[0,0,1,0,3,4,0],
+"classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html#aa3781b1dfd3c939ea41e856cd0dce746":[2,0,0,0,2,4,0],
 "classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html":[0,0,1,0,3,7],
 "classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html":[2,0,0,0,2,7],
 "classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html#a66fa7d38ec86d781811843672334a3a4":[0,0,1,0,3,7,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a03ec5b227cca3ed4744785a8c29a4b22":[0,0,1,0,6,10,6],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a03ec5b227cca3ed4744785a8c29a4b22":[2,0,0,0,5,9,6],
 "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a0dae9c694aff5c6057ccf057ca8218ee":[0,0,1,0,6,10,5],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a0dae9c694aff5c6057ccf057ca8218ee":[2,0,0,0,5,9,5],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a190f5ee752dfc394a6806fd55d86f9dc":[0,0,1,0,6,10,10],
-"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a190f5ee752dfc394a6806fd55d86f9dc":[2,0,0,0,5,9,10]
+"classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html#a0dae9c694aff5c6057ccf057ca8218ee":[2,0,0,0,5,9,5]
 };

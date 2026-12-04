@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337afeaa914d00698c44f5a10906bae54017":[0,0,1,0,72,13],
+"namespaceslick_1_1sim.html#a6527da7fbe09d382881a3bf2aa3f33e2":[0,0,1,0,106],
 "namespaceslick_1_1sim.html#a70370cf402e906a5d9300f02e7c3928d":[0,0,1,0,96],
 "namespaceslick_1_1sim.html#a717184089344e751ad4083c9d6e50226":[0,0,1,0,105],
 "namespaceslick_1_1sim.html#a77a6fca48956c6f98d257c78f08f1685":[0,0,1,0,68],
@@ -209,11 +211,12 @@ var NAVTREEINDEX6 =
 "namespaceslick_1_1sim_1_1exch.html#af6586e65bfe0c86ac2a6044964e23e41":[0,0,1,0,2,19],
 "namespaceslick_1_1sim_1_1exch.html#aff84285ecec7ac954205acdb19ee392e":[0,0,1,0,2,24],
 "namespaceslick_1_1sim_1_1md__feed.html":[0,0,1,0,5],
-"namespaceslick_1_1sim_1_1md__feed.html#a42f270bfc451673b42b0f9e4eb7b917d":[0,0,1,0,5,21],
-"namespaceslick_1_1sim_1_1md__feed.html#a4f5d0e5a179ad2ccec3694f0ef096e87":[0,0,1,0,5,20],
-"namespaceslick_1_1sim_1_1md__feed.html#a93bb67d0b819ae74cf3ea71e9f06f50d":[0,0,1,0,5,18],
-"namespaceslick_1_1sim_1_1md__feed.html#ac538a92d03dda68601edf3bf055e4b77":[0,0,1,0,5,22],
-"namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d":[0,0,1,0,5,19],
+"namespaceslick_1_1sim_1_1md__feed.html#a3baf198da313f3facff5e7b8d80cc507":[0,0,1,0,5,18],
+"namespaceslick_1_1sim_1_1md__feed.html#a42f270bfc451673b42b0f9e4eb7b917d":[0,0,1,0,5,22],
+"namespaceslick_1_1sim_1_1md__feed.html#a4f5d0e5a179ad2ccec3694f0ef096e87":[0,0,1,0,5,21],
+"namespaceslick_1_1sim_1_1md__feed.html#a93bb67d0b819ae74cf3ea71e9f06f50d":[0,0,1,0,5,19],
+"namespaceslick_1_1sim_1_1md__feed.html#ac538a92d03dda68601edf3bf055e4b77":[0,0,1,0,5,23],
+"namespaceslick_1_1sim_1_1md__feed.html#acd933d2c94703a30d78b87d656962a7d":[0,0,1,0,5,20],
 "namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1":[0,0,1,0,5,17],
 "namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1ab78ade359b909dfbcece479f0ca495b8":[0,0,1,0,5,17,1],
 "namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1af35d25277cc50c27cf7b5d69181dd381":[0,0,1,0,5,17,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX6 =
 "namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5da2f1a3e62508d88ddc31f1aa72a8334d4":[0,0,1,0,6,0,0,0],
 "namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5da7cb5f8b4a50c32d395c50b98f0ca2464":[0,0,1,0,6,0,0,1],
 "namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a23ddf7923a4f0fc87b3a8b2923131d5dafd038fc7f319e48f3115d92bf5bdbef9":[0,0,1,0,6,0,0,2],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a2d17680cd825b3bf1a21883713423a7d":[0,0,1,0,6,0,1],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a3f5338485bd169e5dcb3821f4b854e65":[0,0,1,0,6,0,3],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#aa70d70cf5276df773c6287cebc8e20c3":[0,0,1,0,6,0,2],
-"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#ad52e6c536bbdde31370c540c4853dfff":[0,0,1,0,6,0,4]
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a2d17680cd825b3bf1a21883713423a7d":[0,0,1,0,6,0,1]
 };

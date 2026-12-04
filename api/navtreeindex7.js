@@ -1,5 +1,8 @@
 var NAVTREEINDEX7 =
 {
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#a3f5338485bd169e5dcb3821f4b854e65":[0,0,1,0,6,0,3],
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#aa70d70cf5276df773c6287cebc8e20c3":[0,0,1,0,6,0,2],
+"namespaceslick_1_1sim_1_1order__gateway_1_1coinbase.html#ad52e6c536bbdde31370c540c4853dfff":[0,0,1,0,6,0,4],
 "namespaceslick_1_1sim_1_1utils.html":[0,0,1,0,7],
 "namespaceslick_1_1sim_1_1utils.html#a08df62ee1b9aa57cabe4abef53023a0f":[0,0,1,0,7,20],
 "namespaceslick_1_1sim_1_1utils.html#a10cc090c71d83ee646f96b7cc34fe164":[0,0,1,0,7,12],
@@ -246,8 +249,5 @@ var NAVTREEINDEX7 =
 "structslick_1_1sim_1_1MDTrade.html#ab3b9e9f6362c264d8727751f749a9166":[0,0,1,0,22,3],
 "structslick_1_1sim_1_1MDTrade.html#ab3b9e9f6362c264d8727751f749a9166":[2,0,0,0,21,3],
 "structslick_1_1sim_1_1MDTrade.html#adeff5e1ddffe16d0d347cacabb102d62":[0,0,1,0,22,1],
-"structslick_1_1sim_1_1MDTrade.html#adeff5e1ddffe16d0d347cacabb102d62":[2,0,0,0,21,1],
-"structslick_1_1sim_1_1MDTrade.html#ae92edbf88dbfc173e46729ef04c17fdb":[0,0,1,0,22,0],
-"structslick_1_1sim_1_1MDTrade.html#ae92edbf88dbfc173e46729ef04c17fdb":[2,0,0,0,21,0],
-"structslick_1_1sim_1_1MDTrade.html#af6e5f158cf9b944bd3cf7663d3200814":[0,0,1,0,22,4]
+"structslick_1_1sim_1_1MDTrade.html#adeff5e1ddffe16d0d347cacabb102d62":[2,0,0,0,21,1]
 };

@@ -1105,7 +1105,7 @@ replays every instrument the captures hold.</p>
 <tbody>
 <tr>
 <td><code>LOADING</code></td>
-<td>Opening the capture files and reading each one up to the window's <code>begin</code>. A <code>.zst</code> or <code>.gz</code> stream cannot be seeked, so this is decompression at roughly the speed of <code>zstd -d</code>.</td>
+<td>Opening the capture files and reading each one up to the window's <code>begin</code>. A <code>.zst</code> or <code>.gz</code> stream cannot be seeked, so this is decompression at roughly the speed of <code>zstd -d</code>. A day's file starts the evening before, and a <code>begin</code> after the US open can take several minutes to reach (about 5 for CME channel 382 at 16:45 UTC). The status message shows how far the reader has got: <code>reading up to the window's begin: 42.3%, at &lt;capture time&gt;</code>.</td>
 </tr>
 <tr>
 <td><code>SYNCING</code></td>

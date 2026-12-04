@@ -61,10 +61,11 @@ var searchData=
   ['format_58',['format',['../structstd_1_1formatter_3_01slick_1_1sim_1_1utils_1_1fixed__string_3_01N_01_4_00_01CharT_01_4.html#acc2a7f9b65971761ded26381b932849c',1,'std::formatter&lt; slick::sim::utils::fixed_string&lt; N &gt;, CharT &gt;']]],
   ['format_5fheatbeat_5ftimestamp_59',['format_heatbeat_timestamp',['../namespaceslick_1_1sim_1_1utils.html#a9ac3e6fb1a7e4af2a1f51a467983d28d',1,'slick::sim::utils']]],
   ['format_5ftimestamp_5fiso8601_60',['format_timestamp_iso8601',['../namespaceslick_1_1sim_1_1utils.html#ae347d68578e19574b640f4e42d8fe3ab',1,'slick::sim::utils::format_timestamp_iso8601(const std::chrono::system_clock::time_point &amp;tp, int num_sebsecond_digits=3)'],['../namespaceslick_1_1sim_1_1utils.html#a400f25a88a2756eacfe57dd456cb19fe',1,'slick::sim::utils::format_timestamp_iso8601(uint64_t timestamp, int num_subsecond_digits=3)'],['../namespaceslick_1_1sim_1_1utils.html#a675fb87fa2e17d16112aa99cb8c1ad72',1,'slick::sim::utils::format_timestamp_iso8601(int num_sebsecond_digits=3)']]],
-  ['formatter_3c_20slick_3a_3asim_3a_3autils_3a_3afixed_5fstring_3c_20n_20_3e_2c_20chart_20_3e_61',['formatter&lt; slick::sim::utils::fixed_string&lt; N &gt;, CharT &gt;',['../structstd_1_1formatter_3_01slick_1_1sim_1_1utils_1_1fixed__string_3_01N_01_4_00_01CharT_01_4.html',1,'std']]],
-  ['freeorder_62',['freeOrder',['../classslick_1_1sim_1_1OrderBook.html#ad542fa67e3d4aae13c44d1565f8f28fd',1,'slick::sim::OrderBook']]],
-  ['from_5fdecimal9_63',['from_decimal9',['../namespaceslick_1_1sim_1_1utils.html#ad275007b902c6a17aa1ca4d53f7c6a42',1,'slick::sim::utils']]],
-  ['from_5fjson_64',['from_json',['../structslick_1_1sim_1_1engine_1_1MatchingConfig.html#aa222328d6bbde439725b855ef3b45aa7',1,'slick::sim::engine::MatchingConfig::from_json()'],['../structslick_1_1sim_1_1md__feed_1_1PcapFeedConfig.html#a8acc828fdcf795702a869bae29c28e2c',1,'slick::sim::md_feed::PcapFeedConfig::from_json()']]],
-  ['front_65',['front',['../classslick_1_1sim_1_1utils_1_1RingBuffer.html#ad5e1ac66e378ec3608e029d1f7254ac9',1,'slick::sim::utils::RingBuffer']]],
-  ['future_66',['FUTURE',['../namespaceslick_1_1sim.html#a2824308414d59748ad7da1d51511026bafa4cec41dc4b368db740c5cb2300b7a3',1,'slick::sim']]]
+  ['format_5futc_5fns_61',['format_utc_ns',['../namespaceslick_1_1sim_1_1md__feed.html#a3baf198da313f3facff5e7b8d80cc507',1,'slick::sim::md_feed']]],
+  ['formatter_3c_20slick_3a_3asim_3a_3autils_3a_3afixed_5fstring_3c_20n_20_3e_2c_20chart_20_3e_62',['formatter&lt; slick::sim::utils::fixed_string&lt; N &gt;, CharT &gt;',['../structstd_1_1formatter_3_01slick_1_1sim_1_1utils_1_1fixed__string_3_01N_01_4_00_01CharT_01_4.html',1,'std']]],
+  ['freeorder_63',['freeOrder',['../classslick_1_1sim_1_1OrderBook.html#ad542fa67e3d4aae13c44d1565f8f28fd',1,'slick::sim::OrderBook']]],
+  ['from_5fdecimal9_64',['from_decimal9',['../namespaceslick_1_1sim_1_1utils.html#ad275007b902c6a17aa1ca4d53f7c6a42',1,'slick::sim::utils']]],
+  ['from_5fjson_65',['from_json',['../structslick_1_1sim_1_1engine_1_1MatchingConfig.html#aa222328d6bbde439725b855ef3b45aa7',1,'slick::sim::engine::MatchingConfig::from_json()'],['../structslick_1_1sim_1_1md__feed_1_1PcapFeedConfig.html#a8acc828fdcf795702a869bae29c28e2c',1,'slick::sim::md_feed::PcapFeedConfig::from_json()']]],
+  ['front_66',['front',['../classslick_1_1sim_1_1utils_1_1RingBuffer.html#ad5e1ac66e378ec3608e029d1f7254ac9',1,'slick::sim::utils::RingBuffer']]],
+  ['future_67',['FUTURE',['../namespaceslick_1_1sim.html#a2824308414d59748ad7da1d51511026bafa4cec41dc4b368db740c5cb2300b7a3',1,'slick::sim']]]
 ];

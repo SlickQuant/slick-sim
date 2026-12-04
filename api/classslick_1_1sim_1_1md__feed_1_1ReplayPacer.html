@@ -121,7 +121,7 @@ Public Member Functions</h2></td></tr>
 <div class="textblock"><p>Decides when a packet captured at some time is due, on the wall clock. </p>
 <p>Speed 1 releases a packet once as much wall time has passed since the anchor as separated it from the anchor packet in the capture; speed N releases it N times sooner; speed 0 never waits. Not thread-safe. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00444">444</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00494">494</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ae5e03653a82ce2f590b70b87600420f6" name="ae5e03653a82ce2f590b70b87600420f6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae5e03653a82ce2f590b70b87600420f6">&#9670;&#160;</a></span>ReplayPacer()</h2>
@@ -146,9 +146,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00446">446</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00496">496</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00448">speed()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">speed()</a>.</p>
 
 </div>
 </div>
@@ -183,7 +183,7 @@ Public Member Functions</h2></td></tr>
 <p>Pins the capture time <span class="tt">capture_ns</span> to the wall time <span class="tt">wall_ns</span>. </p>
 <p>Call when the replay starts, with the first packet's time. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00452">452</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00502">502</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -210,7 +210,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00458">458</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00508">508</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
 </div>
 </div>
@@ -239,9 +239,9 @@ Public Member Functions</h2></td></tr>
 
 <p>The wall time at which a packet captured at <span class="tt">capture_ns</span> should go out. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00461">461</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00511">511</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00469">is_due()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00476">rebase_ns()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00519">is_due()</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00526">rebase_ns()</a>.</p>
 
 </div>
 </div>
@@ -274,9 +274,9 @@ Public Member Functions</h2></td></tr>
 
 <p>True when the packet may go out at wall time <span class="tt">now_ns</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00469">469</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00519">519</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00461">due_ns()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00511">due_ns()</a>.</p>
 
 </div>
 </div>
@@ -310,9 +310,9 @@ Public Member Functions</h2></td></tr>
 <p>The time to stamp on a packet's events when it goes out at <span class="tt">now_ns</span>: its due time, so the replay keeps the capture's spacing, or <span class="tt">now_ns</span> when unpaced (speed 0). </p>
 <p>Never later than <span class="tt">now_ns</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00476">476</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00526">526</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00461">due_ns()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__replay__source_8hpp_source.html#l00511">due_ns()</a>.</p>
 
 </div>
 </div>
@@ -339,9 +339,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00448">448</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__replay__source_8hpp_source.html#l00498">498</a> of file <a class="el" href="pcap__replay__source_8hpp_source.html">pcap_replay_source.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00446">ReplayPacer()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__replay__source_8hpp_source.html#l00496">ReplayPacer()</a>.</p>
 
 </div>
 </div>

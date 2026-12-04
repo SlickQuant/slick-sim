@@ -106,6 +106,7 @@ var hierarchy =
     [ "slick::sim::md_publisher::PerSocketData", "structslick_1_1sim_1_1md__publisher_1_1PerSocketData.html", null ],
     [ "slick::sim::order_gateway::PerSocketData", "structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html", null ],
     [ "slick::sim::exch::Exchange::PhantomReduction", "structslick_1_1sim_1_1exch_1_1Exchange_1_1PhantomReduction.html", null ],
+    [ "slick::sim::md_feed::PcapReplaySource::Positioning", "structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html", null ],
     [ "slick::sim::order_gateway::PostRequestData", "structslick_1_1sim_1_1order__gateway_1_1PostRequestData.html", null ],
     [ "slick::sim::engine::ProRataConfig", "structslick_1_1sim_1_1engine_1_1ProRataConfig.html", null ],
     [ "slick::sim::ProxiedHttpResponse", "structslick_1_1sim_1_1ProxiedHttpResponse.html", null ],
