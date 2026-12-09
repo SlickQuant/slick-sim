@@ -18,6 +18,7 @@ var types_8hpp =
       [ "slick::sim::COINBASE", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a57b6f0001946a1f2d9e066997dd40857", null ],
       [ "slick::sim::HYPERLIQUID", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a21471b47e6a3b5d0f3a3c0db6f4031ae", null ],
       [ "slick::sim::STOCK", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a1ae15bfe46e04cf8f7283caacffce17f", null ],
+      [ "slick::sim::ALPACA", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a1ef7d8978bc875e63b18dcc067927891", null ],
       [ "slick::sim::__COUNT__", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a8a593195a5b868135def50740adfd9c1", null ]
     ] ],
     [ "slick::sim::detail::iequals", "namespaceslick_1_1sim_1_1detail.html#a484703f311b6f7b35aa3dc63941a14ca", null ],

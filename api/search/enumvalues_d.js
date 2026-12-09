@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['new_0',['NEW',['../namespaceslick_1_1sim.html#a163da124bf5e81e7750cb5974658c086a24d459a81449d7210c8f9a86c2913034',1,'slick::sim::NEW'],['../namespaceslick_1_1sim.html#a7acd497cb034f1f328fb2f541eb6e4b8a24d459a81449d7210c8f9a86c2913034',1,'slick::sim::NEW']]],
+  ['new_0',['NEW',['../namespaceslick_1_1sim.html#a163da124bf5e81e7750cb5974658c086a24d459a81449d7210c8f9a86c2913034',1,'slick::sim::NEW'],['../namespaceslick_1_1sim.html#a7acd497cb034f1f328fb2f541eb6e4b8a24d459a81449d7210c8f9a86c2913034',1,'slick::sim::NEW'],['../namespaceslick_1_1sim_1_1alpaca.html#ae9e8515a71adaec20b725a6dc6fe59f1a24d459a81449d7210c8f9a86c2913034',1,'slick::sim::alpaca::NEW']]],
   ['new_5forder_5frequest_1',['NEW_ORDER_REQUEST',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7a6b5132fa6bd3ac6caba7783d214dbaa6',1,'slick::sim']]],
   ['new_5forder_5fsingle_2',['NEW_ORDER_SINGLE',['../namespaceslick_1_1sim.html#a77a6fca48956c6f98d257c78f08f1685a4267df522115e504279015e5c53247e9',1,'slick::sim']]],
   ['news_3',['NEWS',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7aff4e2dc4962dc25a1512353299992c8d',1,'slick::sim']]],

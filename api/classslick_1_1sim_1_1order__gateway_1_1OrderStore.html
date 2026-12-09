@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -100,13 +100,15 @@ $(function(){initNavTree('classslick_1_1sim_1_1order__gateway_1_1OrderStore.html
 <div class="dynheader">
 Collaboration diagram for slick::sim::order_gateway::OrderStore:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1order__gateway_1_1OrderStore__coll__graph.svg" width="188" height="235"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1order__gateway_1_1OrderStore__coll__graph.svg" width="188" height="302"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a57c18a50f4bfbb118972fd15188a42e8" id="r_a57c18a50f4bfbb118972fd15188a42e8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57c18a50f4bfbb118972fd15188a42e8">OrderStore</a> ()=default</td></tr>
 <tr class="memdesc:a57c18a50f4bfbb118972fd15188a42e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projection only.  <br /></td></tr>
+<tr class="memitem:a334c3e1f3ec526a217174b54c7ac6bc8" id="r_a334c3e1f3ec526a217174b54c7ac6bc8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a334c3e1f3ec526a217174b54c7ac6bc8">OrderStore</a> (const OrderStore &amp;)=delete</td></tr>
+<tr class="memitem:a313bd1f276c86349ff771295ae1c8c47" id="r_a313bd1f276c86349ff771295ae1c8c47"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a57c18a50f4bfbb118972fd15188a42e8">OrderStore</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a313bd1f276c86349ff771295ae1c8c47">operator=</a> (const <a class="el" href="#a57c18a50f4bfbb118972fd15188a42e8">OrderStore</a> &amp;)=delete</td></tr>
 <tr class="memitem:ae345b4666ed5223d0fba464997fe57ff" id="r_ae345b4666ed5223d0fba464997fe57ff"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae345b4666ed5223d0fba464997fe57ff">OrderStore</a> (slick::queue&lt; <a class="el" href="structslick_1_1sim_1_1OrderResponse.html">OrderResponse</a> &gt; &amp;response_queue)</td></tr>
 <tr class="memdesc:ae345b4666ed5223d0fba464997fe57ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Self-draining, with its own cursor.  <br /></td></tr>
 <tr class="memitem:a27d054d00bcd44dda82e802559db0854" id="r_a27d054d00bcd44dda82e802559db0854"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27d054d00bcd44dda82e802559db0854">drain</a> (int max_batch=4096)</td></tr>
@@ -115,18 +117,20 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab078955ae66ada52fde777f4b948f190"><td class="mdescLeft">&#160;</td><td class="mdescRight">The orders belonging to one user, most recently created first.  <br /></td></tr>
 <tr class="memitem:a803d82b085845fdd49d7792ff16fd73f" id="r_a803d82b085845fdd49d7792ff16fd73f"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structslick_1_1sim_1_1Order.html">Order</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a803d82b085845fdd49d7792ff16fd73f">find</a> (std::string_view order_id) const</td></tr>
 <tr class="memitem:a51dfd3be459977054b1a5b0a80c675d9" id="r_a51dfd3be459977054b1a5b0a80c675d9"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51dfd3be459977054b1a5b0a80c675d9">size</a> () const noexcept</td></tr>
-<tr class="memitem:aa567107b9266478212f70c4608f15c78" id="r_aa567107b9266478212f70c4608f15c78"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa567107b9266478212f70c4608f15c78">apply</a> (const <a class="el" href="structslick_1_1sim_1_1OrderResponse.html">OrderResponse</a> &amp;response)</td></tr>
-<tr class="memdesc:aa567107b9266478212f70c4608f15c78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Folds one execution report into the order it describes, creating it on first sight.  <br /></td></tr>
+<tr class="memitem:a0c34518c56df29f4fb80f1255809fd4b" id="r_a0c34518c56df29f4fb80f1255809fd4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c34518c56df29f4fb80f1255809fd4b">set_client_order_id</a> (std::string_view order_id, std::string_view client_order_id)</td></tr>
+<tr class="memdesc:a0c34518c56df29f4fb80f1255809fd4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lists an order under <span class="tt">client_order_id</span> instead of the one its reports carry, for a gateway that keeps client ids out of the engine.  <br /></td></tr>
+<tr class="memitem:a32b3679ee550335b7f01f54136758a12" id="r_a32b3679ee550335b7f01f54136758a12"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structslick_1_1sim_1_1Order.html">Order</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32b3679ee550335b7f01f54136758a12">apply</a> (const <a class="el" href="structslick_1_1sim_1_1OrderResponse.html">OrderResponse</a> &amp;response)</td></tr>
+<tr class="memdesc:a32b3679ee550335b7f01f54136758a12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Folds one execution report into the order it describes, creating it on first sight, and returns that order, or nullptr when the report changed none.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Tracks the orders reported to one gateway. </p>
 <p><a class="el" href="structslick_1_1sim_1_1Order.html">Order</a> books belong to the exchange thread, so reading them from a gateway's event loop would race. Replaying <a class="el" href="structslick_1_1sim_1_1OrderResponse.html">OrderResponse</a> messages reconstructs each order's identity and state without reading exchange-owned data.</p>
 <p>Each gateway has its own store. slick::queue readers have independent cursors, so draining the store does not disturb request handlers polling for replies. All access stays on the gateway's uWebSockets loop thread; the store has no internal synchronisation. </p>
 
-<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00023">23</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00024">24</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a57c18a50f4bfbb118972fd15188a42e8" name="a57c18a50f4bfbb118972fd15188a42e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a57c18a50f4bfbb118972fd15188a42e8">&#9670;&#160;</a></span>OrderStore() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a57c18a50f4bfbb118972fd15188a42e8">&#9670;&#160;</a></span>OrderStore() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -149,12 +153,41 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Projection only. </p>
-<p>For a gateway that already drains the response stream for its own purposes and can feed <a class="el" href="#aa567107b9266478212f70c4608f15c78" title="Folds one execution report into the order it describes, creating it on first sight.">apply()</a> from that same read - taking a second cursor would mean reading every response twice to no benefit. </p>
+<p>For a gateway that already drains the response stream for its own purposes and can feed <a class="el" href="#a32b3679ee550335b7f01f54136758a12" title="Folds one execution report into the order it describes, creating it on first sight,...">apply()</a> from that same read - taking a second cursor would mean reading every response twice to no benefit. </p>
+
+<p class="reference">Referenced by <a class="el" href="#a334c3e1f3ec526a217174b54c7ac6bc8">OrderStore()</a>, and <a class="el" href="#a313bd1f276c86349ff771295ae1c8c47">operator=()</a>.</p>
+
+</div>
+</div>
+<a id="a334c3e1f3ec526a217174b54c7ac6bc8" name="a334c3e1f3ec526a217174b54c7ac6bc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a334c3e1f3ec526a217174b54c7ac6bc8">&#9670;&#160;</a></span>OrderStore() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">slick::sim::order_gateway::OrderStore::OrderStore </td>
+          <td>(</td>
+          <td class="paramtype">const OrderStore &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="#a57c18a50f4bfbb118972fd15188a42e8">OrderStore()</a>.</p>
 
 </div>
 </div>
 <a id="ae345b4666ed5223d0fba464997fe57ff" name="ae345b4666ed5223d0fba464997fe57ff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae345b4666ed5223d0fba464997fe57ff">&#9670;&#160;</a></span>OrderStore() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae345b4666ed5223d0fba464997fe57ff">&#9670;&#160;</a></span>OrderStore() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -179,13 +212,13 @@ Public Member Functions</h2></td></tr>
 <p>Self-draining, with its own cursor. </p>
 <p>For a gateway that has no continuous reader of its own and needs to catch up on demand. </p>
 
-<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00032">32</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00036">36</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aa567107b9266478212f70c4608f15c78" name="aa567107b9266478212f70c4608f15c78"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa567107b9266478212f70c4608f15c78">&#9670;&#160;</a></span>apply()</h2>
+<a id="a32b3679ee550335b7f01f54136758a12" name="a32b3679ee550335b7f01f54136758a12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32b3679ee550335b7f01f54136758a12">&#9670;&#160;</a></span>apply()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -194,7 +227,7 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void slick::sim::order_gateway::OrderStore::apply </td>
+          <td class="memname">const <a class="el" href="structslick_1_1sim_1_1Order.html">Order</a> * slick::sim::order_gateway::OrderStore::apply </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structslick_1_1sim_1_1OrderResponse.html">OrderResponse</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>response</em></span></td><td>)</td>
           <td></td>
@@ -207,14 +240,14 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Folds one execution report into the order it describes, creating it on first sight. </p>
+<p>Folds one execution report into the order it describes, creating it on first sight, and returns that order, or nullptr when the report changed none. </p>
 <p>Public so tests can drive it without standing up a queue. </p>
 
-<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00082">82</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00096">96</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="messages_8hpp_source.html#l00307">slick::sim::OrderResponse::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00334">slick::sim::Order::cancel_message</a>, <a class="el" href="common_2order_8hpp_source.html#l00154">slick::sim::CANCELED</a>, <a class="el" href="common_2order_8hpp_source.html#l00291">slick::sim::OrderIdentity::client_order_id</a>, <a class="el" href="messages_8hpp_source.html#l00297">slick::sim::OrderResponse::client_order_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="messages_8hpp_source.html#l00313">slick::sim::OrderResponse::creation_time</a>, <a class="el" href="messages_8hpp_source.html#l00310">slick::sim::OrderResponse::cum_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00318">slick::sim::Order::cum_quantity</a>, <a class="el" href="messages_8hpp_source.html#l00301">slick::sim::OrderResponse::exec_type</a>, <a class="el" href="common_2order_8hpp_source.html#l00324">slick::sim::Order::filled_value</a>, <a class="el" href="common_2order_8hpp_source.html#l00320">slick::sim::Order::last_fill_price</a>, <a class="el" href="messages_8hpp_source.html#l00306">slick::sim::OrderResponse::last_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00321">slick::sim::Order::last_fill_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00329">slick::sim::Order::last_fill_time</a>, <a class="el" href="messages_8hpp_source.html#l00309">slick::sim::OrderResponse::last_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00328">slick::sim::Order::last_update_time</a>, <a class="el" href="messages_8hpp_source.html#l00311">slick::sim::OrderResponse::leaves_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00322">slick::sim::Order::num_fills</a>, <a class="el" href="common_2order_8hpp_source.html#l00292">slick::sim::OrderIdentity::order_id</a>, <a class="el" href="messages_8hpp_source.html#l00298">slick::sim::OrderResponse::order_id</a>, <a class="el" href="messages_8hpp_source.html#l00302">slick::sim::OrderResponse::order_status</a>, <a class="el" href="messages_8hpp_source.html#l00303">slick::sim::OrderResponse::order_type</a>, <a class="el" href="common_2order_8hpp_source.html#l00156">slick::sim::PENDING_CANCEL</a>, <a class="el" href="common_2order_8hpp_source.html#l00311">slick::sim::Order::pending_cancel</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="messages_8hpp_source.html#l00317">slick::sim::OrderResponse::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="messages_8hpp_source.html#l00305">slick::sim::OrderResponse::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00309">slick::sim::Order::product_type</a>, <a class="el" href="messages_8hpp_source.html#l00308">slick::sim::OrderResponse::qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00333">slick::sim::Order::reject_message</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, <a class="el" href="messages_8hpp_source.html#l00316">slick::sim::OrderResponse::side</a>, <a class="el" href="common_2order_8hpp_source.html#l00265">slick::sim::SPOT</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="fixed__string_8hpp_source.html#l00082">slick::sim::utils::fixed_string&lt; N &gt;::str()</a>, <a class="el" href="common_2order_8hpp_source.html#l00289">slick::sim::OrderIdentity::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00295">slick::sim::OrderResponse::symbol</a>, <a class="el" href="common_2order_8hpp_source.html#l00308">slick::sim::Order::time_in_force</a>, <a class="el" href="messages_8hpp_source.html#l00304">slick::sim::OrderResponse::time_in_force</a>, <a class="el" href="messages_8hpp_source.html#l00315">slick::sim::OrderResponse::timestamp</a>, <a class="el" href="types_8hpp_source.html#l00046">slick::sim::to_price_double()</a>, <a class="el" href="types_8hpp_source.html#l00054">slick::sim::to_qty_double()</a>, <a class="el" href="common_2order_8hpp_source.html#l00112">slick::sim::TRADE</a>, <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>, <a class="el" href="common_2order_8hpp_source.html#l00290">slick::sim::OrderIdentity::user_id</a>, and <a class="el" href="messages_8hpp_source.html#l00296">slick::sim::OrderResponse::user_id</a>.</p>
+<p class="reference">References <a class="el" href="common_2order_8hpp_source.html#l00317">slick::sim::Order::avg_fill_price</a>, <a class="el" href="messages_8hpp_source.html#l00307">slick::sim::OrderResponse::avg_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00334">slick::sim::Order::cancel_message</a>, <a class="el" href="common_2order_8hpp_source.html#l00154">slick::sim::CANCELED</a>, <a class="el" href="common_2order_8hpp_source.html#l00291">slick::sim::OrderIdentity::client_order_id</a>, <a class="el" href="messages_8hpp_source.html#l00297">slick::sim::OrderResponse::client_order_id</a>, <a class="el" href="common_2order_8hpp_source.html#l00327">slick::sim::Order::created_time</a>, <a class="el" href="messages_8hpp_source.html#l00313">slick::sim::OrderResponse::creation_time</a>, <a class="el" href="messages_8hpp_source.html#l00310">slick::sim::OrderResponse::cum_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00318">slick::sim::Order::cum_quantity</a>, <a class="el" href="messages_8hpp_source.html#l00301">slick::sim::OrderResponse::exec_type</a>, <a class="el" href="common_2order_8hpp_source.html#l00324">slick::sim::Order::filled_value</a>, <a class="el" href="common_2order_8hpp_source.html#l00320">slick::sim::Order::last_fill_price</a>, <a class="el" href="messages_8hpp_source.html#l00306">slick::sim::OrderResponse::last_fill_price</a>, <a class="el" href="common_2order_8hpp_source.html#l00321">slick::sim::Order::last_fill_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00329">slick::sim::Order::last_fill_time</a>, <a class="el" href="messages_8hpp_source.html#l00309">slick::sim::OrderResponse::last_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00328">slick::sim::Order::last_update_time</a>, <a class="el" href="messages_8hpp_source.html#l00311">slick::sim::OrderResponse::leaves_qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00316">slick::sim::Order::leaves_quantity</a>, <a class="el" href="common_2order_8hpp_source.html#l00322">slick::sim::Order::num_fills</a>, <a class="el" href="common_2order_8hpp_source.html#l00292">slick::sim::OrderIdentity::order_id</a>, <a class="el" href="messages_8hpp_source.html#l00298">slick::sim::OrderResponse::order_id</a>, <a class="el" href="messages_8hpp_source.html#l00302">slick::sim::OrderResponse::order_status</a>, <a class="el" href="messages_8hpp_source.html#l00303">slick::sim::OrderResponse::order_type</a>, <a class="el" href="common_2order_8hpp_source.html#l00156">slick::sim::PENDING_CANCEL</a>, <a class="el" href="common_2order_8hpp_source.html#l00311">slick::sim::Order::pending_cancel</a>, <a class="el" href="common_2order_8hpp_source.html#l00310">slick::sim::Order::post_only</a>, <a class="el" href="messages_8hpp_source.html#l00317">slick::sim::OrderResponse::post_only</a>, <a class="el" href="common_2order_8hpp_source.html#l00314">slick::sim::Order::price</a>, <a class="el" href="messages_8hpp_source.html#l00305">slick::sim::OrderResponse::price</a>, <a class="el" href="common_2order_8hpp_source.html#l00309">slick::sim::Order::product_type</a>, <a class="el" href="messages_8hpp_source.html#l00308">slick::sim::OrderResponse::qty</a>, <a class="el" href="common_2order_8hpp_source.html#l00315">slick::sim::Order::quantity</a>, <a class="el" href="messages_8hpp_source.html#l00234">slick::sim::REJECT</a>, <a class="el" href="common_2order_8hpp_source.html#l00333">slick::sim::Order::reject_message</a>, <a class="el" href="common_2order_8hpp_source.html#l00158">slick::sim::REJECTED</a>, <a class="el" href="common_2order_8hpp_source.html#l00304">slick::sim::Order::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00324">slick::sim::OrderResponse::request_tag</a>, <a class="el" href="messages_8hpp_source.html#l00300">slick::sim::OrderResponse::response_type</a>, <a class="el" href="common_2order_8hpp_source.html#l00305">slick::sim::Order::side</a>, <a class="el" href="messages_8hpp_source.html#l00316">slick::sim::OrderResponse::side</a>, <a class="el" href="common_2order_8hpp_source.html#l00265">slick::sim::SPOT</a>, <a class="el" href="common_2order_8hpp_source.html#l00307">slick::sim::Order::status</a>, <a class="el" href="fixed__string_8hpp_source.html#l00082">slick::sim::utils::fixed_string&lt; N &gt;::str()</a>, <a class="el" href="common_2order_8hpp_source.html#l00289">slick::sim::OrderIdentity::symbol</a>, <a class="el" href="messages_8hpp_source.html#l00295">slick::sim::OrderResponse::symbol</a>, <a class="el" href="common_2order_8hpp_source.html#l00308">slick::sim::Order::time_in_force</a>, <a class="el" href="messages_8hpp_source.html#l00304">slick::sim::OrderResponse::time_in_force</a>, <a class="el" href="messages_8hpp_source.html#l00315">slick::sim::OrderResponse::timestamp</a>, <a class="el" href="types_8hpp_source.html#l00046">slick::sim::to_price_double()</a>, <a class="el" href="types_8hpp_source.html#l00054">slick::sim::to_qty_double()</a>, <a class="el" href="common_2order_8hpp_source.html#l00112">slick::sim::TRADE</a>, <a class="el" href="common_2order_8hpp_source.html#l00306">slick::sim::Order::type</a>, <a class="el" href="common_2order_8hpp_source.html#l00290">slick::sim::OrderIdentity::user_id</a>, and <a class="el" href="messages_8hpp_source.html#l00296">slick::sim::OrderResponse::user_id</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="order__store_8hpp_source.html#l00041">drain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="order__store_8hpp_source.html#l00045">drain()</a>.</p>
 
 </div>
 </div>
@@ -242,12 +275,12 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Applies every response published since the last call. </p>
-<p>A no-op on a store constructed without a queue, whose owner feeds it through <a class="el" href="#aa567107b9266478212f70c4608f15c78" title="Folds one execution report into the order it describes, creating it on first sight.">apply()</a> instead.</p>
+<p>A no-op on a store constructed without a queue, whose owner feeds it through <a class="el" href="#a32b3679ee550335b7f01f54136758a12" title="Folds one execution report into the order it describes, creating it on first sight,...">apply()</a> instead.</p>
 <p>Bounded per call so a caller on the event loop cannot be stalled indefinitely by a backlog; whatever is left is picked up by the next drain. </p>
 
-<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00041">41</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00045">45</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="order__store_8hpp_source.html#l00082">apply()</a>, and <a class="el" href="order__store_8hpp_source.html#l00078">size()</a>.</p>
+<p class="reference">References <a class="el" href="order__store_8hpp_source.html#l00096">apply()</a>, and <a class="el" href="order__store_8hpp_source.html#l00082">size()</a>.</p>
 
 </div>
 </div>
@@ -274,7 +307,34 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00073">73</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00077">77</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a313bd1f276c86349ff771295ae1c8c47" name="a313bd1f276c86349ff771295ae1c8c47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a313bd1f276c86349ff771295ae1c8c47">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a57c18a50f4bfbb118972fd15188a42e8">OrderStore</a> &amp; slick::sim::order_gateway::OrderStore::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a57c18a50f4bfbb118972fd15188a42e8">OrderStore</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="#a57c18a50f4bfbb118972fd15188a42e8">OrderStore()</a>.</p>
 
 </div>
 </div>
@@ -303,7 +363,41 @@ Public Member Functions</h2></td></tr>
 
 <p>The orders belonging to one user, most recently created first. </p>
 
-<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00055">55</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00059">59</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a0c34518c56df29f4fb80f1255809fd4b" name="a0c34518c56df29f4fb80f1255809fd4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c34518c56df29f4fb80f1255809fd4b">&#9670;&#160;</a></span>set_client_order_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void slick::sim::order_gateway::OrderStore::set_client_order_id </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>order_id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>client_order_id</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lists an order under <span class="tt">client_order_id</span> instead of the one its reports carry, for a gateway that keeps client ids out of the engine. </p>
+<p>Later reports leave it: identity is fixed at first sight. </p>
+
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00087">87</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
 
 </div>
 </div>
@@ -330,9 +424,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00078">78</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="order__store_8hpp_source.html#l00082">82</a> of file <a class="el" href="order__store_8hpp_source.html">order_store.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="order__store_8hpp_source.html#l00041">drain()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="order__store_8hpp_source.html#l00045">drain()</a>.</p>
 
 </div>
 </div>

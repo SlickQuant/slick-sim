@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -144,6 +144,7 @@ Enumerations</h2></td></tr>
 , <br />
 &#160;&#160;<a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a21471b47e6a3b5d0f3a3c0db6f4031ae">slick::sim::HYPERLIQUID</a>
 , <a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a1ae15bfe46e04cf8f7283caacffce17f">slick::sim::STOCK</a>
+, <a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a1ef7d8978bc875e63b18dcc067927891">slick::sim::ALPACA</a>
 , <a class="el" href="namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a8a593195a5b868135def50740adfd9c1">slick::sim::__COUNT__</a>
 <br />
  }</td></tr>
@@ -193,7 +194,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><span class="keywordflow">case</span> Venue::name: <span class="keywordflow">return</span> text;</div>
 </div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="types_8hpp_source.html#l00163">slick::sim::to_string()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="types_8hpp_source.html#l00164">slick::sim::to_string()</a>.</p>
 
 </div>
 </div>
@@ -217,7 +218,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">name,</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="types_8hpp_source.html#l00157">157</a> of file <a class="el" href="types_8hpp_source.html">types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="types_8hpp_source.html#l00158">158</a> of file <a class="el" href="types_8hpp_source.html">types.hpp</a>.</p>
 
 </div>
 </div>
@@ -239,7 +240,8 @@ Variables</h2></td></tr>
 <div class="line">    X(ICE,         <span class="stringliteral">&quot;ICE&quot;</span>)         \</div>
 <div class="line">    X(COINBASE,    <span class="stringliteral">&quot;COINBASE&quot;</span>)    \</div>
 <div class="line">    X(HYPERLIQUID, <span class="stringliteral">&quot;HYPERLIQUID&quot;</span>) \</div>
-<div class="line">    X(STOCK,       <span class="stringliteral">&quot;STOCK&quot;</span>)</div>
+<div class="line">    X(STOCK,       <span class="stringliteral">&quot;STOCK&quot;</span>)       \</div>
+<div class="line">    X(ALPACA,      <span class="stringliteral">&quot;ALPACA&quot;</span>)</div>
 </div><!-- fragment -->
 <p>One line per venue: the enumerator, then the canonical name <span class="tt">to_string</span> returns and <span class="tt">to_venue</span> accepts. </p>
 <p>Adding a venue is this line and nothing else - the enum, <span class="tt">to_string</span> and <span class="tt">to_venue</span> are all generated from it.</p>
@@ -248,7 +250,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="types_8hpp_source.html#l00148">148</a> of file <a class="el" href="types_8hpp_source.html">types.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="types_8hpp_source.html#l00163">slick::sim::to_string()</a>, and <a class="el" href="types_8hpp_source.html#l00177">slick::sim::to_venue()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="types_8hpp_source.html#l00164">slick::sim::to_string()</a>, and <a class="el" href="types_8hpp_source.html#l00178">slick::sim::to_venue()</a>.</p>
 
 </div>
 </div>
@@ -272,7 +274,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">if</span> (detail::iequals(exch, text)) { <span class="keywordflow">return</span> Venue::name; }</div>
 </div><!-- fragment -->
-<p class="reference">Referenced by <a class="el" href="types_8hpp_source.html#l00177">slick::sim::to_venue()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="types_8hpp_source.html#l00178">slick::sim::to_venue()</a>.</p>
 
 </div>
 </div>

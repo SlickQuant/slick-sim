@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://slickquant.github.io/slick-sim/integration-testing/">
       
       
-        <link rel="prev" href="../integration-hyperliquid/">
+        <link rel="prev" href="../integration-alpaca/">
       
       
         <link rel="next" href="../known-gaps/">
@@ -574,6 +574,8 @@
       
         
       
+        
+      
     
     
     
@@ -735,6 +737,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../integration-alpaca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alpaca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -844,6 +874,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-alpaca-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Alpaca suite
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1027,6 +1068,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-alpaca-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Alpaca suite
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#running" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1088,9 +1140,10 @@
 <p><code>tests/integration/</code> starts the shipped <code>slick-sim</code> executable and connects to the same ports as a
 trading client. The simulator parses its config file and binds the gateway and publisher sockets.
 Every order, fill and market-data message crosses a socket between processes.</p>
-<p>The Coinbase suite runs without a live feed, internet access or credentials. It covers HTTP routing
-and validation, the order-entry and market-data WebSocket protocols, the CLI port, and process
-startup and shutdown, which the unit tests cannot exercise.</p>
+<p>Two suites run: Coinbase and <a href="#the-alpaca-suite">Alpaca</a>. Neither needs a live feed, internet access
+or credentials. The Coinbase suite covers HTTP routing and validation, the order-entry and
+market-data WebSocket protocols, the CLI port, and process startup and shutdown, which the unit tests
+cannot exercise.</p>
 <h2 id="what-runs">What runs<a class="headerlink" href="#what-runs" title="Permanent link">&para;</a></h2>
 <p>Three trading clients, each a separate process running the real
 <a href="https://github.com/SlickQuant/coinbase-advanced-cpp"><code>coinbase-advanced-cpp</code></a> SDK, plus the
@@ -1257,7 +1310,7 @@ clients to reproduce, so the tests start and monitor the simulator process as we
 <ul>
 <li>Live feeds require the venue and internet access. Feed sequencing has separate unit tests in
   <code>tests/unit/venues/coinbase/</code>.</li>
-<li>Hyperliquid, CME, ICE and PCAP replay are outside the Coinbase suite's scope. CME's out-of-process
+<li>Hyperliquid, CME, ICE and PCAP replay are outside both suites' scope. CME's out-of-process
   suite lives in the <code>slick-sim-cme</code> repository, in <code>tests/integration/</code>, and runs through the same
   <code>INTEGRATION_TESTS</code> hook; it is registered as <code>cme_integration</code> and <code>cme_regression</code> in CTest.</li>
 <li>The suite exercises shutdown through the portable CLI path, without testing SIGINT. The signal
@@ -1268,12 +1321,66 @@ clients to reproduce, so the tests start and monitor the simulator process as we
 <li>The template uses heap-backed queues. Shared-memory queues use the separate <code>*_shm_name</code>
   configuration path.</li>
 </ul>
+<h2 id="the-alpaca-suite">The Alpaca suite<a class="headerlink" href="#the-alpaca-suite" title="Permanent link">&para;</a></h2>
+<p><code>slick_sim_alpaca_integration_tests</code> starts <code>slick-sim</code> from <code>config/alpaca_self_contained.json</code> and
+drives it with the <a href="https://github.com/SlickQuant/alpaca-cpp"><code>alpaca-cpp</code></a> SDK, unmodified. The SDK
+takes credentials per client, so every user runs in the test process: <code>trading_client</code> for REST,
+<code>stock_data_stream</code> for stocks, and small <code>stream_base</code> and <code>data_stream_base</code> subclasses for the
+account and crypto streams, whose URLs the SDK hard-codes.</p>
+<p>Each test trades its own asset, added to the sample's list, and owns its own user, so it never sees
+another test's orders or positions.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Assertions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference data</td>
+<td>Account, assets (<code>BTC/USD</code> unencoded in the path, and <code>BTCUSD</code>), clock, calendar</td>
+</tr>
+<tr>
+<td>Order lifecycle</td>
+<td>A limit order rests, lists, is found by id and client id, and cancels, with <code>new</code> and <code>canceled</code> events. Duplicate client ids, repeat cancels and other accounts' orders are refused</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>A market buy lifts a resting offer: <code>fill</code> on both accounts' streams, positions on both sides, cash moved by the notional</td>
+</tr>
+<tr>
+<td>Replace</td>
+<td><code>PATCH</code> keeps the id, changes qty and price, and sends <code>replaced</code></td>
+</tr>
+<tr>
+<td>Rejects</td>
+<td>Stop orders, unknown symbols, long client ids, off-tick prices and <code>day</code> crypto get 422 with nothing created. A bad secret gets 401 on REST and on the stream</td>
+</tr>
+<tr>
+<td>Bulk</td>
+<td>Cancel-all answers per order. Close by percentage, then close-all, until the position is gone</td>
+</tr>
+<tr>
+<td>Market data</td>
+<td>Stock quotes and trades from other clients' orders. A crypto order book's <code>r:true</code> snapshot, then a diff, then a level removed at size 0. A bad key gets 402</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>A restarted <code>SimHarness</code> stops its second simulator too</td>
+</tr>
+</tbody>
+</table>
+<p>The suite turned up two bugs: pending reports from recycled queue slots carried a stale creation
+time, so every gateway listed orders as created in 1970, and a reused <code>ChildProcess</code> treated a
+restarted simulator as already exited, leaking it.</p>
 <h2 id="running">Running<a class="headerlink" href="#running" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-R<span class="w"> </span>coinbase_integration<span class="w"> </span>--output-on-failure
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-L<span class="w"> </span>integration<span class="w"> </span>--output-on-failure
 </code></pre></div>
-<p>The test is registered with the <code>integration</code> label, runs serially, and has a 900 s timeout. It is
-built when the Coinbase adapter, the CLI (<code>SLICK_SIM_ENABLE_TCP_GATEWAY</code>) and GoogleTest are, and
-can be switched off for a fast inner loop:</p>
+<p>Each suite (<code>coinbase_integration</code>, <code>alpaca_integration</code>) is registered with the <code>integration</code> label,
+runs serially, and has a 900 s timeout. A suite is built when its adapter, the CLI
+(<code>SLICK_SIM_ENABLE_TCP_GATEWAY</code>) and GoogleTest are. The Alpaca suite adds no SDK of its own: it
+drives the same alpaca-cpp the venue links. Both can be switched off for a fast inner loop:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DSLICK_SIM_BUILD_INTEGRATION_TESTS<span class="o">=</span>OFF
 </code></pre></div>
 <p>To run it directly, point it at the two executables (this is what CTest does):</p>
@@ -1282,8 +1389,10 @@ can be switched off for a fast inner loop:</p>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--client<span class="w"> </span>build/tests/integration/slick_sim_coinbase_client<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>--config<span class="w"> </span>config/coinbase_self_contained.json
 </code></pre></div>
+<p>The Alpaca suite takes only <code>--sim</code> and <code>--config</code> (<code>config/alpaca_self_contained.json</code>).</p>
 <h2 id="debugging-a-failure">Debugging a failure<a class="headerlink" href="#debugging-a-failure" title="Permanent link">&para;</a></h2>
-<p>Every run creates its working directories under <code>&lt;build&gt;/.integration-coinbase/</code>:</p>
+<p>Every run creates its working directories under <code>&lt;build&gt;/.integration-coinbase/</code>, or
+<code>&lt;build&gt;/.integration-alpaca/</code> for the Alpaca suite:</p>
 <table>
 <thead>
 <tr>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -155,7 +155,7 @@ $(function(){initNavTree('hyperliquid__exchange_8hpp_source.html','',''); });
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="comment">// Cross-thread event queue: WS callbacks push here, exchange thread drains</span></div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">struct </span>FeedEvent {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keyword">enum class</span> Type : uint8_t { <a class="code hl_enumvalue" href="namespaceslick_1_1sim_1_1exch.html#ab42d1d93f5cc2134c5d3499b480ce62fa48a58bd73f3779cb14e1a4fa214639bc">L2_BOOK</a>, <a class="code hl_enumvalue" href="namespaceslick_1_1sim_1_1exch.html#ab42d1d93f5cc2134c5d3499b480ce62fa34307df0f797ed7940a1df8f8dfb838d">TRADES</a> };</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keyword">enum class</span> Type : uint8_t { <a class="code hl_enumvalue" href="namespaceslick_1_1sim_1_1exch.html#ab42d1d93f5cc2134c5d3499b480ce62fa48a58bd73f3779cb14e1a4fa214639bc">L2_BOOK</a>, <a class="code hl_enumvalue" href="namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffcea34307df0f797ed7940a1df8f8dfb838d">TRADES</a> };</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        Type type;</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        nlohmann::json data;</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    };</div>
@@ -180,7 +180,7 @@ $(function(){initNavTree('hyperliquid__exchange_8hpp_source.html','',''); });
 <div class="ttc" id="ahyperliquid__channels_8hpp_html"><div class="ttname"><a href="hyperliquid__channels_8hpp.html">hyperliquid_channels.hpp</a></div></div>
 <div class="ttc" id="ahyperliquid__live__ws__feed_8hpp_html"><div class="ttname"><a href="hyperliquid__live__ws__feed_8hpp.html">hyperliquid_live_ws_feed.hpp</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1sim_1_1exch_html"><div class="ttname"><a href="namespaceslick_1_1sim_1_1exch.html">slick::sim::exch</a></div><div class="ttdoc">Helpers for a venue whose one config entry describes several independent exchange instances,...</div><div class="ttdef"><b>Definition</b> <a href="exchange_8hpp_source.html#l00030">exchange.hpp:30</a></div></div>
-<div class="ttc" id="anamespaceslick_1_1sim_1_1exch_html_ab42d1d93f5cc2134c5d3499b480ce62fa34307df0f797ed7940a1df8f8dfb838d"><div class="ttname"><a href="namespaceslick_1_1sim_1_1exch.html#ab42d1d93f5cc2134c5d3499b480ce62fa34307df0f797ed7940a1df8f8dfb838d">slick::sim::exch::HyperliquidChannel::TRADES</a></div><div class="ttdeci">@ TRADES</div><div class="ttdef"><b>Definition</b> <a href="hyperliquid__channels_8hpp_source.html#l00016">hyperliquid_channels.hpp:16</a></div></div>
+<div class="ttc" id="anamespaceslick_1_1sim_1_1exch_html_a26bb89d6175e805a8de3d9013689ffcea34307df0f797ed7940a1df8f8dfb838d"><div class="ttname"><a href="namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffcea34307df0f797ed7940a1df8f8dfb838d">slick::sim::exch::AlpacaChannel::TRADES</a></div><div class="ttdeci">@ TRADES</div><div class="ttdef"><b>Definition</b> <a href="alpaca__channels_8hpp_source.html#l00010">alpaca_channels.hpp:10</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1sim_1_1exch_html_ab42d1d93f5cc2134c5d3499b480ce62fa48a58bd73f3779cb14e1a4fa214639bc"><div class="ttname"><a href="namespaceslick_1_1sim_1_1exch.html#ab42d1d93f5cc2134c5d3499b480ce62fa48a58bd73f3779cb14e1a4fa214639bc">slick::sim::exch::HyperliquidChannel::L2_BOOK</a></div><div class="ttdeci">@ L2_BOOK</div><div class="ttdef"><b>Definition</b> <a href="hyperliquid__channels_8hpp_source.html#l00015">hyperliquid_channels.hpp:15</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1sim_html_a2ff671868618aeab6ba2eeef566a32bd"><div class="ttname"><a href="namespaceslick_1_1sim.html#a2ff671868618aeab6ba2eeef566a32bd">slick::sim::Side</a></div><div class="ttdeci">Side</div><div class="ttdef"><b>Definition</b> <a href="common_2order_8hpp_source.html#l00020">order.hpp:20</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1sim_html_ad487cc0ebc315f4d4d36a61cc564280c"><div class="ttname"><a href="namespaceslick_1_1sim.html#ad487cc0ebc315f4d4d36a61cc564280c">slick::sim::qty_t</a></div><div class="ttdeci">int_fast64_t qty_t</div><div class="ttdef"><b>Definition</b> <a href="types_8hpp_source.html#l00022">types.hpp:22</a></div></div>

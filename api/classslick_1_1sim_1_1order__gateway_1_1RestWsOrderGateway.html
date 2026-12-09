@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -102,7 +102,7 @@ Inheritance diagram for slick::sim::order_gateway::RestWsOrderGateway:</div>
 <div class="dynheader">
 Collaboration diagram for slick::sim::order_gateway::RestWsOrderGateway:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway__coll__graph.svg" width="294" height="598"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway__coll__graph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -126,6 +126,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:a190f5ee752dfc394a6806fd55d86f9dc" id="r_a190f5ee752dfc394a6806fd55d86f9dc"><td class="memItemLeft" align="right" valign="top">std::thread&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a190f5ee752dfc394a6806fd55d86f9dc">thread_</a></td></tr>
+<tr class="memitem:a7e769326ba1139c590e7bdb79dc1bc4f" id="r_a7e769326ba1139c590e7bdb79dc1bc4f"><td class="memItemLeft" align="right" valign="top">uWS::App *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e769326ba1139c590e7bdb79dc1bc4f">app_</a> = nullptr</td></tr>
+<tr class="memdesc:a7e769326ba1139c590e7bdb79dc1bc4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">thread_'s app, while its loop runs; loop thread only  <br /></td></tr>
 <tr class="memitem:a498d0f411352905de415a3e44104c348" id="r_a498d0f411352905de415a3e44104c348"><td class="memItemLeft" align="right" valign="top">us_listen_socket_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a498d0f411352905de415a3e44104c348">listen_socket_</a> = nullptr</td></tr>
 <tr class="memitem:a6485a1e8df7e8dd9f7da9d88c2990151" id="r_a6485a1e8df7e8dd9f7da9d88c2990151"><td class="memItemLeft" align="right" valign="top">uWS::Loop *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6485a1e8df7e8dd9f7da9d88c2990151">loop_</a> = nullptr</td></tr>
 <tr class="memitem:a33fdfc55e030e3140d52743018546cb8" id="r_a33fdfc55e030e3140d52743018546cb8"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33fdfc55e030e3140d52743018546cb8">port_</a></td></tr>
@@ -175,11 +177,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00022">22</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00023">23</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="order__gateway_8hpp_source.html#l00016">slick::sim::order_gateway::OrderGateway::OrderGateway()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00019">port_</a>.</p>
+<p class="reference">References <a class="el" href="order__gateway_8hpp_source.html#l00016">slick::sim::order_gateway::OrderGateway::OrderGateway()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00020">port_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__rest__order__gateway_8cpp_source.html#l00063">slick::sim::order_gateway::CoinbaseRestOrderGateway::CoinbaseRestOrderGateway()</a>, <a class="el" href="coinbase__ws__order__gateway_8cpp_source.html#l00066">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway::CoinbaseWebsocketOrderGateway()</a>, and <a class="el" href="hyperliquid__rest__order__gateway_8cpp_source.html#l00017">slick::sim::order_gateway::HyperliquidRestOrderGateway::HyperliquidRestOrderGateway()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="alpaca__order__gateway_8cpp_source.html#l00109">slick::sim::order_gateway::AlpacaOrderGateway::AlpacaOrderGateway()</a>, <a class="el" href="coinbase__rest__order__gateway_8cpp_source.html#l00063">slick::sim::order_gateway::CoinbaseRestOrderGateway::CoinbaseRestOrderGateway()</a>, <a class="el" href="coinbase__ws__order__gateway_8cpp_source.html#l00066">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway::CoinbaseWebsocketOrderGateway()</a>, and <a class="el" href="hyperliquid__rest__order__gateway_8cpp_source.html#l00017">slick::sim::order_gateway::HyperliquidRestOrderGateway::HyperliquidRestOrderGateway()</a>.</p>
 
 </div>
 </div>
@@ -206,9 +208,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00032">32</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00033">33</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00040">stop()</a>.</p>
+<p class="reference">References <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">stop()</a>.</p>
 
 </div>
 </div>
@@ -236,7 +238,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00056">56</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00059">59</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>.</p>
 
@@ -296,9 +298,9 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">6</a> of file <a class="el" href="rest__ws__order__gateway_8cpp_source.html">rest_ws_order_gateway.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00017">listen_socket_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00018">loop_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00056">on_listen_socket()</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00019">port_</a>, <a class="el" href="#a4048fed8cb49dc718e3b49b288d9f340">setup_routes()</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00016">thread_</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, <a class="el" href="#a03ec5b227cca3ed4744785a8c29a4b22">type()</a>, and <a class="el" href="order__gateway_8hpp_source.html#l00036">slick::sim::order_gateway::OrderGateway::venue_</a>.</p>
+<p class="reference">References <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00017">app_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00018">listen_socket_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00019">loop_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00059">on_listen_socket()</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00020">port_</a>, <a class="el" href="#a4048fed8cb49dc718e3b49b288d9f340">setup_routes()</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00016">thread_</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, <a class="el" href="#a03ec5b227cca3ed4744785a8c29a4b22">type()</a>, and <a class="el" href="order__gateway_8hpp_source.html#l00036">slick::sim::order_gateway::OrderGateway::venue_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__ws__order__gateway_8hpp_source.html#l00067">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway::start()</a>, and <a class="el" href="#a03ec5b227cca3ed4744785a8c29a4b22">type()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="alpaca__order__gateway_8cpp_source.html#l00122">slick::sim::order_gateway::AlpacaOrderGateway::start()</a>, <a class="el" href="coinbase__ws__order__gateway_8hpp_source.html#l00067">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway::start()</a>, and <a class="el" href="#a03ec5b227cca3ed4744785a8c29a4b22">type()</a>.</p>
 
 </div>
 </div>
@@ -327,11 +329,11 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1OrderGateway.html#ad75c1d7886a56ea5f64ece2629896e15">slick::sim::order_gateway::OrderGateway</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00040">40</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">41</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00017">listen_socket_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00018">loop_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00040">stop()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00016">thread_</a>.</p>
+<p class="reference">References <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00017">app_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00018">listen_socket_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00019">loop_</a>, <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">stop()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00016">thread_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00032">~RestWsOrderGateway()</a>, <a class="el" href="coinbase__rest__order__gateway_8cpp_source.html#l00130">slick::sim::order_gateway::CoinbaseRestOrderGateway::stop()</a>, <a class="el" href="coinbase__ws__order__gateway_8hpp_source.html#l00157">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway::stop()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00040">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00033">~RestWsOrderGateway()</a>, <a class="el" href="alpaca__order__gateway_8cpp_source.html#l00127">slick::sim::order_gateway::AlpacaOrderGateway::stop()</a>, <a class="el" href="coinbase__rest__order__gateway_8cpp_source.html#l00130">slick::sim::order_gateway::CoinbaseRestOrderGateway::stop()</a>, <a class="el" href="coinbase__ws__order__gateway_8hpp_source.html#l00157">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway::stop()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">stop()</a>.</p>
 
 </div>
 </div>
@@ -358,7 +360,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html#a8f705a35cd4a01a0d900609f050ae482">slick::sim::order_gateway::CoinbaseRestOrderGateway</a>, <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html#a9fae6b75974ce1d57794ab8fa373717e">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway</a>, and <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1HyperliquidRestOrderGateway.html#aaf0b93a2bb858dc58f1c9b35fb6c5469">slick::sim::order_gateway::HyperliquidRestOrderGateway</a>.</p>
+<p>Implemented in <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway.html#a5388d0f3da0bdf2d8fbd5b32d7e4359e">slick::sim::order_gateway::AlpacaOrderGateway</a>, <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html#a8f705a35cd4a01a0d900609f050ae482">slick::sim::order_gateway::CoinbaseRestOrderGateway</a>, <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html#a9fae6b75974ce1d57794ab8fa373717e">slick::sim::order_gateway::CoinbaseWebsocketOrderGateway</a>, and <a class="el" href="classslick_1_1sim_1_1order__gateway_1_1HyperliquidRestOrderGateway.html#aaf0b93a2bb858dc58f1c9b35fb6c5469">slick::sim::order_gateway::HyperliquidRestOrderGateway</a>.</p>
 
 <p class="reference">References <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>.</p>
 
@@ -367,6 +369,34 @@ Protected Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a7e769326ba1139c590e7bdb79dc1bc4f" name="a7e769326ba1139c590e7bdb79dc1bc4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e769326ba1139c590e7bdb79dc1bc4f">&#9670;&#160;</a></span>app_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uWS::App* slick::sim::order_gateway::RestWsOrderGateway::app_ = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>thread_'s app, while its loop runs; loop thread only </p>
+
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00017">17</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">stop()</a>.</p>
+
+</div>
+</div>
 <a id="a498d0f411352905de415a3e44104c348" name="a498d0f411352905de415a3e44104c348"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a498d0f411352905de415a3e44104c348">&#9670;&#160;</a></span>listen_socket_</h2>
 
@@ -387,9 +417,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00017">17</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00018">18</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00040">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">stop()</a>.</p>
 
 </div>
 </div>
@@ -413,9 +443,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00018">18</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00019">19</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>, <a class="el" href="coinbase__rest__order__gateway_8cpp_source.html#l00130">slick::sim::order_gateway::CoinbaseRestOrderGateway::stop()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00040">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>, <a class="el" href="alpaca__order__gateway_8cpp_source.html#l00127">slick::sim::order_gateway::AlpacaOrderGateway::stop()</a>, <a class="el" href="coinbase__rest__order__gateway_8cpp_source.html#l00130">slick::sim::order_gateway::CoinbaseRestOrderGateway::stop()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">stop()</a>.</p>
 
 </div>
 </div>
@@ -439,9 +469,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00019">19</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00020">20</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00022">RestWsOrderGateway()</a>, and <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00023">RestWsOrderGateway()</a>, and <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>.</p>
 
 </div>
 </div>
@@ -467,7 +497,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00016">16</a> of file <a class="el" href="rest__ws__order__gateway_8hpp_source.html">rest_ws_order_gateway.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00040">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="rest__ws__order__gateway_8cpp_source.html#l00006">start()</a>, <a class="el" href="alpaca__order__gateway_8cpp_source.html#l00127">slick::sim::order_gateway::AlpacaOrderGateway::stop()</a>, and <a class="el" href="rest__ws__order__gateway_8hpp_source.html#l00041">stop()</a>.</p>
 
 </div>
 </div>

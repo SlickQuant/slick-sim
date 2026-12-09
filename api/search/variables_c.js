@@ -15,5 +15,6 @@ var searchData=
   ['orders_12',['orders',['../structslick_1_1sim_1_1MDOrderUpdate.html#aa99c9611054985da68389786db9ed3f6',1,'slick::sim::MDOrderUpdate']]],
   ['orders_5f_13',['orders_',['../classslick_1_1sim_1_1OrderBook.html#afd698b84ea9aba8111c98a897ed5ff73',1,'slick::sim::OrderBook']]],
   ['orders_5fby_5fclient_5forder_5fid_5f_14',['orders_by_client_order_id_',['../classslick_1_1sim_1_1OrderBook.html#a9043e41d1af6bb1f9261448e682ee294',1,'slick::sim::OrderBook']]],
-  ['orders_5fby_5forder_5fid_5f_15',['orders_by_order_id_',['../classslick_1_1sim_1_1OrderBook.html#a359018e13cc92bbac772c04715b30e6e',1,'slick::sim::OrderBook']]]
+  ['orders_5fby_5forder_5fid_5f_15',['orders_by_order_id_',['../classslick_1_1sim_1_1OrderBook.html#a359018e13cc92bbac772c04715b30e6e',1,'slick::sim::OrderBook']]],
+  ['other_16',['other',['../structslick_1_1sim_1_1md__publisher_1_1AlpacaPerSocketData.html#a1638ff21e10adaa1d436b227001ed1a2',1,'slick::sim::md_publisher::AlpacaPerSocketData']]]
 ];

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -125,7 +125,7 @@ Static Public Attributes</h2></td></tr>
 <div class="textblock"><p>What a pcap feed's config entry says, beyond its venue's multicast groups. </p>
 <p>"pcap_root": directory of <span class="tt">&lt;date&gt;/&lt;group&gt;:&lt;port&gt;/&lt;group&gt;:&lt;port&gt;.pcap.zst</span> files (not needed when every group names its own file) "begin","end": the window, UTC ISO 8601 ("2026-11-06T14:00:00Z", fractions allowed) or integer nanoseconds since the epoch "speed": 1.0 (default) replays at the capture's own pace, N times faster, 0 as fast as the sim can publish "control_channel": { "port": N } - the TCP control channel clients use for status and to start the replay; optional "max_connections" (default 100) caps how many clients it accepts </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00034">34</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00035">35</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a8acc828fdcf795702a869bae29c28e2c" name="a8acc828fdcf795702a869bae29c28e2c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8acc828fdcf795702a869bae29c28e2c">&#9670;&#160;</a></span>from_json()</h2>
@@ -156,9 +156,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>Throws std::runtime_error naming <span class="tt">feed</span> when a key is missing or invalid. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00084">84</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00039">39</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__feed_8hpp_source.html#l00036">begin_ns</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00041">control_max_connections</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00039">control_port</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00037">end_ns</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00035">root</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00038">speed</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00509">slick::sim::md_feed::ReplayPacer::valid_speed()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__feed_8hpp_source.html#l00037">begin_ns</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00042">control_max_connections</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00040">control_port</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00038">end_ns</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00036">root</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00039">speed</a>, and <a class="el" href="pcap__replay__source_8hpp_source.html#l00509">slick::sim::md_feed::ReplayPacer::valid_speed()</a>.</p>
 
 </div>
 </div>
@@ -175,9 +175,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00036">36</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00037">37</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00084">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00039">from_json()</a>.</p>
 
 </div>
 </div>
@@ -193,9 +193,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00041">41</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00042">42</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00142">slick::sim::md_feed::PcapFeedBase::PcapFeedBase()</a>, and <a class="el" href="pcap__feed_8cpp_source.html#l00084">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00097">slick::sim::md_feed::PcapFeedBase::PcapFeedBase()</a>, and <a class="el" href="pcap__feed_8cpp_source.html#l00039">from_json()</a>.</p>
 
 </div>
 </div>
@@ -211,9 +211,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00039">39</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00040">40</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00142">slick::sim::md_feed::PcapFeedBase::PcapFeedBase()</a>, and <a class="el" href="pcap__feed_8cpp_source.html#l00084">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00097">slick::sim::md_feed::PcapFeedBase::PcapFeedBase()</a>, and <a class="el" href="pcap__feed_8cpp_source.html#l00039">from_json()</a>.</p>
 
 </div>
 </div>
@@ -237,7 +237,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00040">40</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00041">41</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 </div>
 </div>
@@ -253,9 +253,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00037">37</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00038">38</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00084">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00039">from_json()</a>.</p>
 
 </div>
 </div>
@@ -271,9 +271,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00035">35</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00036">36</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00084">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00039">from_json()</a>.</p>
 
 </div>
 </div>
@@ -289,9 +289,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00038">38</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00039">39</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00084">from_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00039">from_json()</a>.</p>
 
 </div>
 </div>

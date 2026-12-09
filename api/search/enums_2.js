@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['eventtype_0',['EventType',['../namespaceslick_1_1sim_1_1exch.html#aaeabff7f3f29d93d7ac5a578b8acf929',1,'slick::sim::exch']]],
-  ['exectype_1',['ExecType',['../namespaceslick_1_1sim.html#a163da124bf5e81e7750cb5974658c086',1,'slick::sim']]],
-  ['executionmessagetype_2',['ExecutionMessageType',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7',1,'slick::sim']]]
+  ['clicommandtype_0',['CliCommandType',['../namespaceslick_1_1sim.html#a54e7615108785bedbfff453eb21bfec2',1,'slick::sim']]],
+  ['clistatus_1',['CliStatus',['../namespaceslick_1_1sim.html#ae9032b4504f4da6b281e59c8dda15bb1',1,'slick::sim']]],
+  ['controlmessagetype_2',['ControlMessageType',['../namespaceslick_1_1sim.html#ae133dcbc362b11dd3220b1d371a760d2',1,'slick::sim']]],
+  ['cxlrejectreason_3',['CxlRejectReason',['../namespaceslick_1_1sim.html#a803d0095c5e6453f6609fb091f8b5562',1,'slick::sim']]]
 ];

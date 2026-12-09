@@ -12,5 +12,6 @@ var searchData=
   ['order_5fsnapshot_9',['ORDER_SNAPSHOT',['../namespaceslick_1_1sim.html#ad1b99a9a1b8e271f9197953c4b44ae11ab4b124f3bc23df20709ad67df5b30df0',1,'slick::sim']]],
   ['order_5fstatus_10',['ORDER_STATUS',['../namespaceslick_1_1sim.html#a163da124bf5e81e7750cb5974658c086aefb4d89dc6ce5034e8aa8e0fa78c1fbd',1,'slick::sim']]],
   ['order_5ftype_5fmismatch_11',['ORDER_TYPE_MISMATCH',['../namespaceslick_1_1sim.html#a803d0095c5e6453f6609fb091f8b5562a7af635f4c981520a459e0bf101d540ef',1,'slick::sim']]],
-  ['order_5ftype_5fnot_5fallowed_5fin_5fcurrent_5fmarket_5fstate_12',['ORDER_TYPE_NOT_ALLOWED_IN_CURRENT_MARKET_STATE',['../namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337ac5907dfe1adfab8862e5a85a0ae8a6ef',1,'slick::sim']]]
+  ['order_5ftype_5fnot_5fallowed_5fin_5fcurrent_5fmarket_5fstate_12',['ORDER_TYPE_NOT_ALLOWED_IN_CURRENT_MARKET_STATE',['../namespaceslick_1_1sim.html#a643229c6d27fa2c4cc2651be0a9a5337ac5907dfe1adfab8862e5a85a0ae8a6ef',1,'slick::sim']]],
+  ['orderbooks_13',['ORDERBOOKS',['../namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffceabdb91f9df9461dd58050316fb070419b',1,'slick::sim::exch']]]
 ];

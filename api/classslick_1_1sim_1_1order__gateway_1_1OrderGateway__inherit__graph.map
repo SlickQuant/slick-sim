@@ -1,13 +1,15 @@
 <map id="slick::sim::order_gateway::OrderGateway" name="slick::sim::order_gateway::OrderGateway">
-<area shape="rect" id="Node000001" title=" " alt="" coords="412,5,590,251"/>
-<area shape="rect" id="Node000002" href="$classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html" title=" " alt="" coords="301,388,492,679"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="467,263,436,389,432,387,465,268"/>
-<area shape="rect" id="Node000006" href="$classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html" title="The transport half of a binary order&#45;entry gateway: a TCP server that hands a venue&#39;s protocol whole ..." alt="" coords="517,299,696,768"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="537,263,548,300,543,299,536,268"/>
-<area shape="rect" id="Node000003" href="$classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html" title=" " alt="" coords="5,816,236,995"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="295,673,188,818,184,815,290,676"/>
-<area shape="rect" id="Node000004" href="$classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html" title=" " alt="" coords="261,816,533,995"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="399,692,399,817,394,815,395,696"/>
-<area shape="rect" id="Node000005" href="$classslick_1_1sim_1_1order__gateway_1_1HyperliquidRestOrderGateway.html" title=" " alt="" coords="556,838,802,972"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="458,690,482,730,507,766,542,804,581,839,576,838,538,807,503,770,477,733,456,695"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="483,5,660,251"/>
+<area shape="rect" id="Node000002" href="$classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html" title=" " alt="" coords="372,377,563,690"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="538,263,510,379,505,376,535,268"/>
+<area shape="rect" id="Node000007" href="$classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html" title="The transport half of a binary order&#45;entry gateway: a TCP server that hands a venue&#39;s protocol whole ..." alt="" coords="588,299,766,768"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="608,263,619,300,613,299,607,268"/>
+<area shape="rect" id="Node000003" href="$classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway.html" title="Alpaca&#39;s trading API: REST under /v2 and the trade_updates socket on /stream, on one port as Alpaca s..." alt="" coords="5,816,191,995"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="364,639,188,818,184,814,360,642"/>
+<area shape="rect" id="Node000004" href="$classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html" title=" " alt="" coords="215,816,446,995"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="407,702,365,818,361,815,403,706"/>
+<area shape="rect" id="Node000005" href="$classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html" title=" " alt="" coords="470,816,742,995"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="533,702,576,817,571,816,530,706"/>
+<area shape="rect" id="Node000006" href="$classslick_1_1sim_1_1order__gateway_1_1HyperliquidRestOrderGateway.html" title=" " alt="" coords="766,838,1012,972"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="524,701,549,736,577,766,600,782,620,791,661,797,704,799,728,804,755,814,800,839,794,838,753,818,727,809,703,804,660,802,619,796,597,786,574,770,545,740,523,706"/>
 </map>

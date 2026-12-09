@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['waiting_0',['waiting',['../classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html#ad5402fd7a197e4c846e4b16ebf0e6077',1,'slick::sim::order_gateway::PendingResponses']]],
-  ['websocketmarketdatapublisher_1',['WebsocketMarketDataPublisher',['../classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html#af84d636dba86cae8576f0e885eaf4dd2',1,'slick::sim::md_publisher::WebsocketMarketDataPublisher']]],
-  ['wouldselfmatch_2',['wouldSelfMatch',['../namespaceslick_1_1sim_1_1engine_1_1detail.html#af838c0c5aa48624d2f56dfbb789d0259',1,'slick::sim::engine::detail']]]
+  ['valid_5fspeed_0',['valid_speed',['../classslick_1_1sim_1_1md__feed_1_1ReplayPacer.html#afc6c0529a82be77d8241f22f2b4a0369',1,'slick::sim::md_feed::ReplayPacer']]],
+  ['validate_1',['validate',['../structslick_1_1sim_1_1engine_1_1ProRataConfig.html#ab3100b17eb9722235970bb800f9d72bd',1,'slick::sim::engine::ProRataConfig']]],
+  ['venue_5fpath_2',['venue_path',['../namespaceslick_1_1sim_1_1cli.html#aa9647af8660cfa44112cf318a4a3bf55',1,'slick::sim::cli']]],
+  ['venueconfig_3',['venueConfig',['../classslick_1_1sim_1_1exch_1_1AlpacaExchange.html#a33669c146ada8bb9d575f8359628d1c7',1,'slick::sim::exch::AlpacaExchange']]],
+  ['view_4',['view',['../classslick_1_1sim_1_1utils_1_1fixed__string.html#acf0b39d20cad3e99b35c53df75c3d2a1',1,'slick::sim::utils::fixed_string']]]
 ];

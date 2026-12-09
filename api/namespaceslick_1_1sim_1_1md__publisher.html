@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -99,6 +99,9 @@ Classes</h2></td></tr>
 <tr class="memitem:SequencedMessage" id="r_SequencedMessage"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1md__publisher_1_1SequencedMessage.html">SequencedMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fan-out payload, serialised once and stamped per subscriber.  <a href="classslick_1_1sim_1_1md__publisher_1_1SequencedMessage.html#details">More...</a><br /></td></tr>
 <tr class="memitem:WebsocketMarketDataPublisher" id="r_WebsocketMarketDataPublisher"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html">WebsocketMarketDataPublisher</a></td></tr>
+<tr class="memitem:AlpacaPerSocketData" id="r_AlpacaPerSocketData"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1md__publisher_1_1AlpacaPerSocketData.html">AlpacaPerSocketData</a></td></tr>
+<tr class="memitem:AlpacaPublisher" id="r_AlpacaPublisher"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1md__publisher_1_1AlpacaPublisher.html">AlpacaPublisher</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Alpaca market-data streams: stocks on <span class="tt">/v2/{feed}</span> and crypto on <span class="tt">/v1beta3/crypto/{loc}</span>, both on one port.  <a href="classslick_1_1sim_1_1md__publisher_1_1AlpacaPublisher.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PerSocketData" id="r_PerSocketData"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1md__publisher_1_1PerSocketData.html">PerSocketData</a></td></tr>
 <tr class="memitem:CoinbasePublisher" id="r_CoinbasePublisher"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html">CoinbasePublisher</a></td></tr>
 <tr class="memitem:L2Diff" id="r_L2Diff"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1md__publisher_1_1L2Diff.html">L2Diff</a></td></tr>
@@ -107,6 +110,7 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
+<tr class="memitem:a13b429ba2a3e9877fa3e6258eb418aa2" id="r_a13b429ba2a3e9877fa3e6258eb418aa2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13b429ba2a3e9877fa3e6258eb418aa2">AlpacaChannel</a> = <a class="el" href="namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffce">slick::sim::exch::AlpacaChannel</a></td></tr>
 <tr class="memitem:a8b58a55165a00dbeaee2db6e390c76ad" id="r_a8b58a55165a00dbeaee2db6e390c76ad"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b58a55165a00dbeaee2db6e390c76ad">json</a> = nlohmann::json</td></tr>
 <tr class="memitem:a0d4bdd9ad3650942e8448fb3f1487663" id="r_a0d4bdd9ad3650942e8448fb3f1487663"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d4bdd9ad3650942e8448fb3f1487663">L2Levels</a> = std::vector&lt;std::pair&lt;<a class="el" href="namespaceslick_1_1sim.html#afe95c070483688e943b786074b5359ef">price_t</a>, <a class="el" href="namespaceslick_1_1sim.html#ad487cc0ebc315f4d4d36a61cc564280c">qty_t</a>&gt;&gt;</td></tr>
 <tr class="memitem:a82222e3461d728dec4e362ffcc7ce70d" id="r_a82222e3461d728dec4e362ffcc7ce70d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82222e3461d728dec4e362ffcc7ce70d">HyperliquidChannel</a> = <a class="el" href="namespaceslick_1_1sim_1_1exch.html#ab42d1d93f5cc2134c5d3499b480ce62f">slick::sim::exch::HyperliquidChannel</a></td></tr>
@@ -129,9 +133,26 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:ab3f3e93f1ead134072d27d0914d54c27" id="r_ab3f3e93f1ead134072d27d0914d54c27"><td class="memItemLeft" align="right" valign="top">constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3f3e93f1ead134072d27d0914d54c27">ALPACA_CHANNELS</a> = static_cast&lt;size_t&gt;(AlpacaChannel::__COUNT__)</td></tr>
 <tr class="memitem:a2c8228666a1d3d9c1573aec49cb55c98" id="r_a2c8228666a1d3d9c1573aec49cb55c98"><td class="memItemLeft" align="right" valign="top">constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c8228666a1d3d9c1573aec49cb55c98">L2_PUBLISH_DEPTH</a> = 20</td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="a13b429ba2a3e9877fa3e6258eb418aa2" name="a13b429ba2a3e9877fa3e6258eb418aa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13b429ba2a3e9877fa3e6258eb418aa2">&#9670;&#160;</a></span>AlpacaChannel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffce">slick::sim::md_publisher::AlpacaChannel</a> = <a class="el" href="namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffce">slick::sim::exch::AlpacaChannel</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="alpaca__publisher_8hpp_source.html#l00022">22</a> of file <a class="el" href="alpaca__publisher_8hpp_source.html">alpaca_publisher.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a82222e3461d728dec4e362ffcc7ce70d" name="a82222e3461d728dec4e362ffcc7ce70d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a82222e3461d728dec4e362ffcc7ce70d">&#9670;&#160;</a></span>HyperliquidChannel</h2>
 
@@ -144,7 +165,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hyperliquid__publisher_8hpp_source.html#l00023">23</a> of file <a class="el" href="hyperliquid__publisher_8hpp_source.html">hyperliquid_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hyperliquid__publisher_8hpp_source.html#l00024">24</a> of file <a class="el" href="hyperliquid__publisher_8hpp_source.html">hyperliquid_publisher.hpp</a>.</p>
 
 </div>
 </div>
@@ -160,7 +181,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="coinbase__publisher_8hpp_source.html#l00020">20</a> of file <a class="el" href="coinbase__publisher_8hpp_source.html">coinbase_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="coinbase__publisher_8hpp_source.html#l00021">21</a> of file <a class="el" href="coinbase__publisher_8hpp_source.html">coinbase_publisher.hpp</a>.</p>
 
 </div>
 </div>
@@ -445,6 +466,30 @@ Variables</h2></td></tr>
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ab3f3e93f1ead134072d27d0914d54c27" name="ab3f3e93f1ead134072d27d0914d54c27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3f3e93f1ead134072d27d0914d54c27">&#9670;&#160;</a></span>ALPACA_CHANNELS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t slick::sim::md_publisher::ALPACA_CHANNELS = static_cast&lt;size_t&gt;(AlpacaChannel::__COUNT__)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="alpaca__publisher_8hpp_source.html#l00023">23</a> of file <a class="el" href="alpaca__publisher_8hpp_source.html">alpaca_publisher.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a2c8228666a1d3d9c1573aec49cb55c98" name="a2c8228666a1d3d9c1573aec49cb55c98"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2c8228666a1d3d9c1573aec49cb55c98">&#9670;&#160;</a></span>L2_PUBLISH_DEPTH</h2>
 

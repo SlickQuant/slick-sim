@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['json_0',['json',['../common_2order_8hpp.html#ab701e3ac61a85b337ec5c1abaad6742d',1,'json:&#160;order.hpp'],['../namespaceslick_1_1sim_1_1md__publisher.html#a8b58a55165a00dbeaee2db6e390c76ad',1,'slick::sim::md_publisher::json']]]
+  ['id_0',['Id',['../classslick_1_1sim_1_1order__gateway_1_1PendingResponses.html#aec7bcec7be860388520346b3af8ac953',1,'slick::sim::order_gateway::PendingResponses']]],
+  ['iorderbookobserver_1',['IOrderBookObserver',['../namespaceslick_1_1sim.html#a9d04c979c3ea45110806bc839e70882c',1,'slick::sim']]],
+  ['is_5ftransparent_2',['is_transparent',['../structslick_1_1sim_1_1utils_1_1StringViewHash.html#a466ac93c44b00edfa15b265a39982f26',1,'slick::sim::utils::StringViewHash::is_transparent'],['../structslick_1_1sim_1_1utils_1_1StringViewEq.html#ac3cbbf72b393b542db262dd39b818fb4',1,'slick::sim::utils::StringViewEq::is_transparent']]]
 ];

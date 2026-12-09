@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -150,7 +150,7 @@ Protected Member Functions</h2></td></tr>
 <p>Time: the sim runs on the wall clock. Pacing waits on it, and events are stamped with <a class="el" href="#a231b13ad700b4f1a189cf70b712aabcd" title="Wall time to stamp on the events of the packet being handled.">event_time_ns()</a> - the wall time their capture time maps to - not the capture's own time. <a class="el" href="structslick_1_1sim_1_1FeedStatusMessage.html#a7b00228051629ffe750031b5b883d249">FeedStatusMessage::current_ns</a> reports the capture time.</p>
 <p>Threads: <a class="el" href="#a75294172354c67ae7b9abc5a9906f0e2" title="Exchange thread: serves control requests, advances the state machine and feeds the handler what is du...">poll()</a> and everything virtual run on the exchange thread, like every feed. The control channel and the capture reader have threads of their own. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00081">81</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00080">80</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="af795ec6849b9808f63771e85ae6f77ed" name="af795ec6849b9808f63771e85ae6f77ed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af795ec6849b9808f63771e85ae6f77ed">&#9670;&#160;</a></span>PcapFeedBase()</h2>
@@ -188,9 +188,9 @@ Protected Member Functions</h2></td></tr>
 
 <p><span class="tt">gate</span> is shared with the market-data publisher, which holds market data back until it opens. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00142">142</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00097">97</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__feed_8hpp_source.html#l00041">slick::sim::md_feed::PcapFeedConfig::control_max_connections</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00039">slick::sim::md_feed::PcapFeedConfig::control_port</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00096">name()</a>, and <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__feed_8hpp_source.html#l00042">slick::sim::md_feed::PcapFeedConfig::control_max_connections</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00040">slick::sim::md_feed::PcapFeedConfig::control_port</a>, <a class="el" href="pcap__feed_8hpp_source.html#l00095">name()</a>, and <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>.</p>
 
 </div>
 </div>
@@ -217,9 +217,9 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00162">162</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00117">117</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="pcap__feed_8cpp_source.html#l00177">stop()</a>.</p>
+<p class="reference">References <a class="el" href="pcap__feed_8cpp_source.html#l00132">stop()</a>.</p>
 
 </div>
 </div>
@@ -251,7 +251,7 @@ Protected Member Functions</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#ae15d9d0f259c5ba939b12d0107b800fb">slick::sim::md_feed::MDFeed</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00103">103</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00102">102</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 </div>
 </div>
@@ -280,7 +280,7 @@ Protected Member Functions</h2></td></tr>
 
 <p>The listening port of the control channel (0 before <a class="el" href="#aacb09095d92fe47992a8eb346c2b5c70">start()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00100">100</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00099">99</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 </div>
 </div>
@@ -310,7 +310,7 @@ Protected Member Functions</h2></td></tr>
 <p>What the handler has done so far, for the log at READY and at the end: packets, gaps, resting orders. </p>
 <p><a class="el" href="structslick_1_1sim_1_1Empty.html">Empty</a> for nothing to say. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00119">119</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00118">118</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 </div>
 </div>
@@ -340,7 +340,7 @@ Protected Member Functions</h2></td></tr>
 <p>Wall time to stamp on the events of the packet being handled. </p>
 <p>Meant to be read from the <a class="el" href="#ad7139aa3b1812d85d954c941cfbfe610" title="Hands one captured packet to the venue&#39;s protocol handler.">on_packet()</a> callbacks the handler makes. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00107">107</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00106">106</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 </div>
 </div>
@@ -369,7 +369,7 @@ Protected Member Functions</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#a711755daf56aa651a576aea0e9013b2d">slick::sim::md_feed::MDFeed</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00097">97</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00096">96</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 <p class="reference">References <a class="el" href="md__feed_8hpp_source.html#l00015">slick::sim::md_feed::PCAP</a>.</p>
 
@@ -402,7 +402,7 @@ Protected Member Functions</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#a1355445f5a7d6459bba6741f58a08b9a">slick::sim::md_feed::MDFeed</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00098">98</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00097">97</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 </div>
 </div>
@@ -429,9 +429,9 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00096">96</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00095">95</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00142">PcapFeedBase()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00097">PcapFeedBase()</a>.</p>
 
 </div>
 </div>
@@ -522,7 +522,7 @@ Protected Member Functions</h2></td></tr>
 <p><a class="el" href="main_8cpp.html#ac60f8b1361d1ed0c465d2ea9bcbfaee8">Exchange</a> thread: serves control requests, advances the state machine and feeds the handler what is due. </p>
 <p>Bounded work per call. </p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00243">243</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00198">198</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00021">slick::sim::ERROR</a>, <a class="el" href="control__messages_8hpp_source.html#l00020">slick::sim::FINISHED</a>, <a class="el" href="control__messages_8hpp_source.html#l00015">slick::sim::IDLE</a>, <a class="el" href="control__messages_8hpp_source.html#l00016">slick::sim::LOADING</a>, <a class="el" href="control__messages_8hpp_source.html#l00018">slick::sim::READY</a>, and <a class="el" href="control__messages_8hpp_source.html#l00017">slick::sim::SYNCING</a>.</p>
 
@@ -553,7 +553,7 @@ Protected Member Functions</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#aa8dcb80243a0fe18a775438f869e9a9c">slick::sim::md_feed::MDFeed</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00166">166</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00121">121</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="control__messages_8hpp_source.html#l00021">slick::sim::ERROR</a>, and <a class="el" href="control__messages_8hpp_source.html#l00016">slick::sim::LOADING</a>.</p>
 
@@ -582,7 +582,7 @@ Protected Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00095">95</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8hpp_source.html#l00094">94</a> of file <a class="el" href="pcap__feed_8hpp_source.html">pcap_feed.hpp</a>.</p>
 
 </div>
 </div>
@@ -611,9 +611,9 @@ Protected Member Functions</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1sim_1_1md__feed_1_1MDFeed.html#abed8173927c5afd791dd41c043731509">slick::sim::md_feed::MDFeed</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00177">177</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="pcap__feed_8cpp_source.html#l00132">132</a> of file <a class="el" href="pcap__feed_8cpp_source.html">pcap_feed.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00162">~PcapFeedBase()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="pcap__feed_8cpp_source.html#l00117">~PcapFeedBase()</a>.</p>
 
 </div>
 </div>

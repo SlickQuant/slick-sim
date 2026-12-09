@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -111,6 +111,8 @@ Classes</h2></td></tr>
 <tr class="memitem:TradedCredit" id="r_TradedCredit"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1exch_1_1TradedCredit.html">TradedCredit</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Quantity one trade print removed from phantom liquidity at one price, kept until a level update stamped at or after it accounts for it.  <a href="structslick_1_1sim_1_1exch_1_1TradedCredit.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Symbol" id="r_Symbol"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structslick_1_1sim_1_1exch_1_1Symbol.html">Symbol</a></td></tr>
+<tr class="memitem:AlpacaExchange" id="r_AlpacaExchange"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1exch_1_1AlpacaExchange.html">AlpacaExchange</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alpaca, self-contained: clients trade the configured stocks and crypto pairs against each other.  <a href="classslick_1_1sim_1_1exch_1_1AlpacaExchange.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CoinbaseExchange" id="r_CoinbaseExchange"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html">CoinbaseExchange</a></td></tr>
 <tr class="memitem:HyperliquidExchange" id="r_HyperliquidExchange"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html">HyperliquidExchange</a></td></tr>
 </table><table class="memberdecls">
@@ -125,6 +127,12 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
+<tr class="memitem:a26bb89d6175e805a8de3d9013689ffce" id="r_a26bb89d6175e805a8de3d9013689ffce"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26bb89d6175e805a8de3d9013689ffce">AlpacaChannel</a> : uint8_t { <a class="el" href="#a26bb89d6175e805a8de3d9013689ffcea34307df0f797ed7940a1df8f8dfb838d">TRADES</a> = 0
+, <a class="el" href="#a26bb89d6175e805a8de3d9013689ffcea81aa5e0d6fd5b222f7c90c54a126604b">QUOTES</a> = 1
+, <a class="el" href="#a26bb89d6175e805a8de3d9013689ffceabdb91f9df9461dd58050316fb070419b">ORDERBOOKS</a> = 2
+, <a class="el" href="#a26bb89d6175e805a8de3d9013689ffceac24f1659ef8e96af67e4a7d8663a3efb">__COUNT__</a> = 3
+ }</td></tr>
+<tr class="memdesc:a26bb89d6175e805a8de3d9013689ffce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The market-data channels the Alpaca adapter serves.  <a href="#a26bb89d6175e805a8de3d9013689ffce">More...</a><br /></td></tr>
 <tr class="memitem:aaeabff7f3f29d93d7ac5a578b8acf929" id="r_aaeabff7f3f29d93d7ac5a578b8acf929"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaeabff7f3f29d93d7ac5a578b8acf929">EventType</a> : uint8_t { <a class="el" href="#aaeabff7f3f29d93d7ac5a578b8acf929a7d3d2ab47ce9fd37525aa4edfdf9ccec">LEVEL_UPDATE</a>
 , <a class="el" href="#aaeabff7f3f29d93d7ac5a578b8acf929a3a5373f7c1598b9e251273833f5bca21">TRADE</a>
  }</td></tr>
@@ -190,6 +198,39 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a26bb89d6175e805a8de3d9013689ffce" name="a26bb89d6175e805a8de3d9013689ffce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26bb89d6175e805a8de3d9013689ffce">&#9670;&#160;</a></span>AlpacaChannel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a26bb89d6175e805a8de3d9013689ffce">slick::sim::exch::AlpacaChannel</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The market-data channels the Alpaca adapter serves. </p>
+<p>Split out so the publisher can name it without including the exchange. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a26bb89d6175e805a8de3d9013689ffcea34307df0f797ed7940a1df8f8dfb838d" name="a26bb89d6175e805a8de3d9013689ffcea34307df0f797ed7940a1df8f8dfb838d"></a>TRADES&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a26bb89d6175e805a8de3d9013689ffcea81aa5e0d6fd5b222f7c90c54a126604b" name="a26bb89d6175e805a8de3d9013689ffcea81aa5e0d6fd5b222f7c90c54a126604b"></a>QUOTES&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a26bb89d6175e805a8de3d9013689ffceabdb91f9df9461dd58050316fb070419b" name="a26bb89d6175e805a8de3d9013689ffceabdb91f9df9461dd58050316fb070419b"></a>ORDERBOOKS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a26bb89d6175e805a8de3d9013689ffceac24f1659ef8e96af67e4a7d8663a3efb" name="a26bb89d6175e805a8de3d9013689ffceac24f1659ef8e96af67e4a7d8663a3efb"></a>__COUNT__&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="alpaca__channels_8hpp_source.html#l00009">9</a> of file <a class="el" href="alpaca__channels_8hpp_source.html">alpaca_channels.hpp</a>.</p>
+
+</div>
+</div>
 <a id="aaeabff7f3f29d93d7ac5a578b8acf929" name="aaeabff7f3f29d93d7ac5a578b8acf929"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaeabff7f3f29d93d7ac5a578b8acf929">&#9670;&#160;</a></span>EventType</h2>
 

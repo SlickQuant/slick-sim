@@ -23,6 +23,8 @@ var namespaceslick_1_1sim_1_1order__gateway =
     [ "RestWsOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway" ],
     [ "RetransmitRing", "classslick_1_1sim_1_1order__gateway_1_1RetransmitRing.html", "classslick_1_1sim_1_1order__gateway_1_1RetransmitRing" ],
     [ "TcpOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway" ],
+    [ "AlpacaStreamData", "structslick_1_1sim_1_1order__gateway_1_1AlpacaStreamData.html", "structslick_1_1sim_1_1order__gateway_1_1AlpacaStreamData" ],
+    [ "AlpacaOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway" ],
     [ "CoinbaseRestOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway" ],
     [ "PerSocketData", "structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html", "structslick_1_1sim_1_1order__gateway_1_1PerSocketData" ],
     [ "CoinbaseWebsocketOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway" ],

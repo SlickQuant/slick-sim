@@ -10,6 +10,7 @@ var namespaceslick_1_1sim =
     [ "md_feed", "namespaceslick_1_1sim_1_1md__feed.html", "namespaceslick_1_1sim_1_1md__feed" ],
     [ "order_gateway", "namespaceslick_1_1sim_1_1order__gateway.html", "namespaceslick_1_1sim_1_1order__gateway" ],
     [ "utils", "namespaceslick_1_1sim_1_1utils.html", "namespaceslick_1_1sim_1_1utils" ],
+    [ "alpaca", "namespaceslick_1_1sim_1_1alpaca.html", "namespaceslick_1_1sim_1_1alpaca" ],
     [ "ControlHeader", "structslick_1_1sim_1_1ControlHeader.html", "structslick_1_1sim_1_1ControlHeader" ],
     [ "FeedStatusMessage", "structslick_1_1sim_1_1FeedStatusMessage.html", "structslick_1_1sim_1_1FeedStatusMessage" ],
     [ "StartMessage", "structslick_1_1sim_1_1StartMessage.html", "structslick_1_1sim_1_1StartMessage" ],
@@ -289,6 +290,7 @@ var namespaceslick_1_1sim =
       [ "COINBASE", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a57b6f0001946a1f2d9e066997dd40857", null ],
       [ "HYPERLIQUID", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a21471b47e6a3b5d0f3a3c0db6f4031ae", null ],
       [ "STOCK", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a1ae15bfe46e04cf8f7283caacffce17f", null ],
+      [ "ALPACA", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a1ef7d8978bc875e63b18dcc067927891", null ],
       [ "__COUNT__", "namespaceslick_1_1sim.html#a2e99a148afa0fe8ce39517deb691df04a8a593195a5b868135def50740adfd9c1", null ]
     ] ],
     [ "build_proxied_response", "namespaceslick_1_1sim.html#ac5b21373c9c2df58813575cb6ed29239", null ],

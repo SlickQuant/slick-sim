@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 606;
+var viewWidth = 763;
 var viewHeight = 750;
 var sectionId = 'dynsection-0';
 </script>
@@ -59,31 +59,31 @@ var sectionId = 'dynsection-0';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title=" ">
-<polygon fill="#999999" stroke="none" points="438.25,-742 305,-742 305,-557.75 438.25,-557.75 438.25,-742"/>
-<text xml:space="preserve" text-anchor="start" x="309" y="-728.5" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
-<text xml:space="preserve" text-anchor="start" x="333.38" y="-715.75" font-family="Helvetica,sans-Serif" font-size="10.00">::OrderGateway</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-699" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-699" font-family="Helvetica,sans-Serif" font-size="10.00">venue_</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-682.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-682.25" font-family="Helvetica,sans-Serif" font-size="10.00">request_queue_</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-665.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-665.5" font-family="Helvetica,sans-Serif" font-size="10.00">response_queue_</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-648.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-648.75" font-family="Helvetica,sans-Serif" font-size="10.00">OrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-632" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-632" font-family="Helvetica,sans-Serif" font-size="10.00">~OrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-615.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-615.25" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-598.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-598.5" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-581.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-581.75" font-family="Helvetica,sans-Serif" font-size="10.00">get_request_queue()</text>
-<text xml:space="preserve" text-anchor="start" x="310.25" y="-565" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="323.75" y="-565" font-family="Helvetica,sans-Serif" font-size="10.00">get_response_queue()</text>
-<polygon fill="#666666" stroke="#666666" points="305,-710.5 305,-710.5 438.25,-710.5 438.25,-710.5 305,-710.5"/>
-<polygon fill="#666666" stroke="#666666" points="305,-660.25 305,-660.25 321.75,-660.25 321.75,-660.25 305,-660.25"/>
-<polygon fill="#666666" stroke="#666666" points="321.75,-660.25 321.75,-660.25 438.25,-660.25 438.25,-660.25 321.75,-660.25"/>
-<polygon fill="none" stroke="#666666" points="305,-557.75 305,-742 438.25,-742 438.25,-557.75 305,-557.75"/>
+<polygon fill="#999999" stroke="none" points="491.38,-742 358.12,-742 358.12,-557.75 491.38,-557.75 491.38,-742"/>
+<text xml:space="preserve" text-anchor="start" x="362.12" y="-728.5" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
+<text xml:space="preserve" text-anchor="start" x="386.5" y="-715.75" font-family="Helvetica,sans-Serif" font-size="10.00">::OrderGateway</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-699" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-699" font-family="Helvetica,sans-Serif" font-size="10.00">venue_</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-682.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-682.25" font-family="Helvetica,sans-Serif" font-size="10.00">request_queue_</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-665.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-665.5" font-family="Helvetica,sans-Serif" font-size="10.00">response_queue_</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-648.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-648.75" font-family="Helvetica,sans-Serif" font-size="10.00">OrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-632" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-632" font-family="Helvetica,sans-Serif" font-size="10.00">~OrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-615.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-615.25" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-598.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-598.5" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-581.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-581.75" font-family="Helvetica,sans-Serif" font-size="10.00">get_request_queue()</text>
+<text xml:space="preserve" text-anchor="start" x="363.38" y="-565" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="376.88" y="-565" font-family="Helvetica,sans-Serif" font-size="10.00">get_response_queue()</text>
+<polygon fill="#666666" stroke="#666666" points="358.12,-710.5 358.12,-710.5 491.38,-710.5 491.38,-710.5 358.12,-710.5"/>
+<polygon fill="#666666" stroke="#666666" points="358.12,-660.25 358.12,-660.25 374.88,-660.25 374.88,-660.25 358.12,-660.25"/>
+<polygon fill="#666666" stroke="#666666" points="374.88,-660.25 374.88,-660.25 491.38,-660.25 491.38,-660.25 374.88,-660.25"/>
+<polygon fill="none" stroke="#666666" points="358.12,-557.75 358.12,-742 491.38,-742 491.38,-557.75 358.12,-557.75"/>
 </a>
 </g>
 </g>
@@ -91,35 +91,37 @@ var sectionId = 'dynsection-0';
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="none" points="365.25,-454.75 222,-454.75 222,-237 365.25,-237 365.25,-454.75"/>
-<text xml:space="preserve" text-anchor="start" x="231" y="-441.25" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
-<text xml:space="preserve" text-anchor="start" x="237" y="-428.5" font-family="Helvetica,sans-Serif" font-size="10.00">::RestWsOrderGateway</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-411.75" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-411.75" font-family="Helvetica,sans-Serif" font-size="10.00">thread_</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-395" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-395" font-family="Helvetica,sans-Serif" font-size="10.00">listen_socket_</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-378.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-378.25" font-family="Helvetica,sans-Serif" font-size="10.00">loop_</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-361.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-361.5" font-family="Helvetica,sans-Serif" font-size="10.00">port_</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-344.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-344.75" font-family="Helvetica,sans-Serif" font-size="10.00">RestWsOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-328" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-328" font-family="Helvetica,sans-Serif" font-size="10.00">~RestWsOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-311.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-311.25" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-277.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-277.75" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-261" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-261" font-family="Helvetica,sans-Serif" font-size="10.00">setup_routes()</text>
-<text xml:space="preserve" text-anchor="start" x="226" y="-244.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="238.25" y="-244.25" font-family="Helvetica,sans-Serif" font-size="10.00">on_listen_socket()</text>
-<polygon fill="#666666" stroke="#666666" points="222,-423.25 222,-423.25 365.25,-423.25 365.25,-423.25 222,-423.25"/>
-<polygon fill="#666666" stroke="#666666" points="222,-356.25 222,-356.25 236.25,-356.25 236.25,-356.25 222,-356.25"/>
-<polygon fill="#666666" stroke="#666666" points="236.25,-356.25 236.25,-356.25 365.25,-356.25 365.25,-356.25 236.25,-356.25"/>
-<polygon fill="none" stroke="#666666" points="222,-237 222,-454.75 365.25,-454.75 365.25,-237 222,-237"/>
+<polygon fill="white" stroke="none" points="418.38,-463.12 275.12,-463.12 275.12,-228.62 418.38,-228.62 418.38,-463.12"/>
+<text xml:space="preserve" text-anchor="start" x="284.12" y="-449.62" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
+<text xml:space="preserve" text-anchor="start" x="290.12" y="-436.88" font-family="Helvetica,sans-Serif" font-size="10.00">::RestWsOrderGateway</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-420.12" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-420.12" font-family="Helvetica,sans-Serif" font-size="10.00">thread_</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-403.38" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-403.38" font-family="Helvetica,sans-Serif" font-size="10.00">app_</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-386.62" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-386.62" font-family="Helvetica,sans-Serif" font-size="10.00">listen_socket_</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-369.88" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-369.88" font-family="Helvetica,sans-Serif" font-size="10.00">loop_</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-353.12" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-353.12" font-family="Helvetica,sans-Serif" font-size="10.00">port_</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-336.38" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-336.38" font-family="Helvetica,sans-Serif" font-size="10.00">RestWsOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-319.62" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-319.62" font-family="Helvetica,sans-Serif" font-size="10.00">~RestWsOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-302.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-302.88" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-286.12" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-286.12" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-269.38" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-269.38" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-252.62" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-252.62" font-family="Helvetica,sans-Serif" font-size="10.00">setup_routes()</text>
+<text xml:space="preserve" text-anchor="start" x="279.12" y="-235.88" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="291.38" y="-235.88" font-family="Helvetica,sans-Serif" font-size="10.00">on_listen_socket()</text>
+<polygon fill="#666666" stroke="#666666" points="275.12,-431.62 275.12,-431.62 418.38,-431.62 418.38,-431.62 275.12,-431.62"/>
+<polygon fill="#666666" stroke="#666666" points="275.12,-347.88 275.12,-347.88 289.38,-347.88 289.38,-347.88 275.12,-347.88"/>
+<polygon fill="#666666" stroke="#666666" points="289.38,-347.88 289.38,-347.88 418.38,-347.88 418.38,-347.88 289.38,-347.88"/>
+<polygon fill="none" stroke="#666666" points="275.12,-228.62 275.12,-463.12 418.38,-463.12 418.38,-228.62 275.12,-228.62"/>
 </a>
 </g>
 </g>
@@ -127,91 +129,91 @@ var sectionId = 'dynsection-0';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M345.33,-547.05C337.65,-517.34 329.25,-484.79 321.48,-454.72"/>
-<polygon fill="none" stroke="#63b8ff" points="341.85,-547.58 347.74,-556.39 348.63,-545.83 341.85,-547.58"/>
+<path fill="none" stroke="#63b8ff" d="M398.4,-546.85C391.43,-519.87 383.86,-490.56 376.72,-462.9"/>
+<polygon fill="none" stroke="#63b8ff" points="394.97,-547.58 400.86,-556.39 401.75,-545.83 394.97,-547.58"/>
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html" target="_top" xlink:title="The transport half of a binary order&#45;entry gateway: a TCP server that hands a venue&#39;s protocol whole ...">
-<polygon fill="white" stroke="none" points="517.75,-521.75 383.5,-521.75 383.5,-170 517.75,-170 517.75,-521.75"/>
-<text xml:space="preserve" text-anchor="start" x="388" y="-508.25" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
-<text xml:space="preserve" text-anchor="start" x="404.5" y="-495.5" font-family="Helvetica,sans-Serif" font-size="10.00">::TcpOrderGateway</text>
-<text xml:space="preserve" text-anchor="start" x="449.12" y="-478.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-462" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-462" font-family="Helvetica,sans-Serif" font-size="10.00">TcpOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-445.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-445.25" font-family="Helvetica,sans-Serif" font-size="10.00">~TcpOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-428.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-428.5" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-411.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-411.75" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-395" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-395" font-family="Helvetica,sans-Serif" font-size="10.00">listen_port()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-378.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-378.25" font-family="Helvetica,sans-Serif" font-size="10.00">onClientConnected()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-361.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-361.5" font-family="Helvetica,sans-Serif" font-size="10.00">onClientDisconnected()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-344.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-344.75" font-family="Helvetica,sans-Serif" font-size="10.00">onClientData()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-328" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-328" font-family="Helvetica,sans-Serif" font-size="10.00">onPoll()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-311.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-311.25" font-family="Helvetica,sans-Serif" font-size="10.00">on_connect()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">on_disconnect()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-277.75" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-277.75" font-family="Helvetica,sans-Serif" font-size="10.00">on_data()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-261" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-261" font-family="Helvetica,sans-Serif" font-size="10.00">on_response()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-244.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-244.25" font-family="Helvetica,sans-Serif" font-size="10.00">on_poll()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-227.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-227.5" font-family="Helvetica,sans-Serif" font-size="10.00">send()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-210.75" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-210.75" font-family="Helvetica,sans-Serif" font-size="10.00">close()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">reserve_request()</text>
-<text xml:space="preserve" text-anchor="start" x="387.5" y="-177.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
-<text xml:space="preserve" text-anchor="start" x="399.75" y="-177.25" font-family="Helvetica,sans-Serif" font-size="10.00">publish_request()</text>
-<polygon fill="#666666" stroke="#666666" points="383.5,-490.25 383.5,-490.25 517.75,-490.25 517.75,-490.25 383.5,-490.25"/>
-<polygon fill="#666666" stroke="#666666" points="383.5,-473.5 383.5,-473.5 517.75,-473.5 517.75,-473.5 383.5,-473.5"/>
-<polygon fill="none" stroke="#666666" points="383.5,-170 383.5,-521.75 517.75,-521.75 517.75,-170 383.5,-170"/>
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html" target="_top" xlink:title="The transport half of a binary order&#45;entry gateway: a TCP server that hands a venue&#39;s protocol whole ...">
+<polygon fill="white" stroke="none" points="570.88,-521.75 436.62,-521.75 436.62,-170 570.88,-170 570.88,-521.75"/>
+<text xml:space="preserve" text-anchor="start" x="441.12" y="-508.25" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
+<text xml:space="preserve" text-anchor="start" x="457.62" y="-495.5" font-family="Helvetica,sans-Serif" font-size="10.00">::TcpOrderGateway</text>
+<text xml:space="preserve" text-anchor="start" x="502.25" y="-478.75" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-462" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-462" font-family="Helvetica,sans-Serif" font-size="10.00">TcpOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-445.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-445.25" font-family="Helvetica,sans-Serif" font-size="10.00">~TcpOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-428.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-428.5" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-411.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-411.75" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-395" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-395" font-family="Helvetica,sans-Serif" font-size="10.00">listen_port()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-378.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-378.25" font-family="Helvetica,sans-Serif" font-size="10.00">onClientConnected()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-361.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-361.5" font-family="Helvetica,sans-Serif" font-size="10.00">onClientDisconnected()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-344.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-344.75" font-family="Helvetica,sans-Serif" font-size="10.00">onClientData()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-328" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-328" font-family="Helvetica,sans-Serif" font-size="10.00">onPoll()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-311.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-311.25" font-family="Helvetica,sans-Serif" font-size="10.00">on_connect()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">on_disconnect()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-277.75" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-277.75" font-family="Helvetica,sans-Serif" font-size="10.00">on_data()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-261" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-261" font-family="Helvetica,sans-Serif" font-size="10.00">on_response()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-244.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-244.25" font-family="Helvetica,sans-Serif" font-size="10.00">on_poll()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-227.5" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-227.5" font-family="Helvetica,sans-Serif" font-size="10.00">send()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-210.75" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-210.75" font-family="Helvetica,sans-Serif" font-size="10.00">close()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-194" font-family="Helvetica,sans-Serif" font-size="10.00">reserve_request()</text>
+<text xml:space="preserve" text-anchor="start" x="440.62" y="-177.25" font-family="Helvetica,sans-Serif" font-size="10.00">#</text>
+<text xml:space="preserve" text-anchor="start" x="452.88" y="-177.25" font-family="Helvetica,sans-Serif" font-size="10.00">publish_request()</text>
+<polygon fill="#666666" stroke="#666666" points="436.62,-490.25 436.62,-490.25 570.88,-490.25 570.88,-490.25 436.62,-490.25"/>
+<polygon fill="#666666" stroke="#666666" points="436.62,-473.5 436.62,-473.5 570.88,-473.5 570.88,-473.5 436.62,-473.5"/>
+<polygon fill="none" stroke="#666666" points="436.62,-170 436.62,-521.75 570.88,-521.75 570.88,-170 436.62,-170"/>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node6 -->
-<g id="edge5_Node000001_Node000006" class="edge">
-<title>Node1&#45;&gt;Node6</title>
-<g id="a_edge5_Node000001_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M398.33,-546.79C400.48,-538.57 402.69,-530.13 404.92,-521.59"/>
-<polygon fill="none" stroke="#63b8ff" points="394.96,-545.83 395.82,-556.39 401.73,-547.6 394.96,-545.83"/>
+<!-- Node1&#45;&gt;Node7 -->
+<g id="edge6_Node000001_Node000007" class="edge">
+<title>Node1&#45;&gt;Node7</title>
+<g id="a_edge6_Node000001_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M451.45,-546.79C453.6,-538.57 455.81,-530.13 458.05,-521.59"/>
+<polygon fill="none" stroke="#63b8ff" points="448.09,-545.83 448.94,-556.39 454.86,-547.6 448.09,-545.83"/>
 </a>
 </g>
 </g>
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="none" points="173.25,-134 0,-134 0,0 173.25,0 173.25,-134"/>
-<text xml:space="preserve" text-anchor="start" x="15" y="-120.5" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
-<text xml:space="preserve" text-anchor="start" x="15" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">::CoinbaseRestOrderGateway</text>
-<text xml:space="preserve" text-anchor="start" x="85.12" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<g id="a_Node000003"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway.html" target="_top" xlink:title="Alpaca&#39;s trading API: REST under /v2 and the trade_updates socket on /stream, on one port as Alpaca s...">
+<polygon fill="white" stroke="none" points="139.5,-134 0,-134 0,0 139.5,0 139.5,-134"/>
+<text xml:space="preserve" text-anchor="start" x="7.12" y="-120.5" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">::AlpacaOrderGateway</text>
+<text xml:space="preserve" text-anchor="start" x="68.25" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="16.25" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">CoinbaseRestOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="16.25" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">AlpacaOrderGateway()</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="16.25" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">~CoinbaseRestOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="16.25" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">~AlpacaOrderGateway()</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
 <text xml:space="preserve" text-anchor="start" x="16.25" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="16.25" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
+<text xml:space="preserve" text-anchor="start" x="16.25" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="16.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">authenticate()</text>
-<polygon fill="#666666" stroke="#666666" points="0,-102.5 0,-102.5 173.25,-102.5 173.25,-102.5 0,-102.5"/>
-<polygon fill="#666666" stroke="#666666" points="0,-85.75 0,-85.75 173.25,-85.75 173.25,-85.75 0,-85.75"/>
-<polygon fill="none" stroke="#666666" points="0,0 0,-134 173.25,-134 173.25,0 0,0"/>
+<text xml:space="preserve" text-anchor="start" x="16.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
+<polygon fill="#666666" stroke="#666666" points="0,-102.5 0,-102.5 139.5,-102.5 139.5,-102.5 0,-102.5"/>
+<polygon fill="#666666" stroke="#666666" points="0,-85.75 0,-85.75 139.5,-85.75 139.5,-85.75 0,-85.75"/>
+<polygon fill="none" stroke="#666666" points="0,0 0,-134 139.5,-134 139.5,0 0,0"/>
 </a>
 </g>
 </g>
@@ -219,32 +221,32 @@ var sectionId = 'dynsection-0';
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M215.35,-240.18C188.61,-204.41 159.46,-165.43 135.68,-133.62"/>
-<polygon fill="none" stroke="#63b8ff" points="212.4,-242.08 221.19,-247.99 218.01,-237.89 212.4,-242.08"/>
+<path fill="none" stroke="#63b8ff" d="M267.46,-265.62C225.73,-223.91 175.17,-173.37 135.62,-133.84"/>
+<polygon fill="none" stroke="#63b8ff" points="264.8,-267.91 274.35,-272.5 269.75,-262.96 264.8,-267.91"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="none" points="395.62,-134 191.62,-134 191.62,0 395.62,0 395.62,-134"/>
-<text xml:space="preserve" text-anchor="start" x="206.62" y="-120.5" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
-<text xml:space="preserve" text-anchor="start" x="206.62" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">::CoinbaseWebsocketOrderGateway</text>
-<text xml:space="preserve" text-anchor="start" x="292.12" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="195.62" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="207.88" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">CoinbaseWebsocketOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="195.62" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="207.88" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">~CoinbaseWebsocketOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="195.62" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="207.88" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
-<text xml:space="preserve" text-anchor="start" x="195.62" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="207.88" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
-<text xml:space="preserve" text-anchor="start" x="195.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="207.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
-<polygon fill="#666666" stroke="#666666" points="191.62,-102.5 191.62,-102.5 395.62,-102.5 395.62,-102.5 191.62,-102.5"/>
-<polygon fill="#666666" stroke="#666666" points="191.62,-85.75 191.62,-85.75 395.62,-85.75 395.62,-85.75 191.62,-85.75"/>
-<polygon fill="none" stroke="#666666" points="191.62,0 191.62,-134 395.62,-134 395.62,0 191.62,0"/>
+<g id="a_Node000004"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="none" points="330.38,-134 157.12,-134 157.12,0 330.38,0 330.38,-134"/>
+<text xml:space="preserve" text-anchor="start" x="172.12" y="-120.5" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
+<text xml:space="preserve" text-anchor="start" x="172.12" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">::CoinbaseRestOrderGateway</text>
+<text xml:space="preserve" text-anchor="start" x="242.25" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="161.12" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="173.38" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">CoinbaseRestOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="161.12" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="173.38" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">~CoinbaseRestOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="161.12" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="173.38" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
+<text xml:space="preserve" text-anchor="start" x="161.12" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="173.38" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
+<text xml:space="preserve" text-anchor="start" x="161.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="173.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">authenticate()</text>
+<polygon fill="#666666" stroke="#666666" points="157.12,-102.5 157.12,-102.5 330.38,-102.5 330.38,-102.5 157.12,-102.5"/>
+<polygon fill="#666666" stroke="#666666" points="157.12,-85.75 157.12,-85.75 330.38,-85.75 330.38,-85.75 157.12,-85.75"/>
+<polygon fill="none" stroke="#666666" points="157.12,0 157.12,-134 330.38,-134 330.38,0 157.12,0"/>
 </a>
 </g>
 </g>
@@ -252,28 +254,32 @@ var sectionId = 'dynsection-0';
 <g id="edge3_Node000002_Node000004" class="edge">
 <title>Node2&#45;&gt;Node4</title>
 <g id="a_edge3_Node000002_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M293.62,-225.54C293.62,-194.14 293.62,-161.41 293.62,-133.97"/>
-<polygon fill="none" stroke="#63b8ff" points="290.13,-225.52 293.63,-235.52 297.13,-225.52 290.13,-225.52"/>
+<path fill="none" stroke="#63b8ff" d="M299.54,-217.97C288.71,-188.86 277.63,-159.07 268.22,-133.78"/>
+<polygon fill="none" stroke="#63b8ff" points="296.22,-219.09 302.99,-227.24 302.78,-216.65 296.22,-219.09"/>
 </a>
 </g>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1HyperliquidRestOrderGateway.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="none" points="597.88,-117.25 413.38,-117.25 413.38,-16.75 597.88,-16.75 597.88,-117.25"/>
-<text xml:space="preserve" text-anchor="start" x="428.38" y="-103.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
-<text xml:space="preserve" text-anchor="start" x="428.38" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00">::HyperliquidRestOrderGateway</text>
-<text xml:space="preserve" text-anchor="start" x="504.12" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-<text xml:space="preserve" text-anchor="start" x="417.38" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="429.62" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">HyperliquidRestOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="417.38" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="429.62" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">~HyperliquidRestOrderGateway()</text>
-<text xml:space="preserve" text-anchor="start" x="417.38" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="429.62" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
-<polygon fill="#666666" stroke="#666666" points="413.38,-85.75 413.38,-85.75 597.88,-85.75 597.88,-85.75 413.38,-85.75"/>
-<polygon fill="#666666" stroke="#666666" points="413.38,-69 413.38,-69 597.88,-69 597.88,-69 413.38,-69"/>
-<polygon fill="none" stroke="#666666" points="413.38,-16.75 413.38,-117.25 597.88,-117.25 597.88,-16.75 413.38,-16.75"/>
+<g id="a_Node000005"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="none" points="552.75,-134 348.75,-134 348.75,0 552.75,0 552.75,-134"/>
+<text xml:space="preserve" text-anchor="start" x="363.75" y="-120.5" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
+<text xml:space="preserve" text-anchor="start" x="363.75" y="-107.75" font-family="Helvetica,sans-Serif" font-size="10.00">::CoinbaseWebsocketOrderGateway</text>
+<text xml:space="preserve" text-anchor="start" x="449.25" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="352.75" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="365" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">CoinbaseWebsocketOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="352.75" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="365" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">~CoinbaseWebsocketOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="352.75" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="365" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
+<text xml:space="preserve" text-anchor="start" x="352.75" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="365" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">start()</text>
+<text xml:space="preserve" text-anchor="start" x="352.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="365" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">stop()</text>
+<polygon fill="#666666" stroke="#666666" points="348.75,-102.5 348.75,-102.5 552.75,-102.5 552.75,-102.5 348.75,-102.5"/>
+<polygon fill="#666666" stroke="#666666" points="348.75,-85.75 348.75,-85.75 552.75,-85.75 552.75,-85.75 348.75,-85.75"/>
+<polygon fill="none" stroke="#666666" points="348.75,0 348.75,-134 552.75,-134 552.75,0 348.75,0"/>
 </a>
 </g>
 </g>
@@ -281,8 +287,37 @@ var sectionId = 'dynsection-0';
 <g id="edge4_Node000002_Node000005" class="edge">
 <title>Node2&#45;&gt;Node5</title>
 <g id="a_edge4_Node000002_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M338.81,-226.94C349.05,-206.95 361,-187.14 374.62,-170 390.23,-150.37 410.35,-132.3 430.13,-117"/>
-<polygon fill="none" stroke="#63b8ff" points="335.76,-225.2 334.44,-235.72 342.03,-228.32 335.76,-225.2"/>
+<path fill="none" stroke="#63b8ff" d="M394.42,-217.97C405.35,-188.86 416.54,-159.07 426.04,-133.78"/>
+<polygon fill="none" stroke="#63b8ff" points="391.18,-216.65 390.94,-227.24 397.73,-219.11 391.18,-216.65"/>
+</a>
+</g>
+</g>
+<!-- Node6 -->
+<g id="Node000006" class="node">
+<title>Node6</title>
+<g id="a_Node000006"><a xlink:href="classslick_1_1sim_1_1order__gateway_1_1HyperliquidRestOrderGateway.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="none" points="755,-117.25 570.5,-117.25 570.5,-16.75 755,-16.75 755,-117.25"/>
+<text xml:space="preserve" text-anchor="start" x="585.5" y="-103.75" font-family="Helvetica,sans-Serif" font-size="10.00">slick::sim::order_gateway</text>
+<text xml:space="preserve" text-anchor="start" x="585.5" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00">::HyperliquidRestOrderGateway</text>
+<text xml:space="preserve" text-anchor="start" x="661.25" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<text xml:space="preserve" text-anchor="start" x="574.5" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="586.75" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">HyperliquidRestOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="574.5" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="586.75" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">~HyperliquidRestOrderGateway()</text>
+<text xml:space="preserve" text-anchor="start" x="574.5" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="586.75" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">type()</text>
+<polygon fill="#666666" stroke="#666666" points="570.5,-85.75 570.5,-85.75 755,-85.75 755,-85.75 570.5,-85.75"/>
+<polygon fill="#666666" stroke="#666666" points="570.5,-69 570.5,-69 755,-69 755,-69 570.5,-69"/>
+<polygon fill="none" stroke="#666666" points="570.5,-16.75 570.5,-117.25 755,-117.25 755,-16.75 570.5,-16.75"/>
+</a>
+</g>
+</g>
+<!-- Node2&#45;&gt;Node6 -->
+<g id="edge5_Node000002_Node000006" class="edge">
+<title>Node2&#45;&gt;Node6</title>
+<g id="a_edge5_Node000002_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M388.52,-218.71C399,-200.44 411.91,-183.33 427.75,-170 474.93,-130.28 505.46,-159.18 561.75,-134 572.46,-129.21 583.31,-123.36 593.74,-117.14"/>
+<polygon fill="none" stroke="#63b8ff" points="385.53,-216.88 383.83,-227.33 391.68,-220.22 385.53,-216.88"/>
 </a>
 </g>
 </g>

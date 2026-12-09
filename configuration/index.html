@@ -574,6 +574,8 @@
       
         
       
+        
+      
     
     
     
@@ -825,6 +827,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#alpaca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alpaca
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#complete-annotated-sample" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -948,6 +961,34 @@
     
   
     Hyperliquid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integration-alpaca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alpaca
   
 
     
@@ -1216,6 +1257,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#alpaca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alpaca
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#complete-annotated-sample" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1332,13 +1384,13 @@ underscore rather than a hyphen. The default will not find it.</p>
 erroring.</p>
 <p><code>exchanges</code> maps a venue key to that venue's configuration. A missing <code>exchanges</code> object makes the
 process print <code>Missing exchanges config</code> and exit with <code>EXIT_FAILURE</code>.</p>
-<p>Recognised venue keys are <strong><code>coinbase</code></strong> and <strong><code>hyperliquid</code></strong>, matched case-insensitively. A key is
+<p>Recognised venue keys are <strong><code>coinbase</code></strong>, <strong><code>hyperliquid</code></strong> and <strong><code>alpaca</code></strong>, matched case-insensitively. A key is
 resolved through the <a href="../extending/#6-register-the-venue">venue registry</a>, so it is recognised only if
 that adapter was compiled in — see the <code>SLICK_SIM_ENABLE_*</code> options in
 <a href="../extending/#7-wire-up-the-build">Adding an exchange</a>.</p>
 <p>An <strong>enabled</strong> key with no matching adapter is a fatal startup error naming the adapters the binary
 does carry. A block that is <code>"enabled": false</code> is skipped before the lookup, so it needs no adapter —
-which is why the committed sample's disabled <code>cme</code> entry still works.</p>
+which is why the committed sample's disabled <code>alpaca</code> entry works in a build without Alpaca.</p>
 <h2 id="per-exchange-keys">Per-exchange keys<a class="headerlink" href="#per-exchange-keys" title="Permanent link">&para;</a></h2>
 <p>Read by the <a href="https://github.com/SlickQuant/slick-sim/blob/main/src/exchange/exchange.cpp#L17-L32"><code>Exchange</code> base constructor</a>
 and <code>main.cpp</code>, so they apply to every venue.</p>
@@ -1449,8 +1501,8 @@ including against another order with no <code>user_id</code>. An unrecognised va
 SMP disabled rather than aborting startup. See
 <a href="../matching-engine/#self-match-prevention">Matching engine</a>.</p>
 <h3 id="matching_algorithm"><code>matching_algorithm</code><a class="headerlink" href="#matching_algorithm" title="Permanent link">&para;</a></h3>
-<p>Only CME and ICE read these keys, CME per segment and ICE per silo. Coinbase and Hyperliquid always
-match FIFO, and log a warning at startup if the keys are set.</p>
+<p>Only CME and ICE read these keys, CME per segment and ICE per silo. Coinbase, Hyperliquid and Alpaca
+always match FIFO, and log a warning at startup if the keys are set.</p>
 <table>
 <thead>
 <tr>
@@ -1549,13 +1601,14 @@ This supported mode uses the same order-entry and market-data APIs as live shado
 <p>To disable a feed without deleting the block, set <code>"enabled": false</code> on it.</p>
 <p>An exchange's enabled feeds are all live or all <a href="../pcap-replay/">pcap</a>, across its segments or
 silos: startup stops on a mix. The CLI's <a href="../cli/#commands"><code>feeds</code></a> lists what is enabled.</p>
-<p>The two venues treat feeds differently:</p>
+<p>The venues treat feeds differently:</p>
 <ul>
 <li><strong>Coinbase</strong> — the entry only sets an internal <code>use_live_feed_</code> flag. Feed objects are created
   lazily, one per symbol, when a client first subscribes. There is no symbol list in the config.</li>
 <li><strong>Hyperliquid</strong> — the feed object is built in the constructor from <code>coins</code>, and those coins are
   subscribed upstream at startup. <code>base_url</code> is the upstream WebSocket/REST host. Additional coins are
   added on demand when clients subscribe.</li>
+<li><strong>Alpaca</strong> — no feed yet, and an enabled entry fails startup.</li>
 </ul>
 <h2 id="coinbase">Coinbase<a class="headerlink" href="#coinbase" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">"coinbase"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -1761,63 +1814,205 @@ Neither has a configuration key.</p>
 <p>The publisher uses a different key name from the order gateway for the same concept. Setting
 <code>base_url</code> under <code>md_publisher</code> has no effect.</p>
 </div>
+<h2 id="alpaca">Alpaca<a class="headerlink" href="#alpaca" title="Permanent link">&para;</a></h2>
+<p>Self-contained only: clients trade against each other, and an enabled <code>md_feeds</code> entry fails
+startup. <code>config/alpaca_self_contained.json</code> is the full sample. See
+<a href="../integration-alpaca/">Integrating an Alpaca client</a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">"alpaca"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">"self_match_prevention"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cancel_newest"</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">"api_keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"alice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alice-secret"</span><span class="p">,</span><span class="w"> </span><span class="nt">"bob"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bob-secret"</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">"account"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"initial_cash"</span><span class="p">:</span><span class="w"> </span><span class="mi">100000</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">"clock"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"is_open"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">"assets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AAPL"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Apple Inc. Common Stock"</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"symbol"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BTC/USD"</span><span class="p">,</span><span class="w"> </span><span class="nt">"min_order_size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"min_trade_increment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00000001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"price_increment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">"order_gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">4004</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="nt">"md_publisher"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">5002</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api_keys</code></td>
+<td>object</td>
+<td><em>(none)</em></td>
+<td>Key id to secret. Without it any non-empty key id is accepted</td>
+</tr>
+<tr>
+<td><code>account.initial_cash</code></td>
+<td>number</td>
+<td><code>100000</code></td>
+<td>Each account's starting cash</td>
+</tr>
+<tr>
+<td><code>clock.is_open</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>What <code>GET /v2/clock</code> reports. Orders are accepted either way</td>
+</tr>
+<tr>
+<td><code>assets</code></td>
+<td>array</td>
+<td><code>[]</code></td>
+<td>The tradable assets, each listed from startup</td>
+</tr>
+<tr>
+<td><code>order_gateway.port</code></td>
+<td>int</td>
+<td><code>4004</code></td>
+<td>REST and the <code>/stream</code> account stream</td>
+</tr>
+<tr>
+<td><code>order_gateway.request_timeout_ms</code></td>
+<td>int</td>
+<td><code>5000</code></td>
+<td>How long REST waits for the engine before 408</td>
+</tr>
+<tr>
+<td><code>md_publisher.port</code></td>
+<td>int</td>
+<td><code>5002</code></td>
+<td>Market-data WebSocket</td>
+</tr>
+</tbody>
+</table>
+<p>Each <code>assets</code> entry:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>symbol</code></td>
+<td><strong>required</strong></td>
+<td><code>AAPL</code>, <code>BTC/USD</code>. Also found without the slash</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td><code>crypto</code> with a <code>/</code>, else <code>us_equity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>derived from the symbol</td>
+<td>Stable across runs</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>the symbol</td>
+<td></td>
+</tr>
+<tr>
+<td><code>exchange</code></td>
+<td><code>CRYPTO</code> or <code>NASDAQ</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tradable</code></td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fractionable</code></td>
+<td><code>true</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>marginable</code>, <code>shortable</code>, <code>easy_to_borrow</code></td>
+<td><code>true</code> for equities</td>
+<td>Reported only</td>
+</tr>
+<tr>
+<td><code>min_order_size</code></td>
+<td>none</td>
+<td>Decimal string</td>
+</tr>
+<tr>
+<td><code>min_trade_increment</code></td>
+<td>none</td>
+<td>Decimal string, the qty step</td>
+</tr>
+<tr>
+<td><code>price_increment</code></td>
+<td>the sub-penny rule</td>
+<td>Decimal string. The rule is 0.01 from $1, else 0.0001</td>
+</tr>
+</tbody>
+</table>
+<p>A bad entry fails startup. So does an asset that a second <code>alpaca</code> instance also lists, because
+symbols are process-wide.</p>
 <h2 id="complete-annotated-sample">Complete annotated sample<a class="headerlink" href="#complete-annotated-sample" title="Permanent link">&para;</a></h2>
-<p>The committed sample with every optional key spelled out. It also carries a <code>cme</code> block, omitted here:
-it is <code>"enabled": false</code>, which is what lets it sit in the config with no adapter behind it.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">"log_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debug"</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">"exchanges"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="nt">"coinbase"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">            </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">            </span><span class="nt">"request_queue_size"</span><span class="p">:</span><span class="w">  </span><span class="mi">16777216</span><span class="p">,</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">            </span><span class="nt">"response_queue_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16777216</span><span class="p">,</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">            </span><span class="nt">"md_queue_size"</span><span class="p">:</span><span class="w">       </span><span class="mi">16777216</span><span class="p">,</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">            </span><span class="nt">"md_feeds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">                </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"coinbase_live_ws"</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">            </span><span class="p">],</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">            </span><span class="nt">"order_gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">                </span><span class="nt">"rest"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">                    </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">4000</span><span class="p">,</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">                    </span><span class="nt">"base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.coinbase.com"</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">                </span><span class="p">},</span>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">                </span><span class="nt">"ws"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">                    </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">4001</span><span class="p">,</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">                    </span><span class="nt">"ping_interval"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="w">                    </span><span class="nt">"pong_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">                </span><span class="p">}</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="w">            </span><span class="p">},</span>
-<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>
-<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="w">            </span><span class="nt">"md_publisher"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="w">        </span><span class="p">},</span>
-<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>
-<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">        </span><span class="nt">"hyperliquid"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="w">            </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>
-<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">            </span><span class="nt">"md_feeds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">                </span><span class="p">{</span>
-<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="w">                    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hyperliquid_live_ws"</span><span class="p">,</span>
-<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="w">                    </span><span class="nt">"base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span><span class="p">,</span>
-<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="w">                    </span><span class="nt">"coins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ETH"</span><span class="p">,</span><span class="w"> </span><span class="s2">"BTC"</span><span class="p">]</span>
-<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="w">                </span><span class="p">}</span>
-<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="w">            </span><span class="p">],</span>
-<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>
-<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="w">            </span><span class="nt">"order_gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="w">                </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">4002</span><span class="p">,</span>
-<a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="w">                </span><span class="nt">"base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span><span class="p">,</span>
-<a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="w">                </span><span class="nt">"default_wallet"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x0000000000000000000000000000000000000001"</span>
-<a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a><span class="w">            </span><span class="p">},</span>
-<a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>
-<a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="w">            </span><span class="nt">"md_publisher"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a><span class="w">                </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">5001</span><span class="p">,</span>
-<a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a><span class="w">                </span><span class="nt">"upstream_base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span>
-<a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a><span class="w">            </span><span class="p">}</span>
-<a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a><span class="p">}</span>
+<p>The committed sample with every optional key spelled out. It also carries a disabled <code>alpaca</code> block,
+omitted here: see <a href="#alpaca">Alpaca</a>. A disabled block is skipped before its adapter is looked up, so
+it works in a build without that venue.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">"log_level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"debug"</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">"exchanges"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">        </span><span class="nt">"coinbase"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">            </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">            </span><span class="nt">"request_queue_size"</span><span class="p">:</span><span class="w">  </span><span class="mi">16777216</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">            </span><span class="nt">"response_queue_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">16777216</span><span class="p">,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">            </span><span class="nt">"md_queue_size"</span><span class="p">:</span><span class="w">       </span><span class="mi">16777216</span><span class="p">,</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">            </span><span class="nt">"md_feeds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">                </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"coinbase_live_ws"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">            </span><span class="p">],</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">            </span><span class="nt">"order_gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">                </span><span class="nt">"rest"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">                    </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">4000</span><span class="p">,</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">                    </span><span class="nt">"base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.coinbase.com"</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">                </span><span class="p">},</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">                </span><span class="nt">"ws"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">                    </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">4001</span><span class="p">,</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">                    </span><span class="nt">"ping_interval"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="w">                    </span><span class="nt">"pong_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">                </span><span class="p">}</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">            </span><span class="p">},</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">            </span><span class="nt">"md_publisher"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="w">        </span><span class="nt">"hyperliquid"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a><span class="w">            </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a><span class="w">            </span><span class="nt">"md_feeds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="w">                </span><span class="p">{</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="w">                    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hyperliquid_live_ws"</span><span class="p">,</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="w">                    </span><span class="nt">"base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span><span class="p">,</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="w">                    </span><span class="nt">"coins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ETH"</span><span class="p">,</span><span class="w"> </span><span class="s2">"BTC"</span><span class="p">]</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a><span class="w">                </span><span class="p">}</span>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a><span class="w">            </span><span class="p">],</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a>
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a><span class="w">            </span><span class="nt">"order_gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43" href="#__codelineno-5-43"></a><span class="w">                </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">4002</span><span class="p">,</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44" href="#__codelineno-5-44"></a><span class="w">                </span><span class="nt">"base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span><span class="p">,</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45" href="#__codelineno-5-45"></a><span class="w">                </span><span class="nt">"default_wallet"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x0000000000000000000000000000000000000001"</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46" href="#__codelineno-5-46"></a><span class="w">            </span><span class="p">},</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47" href="#__codelineno-5-47"></a>
+<a id="__codelineno-5-48" name="__codelineno-5-48" href="#__codelineno-5-48"></a><span class="w">            </span><span class="nt">"md_publisher"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-49" name="__codelineno-5-49" href="#__codelineno-5-49"></a><span class="w">                </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">5001</span><span class="p">,</span>
+<a id="__codelineno-5-50" name="__codelineno-5-50" href="#__codelineno-5-50"></a><span class="w">                </span><span class="nt">"upstream_base_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hyperliquid.xyz"</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51" href="#__codelineno-5-51"></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52" href="#__codelineno-5-52"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53" href="#__codelineno-5-53"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="ports-at-a-glance">Ports at a glance<a class="headerlink" href="#ports-at-a-glance" title="Permanent link">&para;</a></h2>
 <p>Defaults from the code differ from the sample; the sample's values are what you get if you use it
@@ -1857,15 +2052,24 @@ unchanged.</p>
 <td>5001</td>
 </tr>
 <tr>
+<td>Alpaca REST + account stream</td>
+<td>4004</td>
+<td>4004</td>
+</tr>
+<tr>
+<td>Alpaca market data</td>
+<td>5002</td>
+<td>5002</td>
+</tr>
+<tr>
 <td><a href="../cli/">CLI</a></td>
 <td>17400</td>
 <td><em>(off)</em></td>
 </tr>
 </tbody>
 </table>
-<p>The sample's disabled <code>cme</code> block is a placeholder that reserves 4003 for an order gateway and 5002
-for a market data publisher. The out-of-tree CME venue has its own config layout, documented in its
-repository.</p>
+<p>The out-of-tree CME venue's own sample puts its gateway on 4003. Its config layout is documented in
+its repository.</p>
 <h2 id="outbound-network-calls">Outbound network calls<a class="headerlink" href="#outbound-network-calls" title="Permanent link">&para;</a></h2>
 <p><code>slick-sim</code> makes the following outbound calls:</p>
 <ol>

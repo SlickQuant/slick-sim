@@ -848,6 +848,8 @@
       
         
       
+        
+      
     
     
     
@@ -992,6 +994,34 @@
     
   
     Hyperliquid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integration-alpaca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alpaca
   
 
     
@@ -1388,7 +1418,8 @@ generates the enum, <code>to_string</code> and <code>to_venue</code> from one X-
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="cp">    X(COINBASE,    "COINBASE")    \</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cp">    X(HYPERLIQUID, "HYPERLIQUID") \</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="cp">    X(STOCK,       "STOCK")       \</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="cp">    X(KRAKEN,      "KRAKEN")      </span><span class="c1">// ← append here</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="cp">    X(ALPACA,      "ALPACA")      \</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="cp">    X(KRAKEN,      "KRAKEN")      </span><span class="c1">// ← append here</span>
 </code></pre></div>
 <p><code>to_venue</code> matches case-insensitively, so <code>kraken</code>, <code>KRAKEN</code> and <code>Kraken</code> all resolve.</p>
 <div class="admonition danger">
@@ -1609,11 +1640,15 @@ are gone by the time the base destructor runs.</p>
 <h2 id="5-implement-the-market-data-publisher">5. Implement the market-data publisher<a class="headerlink" href="#5-implement-the-market-data-publisher" title="Permanent link">&para;</a></h2>
 <p>Subclass
 <a href="https://github.com/SlickQuant/slick-sim/blob/main/src/market_data_publisher/ws_md_publisher.hpp"><code>WebsocketMarketDataPublisher</code></a>
-and implement three methods:</p>
+and implement four methods:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup_routes</span><span class="p">(</span><span class="n">uWS</span><span class="o">::</span><span class="n">App</span><span class="o">&amp;</span><span class="w"> </span><span class="n">app</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span><span class="w">                          </span><span class="c1">// ws&lt;PerSocketData&gt;("/*", {...})</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="kt">void</span><span class="w"> </span><span class="nf">check_heartbeats</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span><span class="w">                                    </span><span class="c1">// called on a timer</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kt">void</span><span class="w"> </span><span class="nf">publish_market_data_update</span><span class="p">(</span><span class="n">MarketDataUpdate</span><span class="o">*</span><span class="w"> </span><span class="n">update</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span><span class="w">  </span><span class="c1">// switch on update-&gt;type</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="kt">void</span><span class="w"> </span><span class="nf">close_clients</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span><span class="w">                                       </span><span class="c1">// utils::end_sockets(clients_)</span>
 </code></pre></div>
+<p><code>close_clients()</code> runs on the loop when the publisher stops, just before the base closes the app and
+every socket still open with it. Track the sockets in <code>open</code> and <code>close</code> and close them with
+<code>utils::end_sockets()</code>, so each client gets a 1001 frame saying why rather than a dropped connection.</p>
 <p>Handle at least <code>SUB_RESPONSE</code> (first snapshot after subscribe) and <code>BOOK_SNAPSHOT</code> (routine updates).
 Handle <code>TRADE_SUMMARY</code> too if your venue has a trades channel: it carries one executed trade, and it
 is the only source of the public tape. Do not expect a raw relay of the venue's own prints — those
@@ -1805,9 +1840,10 @@ one's and read its responses. The helpers unlink the segments when the test ends
 crashed run left behind.</p>
 <h2 id="9-check-it-builds-without-the-others">9. Check it builds without the others<a class="headerlink" href="#9-check-it-builds-without-the-others" title="Permanent link">&para;</a></h2>
 <p>Check that the new venue builds independently:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-kraken<span class="w"> </span>-DSLICK_SIM_ENABLE_COINBASE<span class="o">=</span>OFF<span class="w"> </span>-DSLICK_SIM_ENABLE_HYPERLIQUID<span class="o">=</span>OFF
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-kraken
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-kraken
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-kraken<span class="w"> </span>-DSLICK_SIM_ENABLE_COINBASE<span class="o">=</span>OFF<span class="w"> </span>-DSLICK_SIM_ENABLE_HYPERLIQUID<span class="o">=</span>OFF<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">      </span>-DSLICK_SIM_ENABLE_ALPACA<span class="o">=</span>OFF
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-kraken
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-kraken
 </code></pre></div>
 <p>Configuring with every venue off must still build and link the core — that is the configuration that
 catches a core target having quietly picked up a dependency through a venue SDK.</p>
@@ -1821,7 +1857,7 @@ catches a core target having quietly picked up a dependency through a venue SDK.
 <li>[ ] Feed callbacks that enqueue only — no book mutation off the exchange thread</li>
 <li>[ ] <code>MDFeed</code> implementation (optional — omit for a self-contained venue)</li>
 <li>[ ] <code>OrderGateway</code> (<code>RestWsOrderGateway</code> subclass) with <code>setup_routes</code></li>
-<li>[ ] <code>MarketDataPublisher</code> (<code>WebsocketMarketDataPublisher</code> subclass) handling <code>SUB_RESPONSE</code>, <code>BOOK_SNAPSHOT</code>, <code>TRADE_SUMMARY</code></li>
+<li>[ ] <code>MarketDataPublisher</code> (<code>WebsocketMarketDataPublisher</code> subclass) handling <code>SUB_RESPONSE</code>, <code>BOOK_SNAPSHOT</code>, <code>TRADE_SUMMARY</code>, and closing its clients in <code>close_clients()</code></li>
 <li>[ ] <code>SLICK_SIM_REGISTER_VENUE</code> in a <code>&lt;name&gt;_venue.cpp</code></li>
 <li>[ ] <code>slick_sim_add_venue()</code> CMakeLists naming your networking stack in <code>DEPENDS</code>, your SDK lookup in
       the same file (with <code>GLOBAL</code>), and the <code>SLICK_SIM_ENABLE_&lt;VENUE&gt;</code> option</li>

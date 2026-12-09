@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -129,6 +129,11 @@ Functions</h2></td></tr>
 <tr class="memitem:a675fb87fa2e17d16112aa99cb8c1ad72" id="r_a675fb87fa2e17d16112aa99cb8c1ad72"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a675fb87fa2e17d16112aa99cb8c1ad72">format_timestamp_iso8601</a> (int num_sebsecond_digits=3)</td></tr>
 <tr class="memitem:a9ac3e6fb1a7e4af2a1f51a467983d28d" id="r_a9ac3e6fb1a7e4af2a1f51a467983d28d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ac3e6fb1a7e4af2a1f51a467983d28d">format_heatbeat_timestamp</a> ()</td></tr>
 <tr class="memitem:ab973c672ea8ff8355bc6eee320d3a3cf" id="r_ab973c672ea8ff8355bc6eee320d3a3cf"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab973c672ea8ff8355bc6eee320d3a3cf">get_current_time_ns</a> ()</td></tr>
+<tr class="memitem:a9ebaf1c71725fc54e464511216a4ce1f" id="r_a9ebaf1c71725fc54e464511216a4ce1f"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ebaf1c71725fc54e464511216a4ce1f">parse_utc_time_ns</a> (const std::string &amp;text)</td></tr>
+<tr class="memdesc:a9ebaf1c71725fc54e464511216a4ce1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses a UTC "YYYY-MM-DDTHH:MM:SS[.fraction][Z]" into nanoseconds since the epoch.  <br /></td></tr>
+<tr class="memitem:aa9f779f128a0754a2462f2feac4f736e" id="r_aa9f779f128a0754a2462f2feac4f736e"><td class="memTemplParams" colspan="2">template&lt;typename WebSocket&gt; </td></tr>
+<tr class="memitem:aa9f779f128a0754a2462f2feac4f736e template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9f779f128a0754a2462f2feac4f736e">end_sockets</a> (const std::unordered_set&lt; WebSocket * &gt; &amp;sockets, std::string_view reason=&quot;server shutting down&quot;)</td></tr>
+<tr class="memdesc:aa9f779f128a0754a2462f2feac4f736e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes every socket in <span class="tt">sockets</span>, on the sockets' loop thread.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -179,6 +184,36 @@ template&lt;size_t N&gt; </div>
 <p class="definition">Definition at line <a class="el" href="fixed__string_8hpp_source.html#l00024">24</a> of file <a class="el" href="fixed__string_8hpp_source.html">fixed_string.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="fixed__string_8hpp_source.html#l00067">slick::sim::utils::fixed_string&lt; sizeof(MarketDataUpdate::symbol)&gt;::assign()</a>.</p>
+
+</div>
+</div>
+<a id="aa9f779f128a0754a2462f2feac4f736e" name="aa9f779f128a0754a2462f2feac4f736e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9f779f128a0754a2462f2feac4f736e">&#9670;&#160;</a></span>end_sockets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename WebSocket&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void slick::sim::utils::end_sockets </td>
+          <td>(</td>
+          <td class="paramtype">const std::unordered_set&lt; WebSocket * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sockets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>reason</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;server&#160;shutting&#160;down&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closes every socket in <span class="tt">sockets</span>, on the sockets' loop thread. </p>
+<p>Each gets a 1001 (going away) frame first so a live peer learns why, then close() drops it at once: end() alone waits up to the ping timeout for the peer's reply, and a stalled peer never sends one. Walks a copy, as end() runs the close handler, which erases the socket from <span class="tt">sockets</span>. </p>
+
+<p class="definition">Definition at line <a class="el" href="ws__sockets_8hpp_source.html#l00014">14</a> of file <a class="el" href="ws__sockets_8hpp_source.html">ws_sockets.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="alpaca__order__gateway_8cpp_source.html#l00127">slick::sim::order_gateway::AlpacaOrderGateway::stop()</a>.</p>
 
 </div>
 </div>
@@ -250,7 +285,7 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00062">62</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00065">65</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
 </div>
 </div>
@@ -281,9 +316,9 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00009">9</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00012">12</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="timestamp_8hpp_source.html#l00057">format_timestamp_iso8601()</a>, <a class="el" href="timestamp_8hpp_source.html#l00030">format_timestamp_iso8601()</a>, <a class="el" href="pcap__control__server_8cpp_source.html#l00013">slick::sim::md_feed::format_utc_ns()</a>, and <a class="el" href="coinbase__common_8hpp_source.html#l00068">slick::sim::order_gateway::coinbase::to_json()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="timestamp_8hpp_source.html#l00060">format_timestamp_iso8601()</a>, <a class="el" href="timestamp_8hpp_source.html#l00033">format_timestamp_iso8601()</a>, <a class="el" href="pcap__control__server_8cpp_source.html#l00013">slick::sim::md_feed::format_utc_ns()</a>, and <a class="el" href="coinbase__common_8hpp_source.html#l00068">slick::sim::order_gateway::coinbase::to_json()</a>.</p>
 
 </div>
 </div>
@@ -310,9 +345,9 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00057">57</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00060">60</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="timestamp_8hpp_source.html#l00009">format_timestamp_iso8601()</a>.</p>
+<p class="reference">References <a class="el" href="timestamp_8hpp_source.html#l00012">format_timestamp_iso8601()</a>.</p>
 
 </div>
 </div>
@@ -343,9 +378,9 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00030">30</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00033">33</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
-<p class="reference">References <a class="el" href="timestamp_8hpp_source.html#l00009">format_timestamp_iso8601()</a>.</p>
+<p class="reference">References <a class="el" href="timestamp_8hpp_source.html#l00012">format_timestamp_iso8601()</a>.</p>
 
 </div>
 </div>
@@ -408,9 +443,9 @@ template&lt;size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00093">93</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00096">96</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="order__book_8hpp_source.html#l00300">slick::sim::OrderBook::allocateOrder()</a>, <a class="el" href="symbol_8cpp_source.html#l00089">slick::sim::exch::Symbol::cancelOrder()</a>, <a class="el" href="exchange_8cpp_source.html#l00330">slick::sim::exch::Exchange::handleModifyOrderRequest()</a>, <a class="el" href="symbol_8cpp_source.html#l00058">slick::sim::exch::Symbol::modifyOrder()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00185">slick::sim::exch::CoinbaseExchange::onLevel2Updates()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00287">slick::sim::exch::CoinbaseExchange::onMarketTrades()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00232">slick::sim::exch::CoinbaseExchange::processSequencedEvents()</a>, <a class="el" href="exchange_8cpp_source.html#l00516">slick::sim::exch::Exchange::rejectCancelOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00487">slick::sim::exch::Exchange::rejectModifyOrderRequest()</a>, and <a class="el" href="exchange_8cpp_source.html#l00460">slick::sim::exch::Exchange::rejectNewOrderRequest()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="order__book_8hpp_source.html#l00300">slick::sim::OrderBook::allocateOrder()</a>, <a class="el" href="symbol_8cpp_source.html#l00089">slick::sim::exch::Symbol::cancelOrder()</a>, <a class="el" href="exchange_8cpp_source.html#l00330">slick::sim::exch::Exchange::handleModifyOrderRequest()</a>, <a class="el" href="symbol_8cpp_source.html#l00058">slick::sim::exch::Symbol::modifyOrder()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00185">slick::sim::exch::CoinbaseExchange::onLevel2Updates()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00287">slick::sim::exch::CoinbaseExchange::onMarketTrades()</a>, <a class="el" href="coinbase__exchange_8cpp_source.html#l00232">slick::sim::exch::CoinbaseExchange::processSequencedEvents()</a>, <a class="el" href="exchange_8cpp_source.html#l00525">slick::sim::exch::Exchange::rejectCancelOrderRequest()</a>, <a class="el" href="exchange_8cpp_source.html#l00496">slick::sim::exch::Exchange::rejectModifyOrderRequest()</a>, and <a class="el" href="exchange_8cpp_source.html#l00460">slick::sim::exch::Exchange::rejectNewOrderRequest()</a>.</p>
 
 </div>
 </div>
@@ -626,7 +661,37 @@ template&lt;<a class="el" href="namespaceslick_1_1sim.html#a2ff671868618aeab6ba2
 
 <p class="definition">Definition at line <a class="el" href="utils_2order_8hpp_source.html#l00010">10</a> of file <a class="el" href="utils_2order_8hpp_source.html">order.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="order__book_8hpp_source.html#l00300">slick::sim::OrderBook::allocateOrder()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00715">slick::sim::exch::Exchange::reconcilePhantomQty()</a>, and <a class="el" href="exchange_8cpp_source.html#l00861">slick::sim::exch::Exchange::replayMarketTrade()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="order__book_8hpp_source.html#l00300">slick::sim::OrderBook::allocateOrder()</a>, <a class="el" href="coinbase__feed__callbacks_8cpp_source.html#l00091">slick::sim::exch::CoinbaseExchange::onLevel2Snapshot()</a>, <a class="el" href="exchange_8cpp_source.html#l00724">slick::sim::exch::Exchange::reconcilePhantomQty()</a>, and <a class="el" href="exchange_8cpp_source.html#l00870">slick::sim::exch::Exchange::replayMarketTrade()</a>.</p>
+
+</div>
+</div>
+<a id="a9ebaf1c71725fc54e464511216a4ce1f" name="a9ebaf1c71725fc54e464511216a4ce1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ebaf1c71725fc54e464511216a4ce1f">&#9670;&#160;</a></span>parse_utc_time_ns()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t slick::sim::utils::parse_utc_time_ns </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parses a UTC "YYYY-MM-DDTHH:MM:SS[.fraction][Z]" into nanoseconds since the epoch. </p>
+<p>Throws std::runtime_error when <span class="tt">text</span> is anything else. </p>
+
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00104">104</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
 </div>
 </div>
@@ -711,7 +776,7 @@ template&lt;<a class="el" href="namespaceslick_1_1sim.html#a2ff671868618aeab6ba2
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00101">101</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00151">151</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
 </div>
 </div>
@@ -735,7 +800,7 @@ template&lt;<a class="el" href="namespaceslick_1_1sim.html#a2ff671868618aeab6ba2
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00100">100</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00150">150</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
 </div>
 </div>
@@ -759,7 +824,7 @@ template&lt;<a class="el" href="namespaceslick_1_1sim.html#a2ff671868618aeab6ba2
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00099">99</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="timestamp_8hpp_source.html#l00149">149</a> of file <a class="el" href="timestamp_8hpp_source.html">timestamp.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="coinbase__exchange_8cpp_source.html#l00232">slick::sim::exch::CoinbaseExchange::processSequencedEvents()</a>.</p>
 

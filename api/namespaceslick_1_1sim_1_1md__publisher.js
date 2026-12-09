@@ -3,11 +3,14 @@ var namespaceslick_1_1sim_1_1md__publisher =
     [ "MarketDataPublisher", "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html", "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher" ],
     [ "SequencedMessage", "classslick_1_1sim_1_1md__publisher_1_1SequencedMessage.html", "classslick_1_1sim_1_1md__publisher_1_1SequencedMessage" ],
     [ "WebsocketMarketDataPublisher", "classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html", "classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher" ],
+    [ "AlpacaPerSocketData", "structslick_1_1sim_1_1md__publisher_1_1AlpacaPerSocketData.html", "structslick_1_1sim_1_1md__publisher_1_1AlpacaPerSocketData" ],
+    [ "AlpacaPublisher", "classslick_1_1sim_1_1md__publisher_1_1AlpacaPublisher.html", "classslick_1_1sim_1_1md__publisher_1_1AlpacaPublisher" ],
     [ "PerSocketData", "structslick_1_1sim_1_1md__publisher_1_1PerSocketData.html", "structslick_1_1sim_1_1md__publisher_1_1PerSocketData" ],
     [ "CoinbasePublisher", "classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html", "classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher" ],
     [ "L2Diff", "structslick_1_1sim_1_1md__publisher_1_1L2Diff.html", "structslick_1_1sim_1_1md__publisher_1_1L2Diff" ],
     [ "HyperliquidPerSocketData", "structslick_1_1sim_1_1md__publisher_1_1HyperliquidPerSocketData.html", "structslick_1_1sim_1_1md__publisher_1_1HyperliquidPerSocketData" ],
     [ "HyperliquidPublisher", "classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html", "classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher" ],
+    [ "AlpacaChannel", "namespaceslick_1_1sim_1_1md__publisher.html#a13b429ba2a3e9877fa3e6258eb418aa2", null ],
     [ "HyperliquidChannel", "namespaceslick_1_1sim_1_1md__publisher.html#a82222e3461d728dec4e362ffcc7ce70d", null ],
     [ "json", "namespaceslick_1_1sim_1_1md__publisher.html#a8b58a55165a00dbeaee2db6e390c76ad", null ],
     [ "L2Levels", "namespaceslick_1_1sim_1_1md__publisher.html#a0d4bdd9ad3650942e8448fb3f1487663", null ],
@@ -19,5 +22,6 @@ var namespaceslick_1_1sim_1_1md__publisher =
     [ "encode_trade_message", "namespaceslick_1_1sim_1_1md__publisher.html#a7bed2c0cbe11a3e2699db1cce486903d", null ],
     [ "split_book_snapshot", "namespaceslick_1_1sim_1_1md__publisher.html#a1e42a976146c6654aa40ecb106979781", null ],
     [ "to_hyperliquid_number", "namespaceslick_1_1sim_1_1md__publisher.html#a6f512f7d971b8ddc7acacb625f2d464d", null ],
+    [ "ALPACA_CHANNELS", "namespaceslick_1_1sim_1_1md__publisher.html#ab3f3e93f1ead134072d27d0914d54c27", null ],
     [ "L2_PUBLISH_DEPTH", "namespaceslick_1_1sim_1_1md__publisher.html#a2c8228666a1d3d9c1573aec49cb55c98", null ]
 ];

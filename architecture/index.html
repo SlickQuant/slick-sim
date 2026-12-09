@@ -804,6 +804,8 @@
       
         
       
+        
+      
     
     
     
@@ -948,6 +950,34 @@
     
   
     Hyperliquid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integration-alpaca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alpaca
   
 
     
@@ -1347,7 +1377,7 @@ simply returns an empty book instead of a live snapshot.</p>
 everything downstream is unchanged: the same phantom-order model, the same matching engine, the same
 venue-native output. The sim loads the window, builds the book from the snapshot capture, and holds it
 until a client sends START over a control channel. See <a href="../pcap-replay/">PCAP replay</a>.</p>
-<p>Coinbase and Hyperliquid have no replay feed.</p>
+<p>Coinbase, Hyperliquid and Alpaca have no replay feed.</p>
 <h2 id="phantom-orders-and-simulator-orders">Phantom orders and simulator orders<a class="headerlink" href="#phantom-orders-and-simulator-orders" title="Permanent link">&para;</a></h2>
 <p>Whenever a feed <em>is</em> driving the book — live or replayed — the book holds two kinds of
 liquidity:</p>
@@ -1656,8 +1686,9 @@ through <code>assignMatching</code>, and calls <code>createOrderBook&lt;OrderBoo
 <li><strong>Keyed by name across all venues.</strong> <code>symbols_by_name_</code> is a flat <code>unordered_map&lt;std::string,
   Symbol*&gt;</code>. If Coinbase and a future venue both list an instrument under the same string, the second
   <code>createSymbol</code> inserts a duplicate name and <code>getSymbol</code> returns whichever the map kept — orders for
-  one venue could route into the other's book. Today's two venues use disjoint naming
-  (<code>BTC-USD</code> vs <code>BTC</code>), so it does not bite.</li>
+  one venue could route into the other's book. Today's venues use disjoint naming
+  (<code>BTC-USD</code>, <code>BTC</code>, <code>BTC/USD</code>), so it does not bite. Alpaca refuses a symbol another engine already
+  owns at startup.</li>
 <li><strong>Pointers into a <code>std::vector</code>.</strong> <code>symbols_</code> is a <code>std::vector&lt;Symbol&gt;</code> reserved for 512 entries,
   and <code>createSymbol</code> hands out <code>&amp;symbols_.back()</code>. Past 512 symbols the vector reallocates and every
   previously returned <code>Symbol*</code> dangles.</li>

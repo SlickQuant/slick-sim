@@ -16,6 +16,7 @@ var annotated_dup =
           [ "OrderBookObserver", "structslick_1_1sim_1_1exch_1_1OrderBookObserver.html", "structslick_1_1sim_1_1exch_1_1OrderBookObserver" ],
           [ "TradedCredit", "structslick_1_1sim_1_1exch_1_1TradedCredit.html", "structslick_1_1sim_1_1exch_1_1TradedCredit" ],
           [ "Symbol", "structslick_1_1sim_1_1exch_1_1Symbol.html", "structslick_1_1sim_1_1exch_1_1Symbol" ],
+          [ "AlpacaExchange", "classslick_1_1sim_1_1exch_1_1AlpacaExchange.html", "classslick_1_1sim_1_1exch_1_1AlpacaExchange" ],
           [ "CoinbaseExchange", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange" ],
           [ "HyperliquidExchange", "classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html", "classslick_1_1sim_1_1exch_1_1HyperliquidExchange" ]
         ] ],
@@ -23,6 +24,8 @@ var annotated_dup =
           [ "MarketDataPublisher", "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html", "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher" ],
           [ "SequencedMessage", "classslick_1_1sim_1_1md__publisher_1_1SequencedMessage.html", "classslick_1_1sim_1_1md__publisher_1_1SequencedMessage" ],
           [ "WebsocketMarketDataPublisher", "classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html", "classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher" ],
+          [ "AlpacaPerSocketData", "structslick_1_1sim_1_1md__publisher_1_1AlpacaPerSocketData.html", "structslick_1_1sim_1_1md__publisher_1_1AlpacaPerSocketData" ],
+          [ "AlpacaPublisher", "classslick_1_1sim_1_1md__publisher_1_1AlpacaPublisher.html", "classslick_1_1sim_1_1md__publisher_1_1AlpacaPublisher" ],
           [ "PerSocketData", "structslick_1_1sim_1_1md__publisher_1_1PerSocketData.html", "structslick_1_1sim_1_1md__publisher_1_1PerSocketData" ],
           [ "CoinbasePublisher", "classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html", "classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher" ],
           [ "L2Diff", "structslick_1_1sim_1_1md__publisher_1_1L2Diff.html", "structslick_1_1sim_1_1md__publisher_1_1L2Diff" ],
@@ -73,6 +76,8 @@ var annotated_dup =
           [ "RestWsOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway" ],
           [ "RetransmitRing", "classslick_1_1sim_1_1order__gateway_1_1RetransmitRing.html", "classslick_1_1sim_1_1order__gateway_1_1RetransmitRing" ],
           [ "TcpOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1TcpOrderGateway" ],
+          [ "AlpacaStreamData", "structslick_1_1sim_1_1order__gateway_1_1AlpacaStreamData.html", "structslick_1_1sim_1_1order__gateway_1_1AlpacaStreamData" ],
+          [ "AlpacaOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway" ],
           [ "CoinbaseRestOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway" ],
           [ "PerSocketData", "structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html", "structslick_1_1sim_1_1order__gateway_1_1PerSocketData" ],
           [ "CoinbaseWebsocketOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway" ],
@@ -84,6 +89,17 @@ var annotated_dup =
           [ "StringViewHash", "structslick_1_1sim_1_1utils_1_1StringViewHash.html", "structslick_1_1sim_1_1utils_1_1StringViewHash" ],
           [ "StringViewEq", "structslick_1_1sim_1_1utils_1_1StringViewEq.html", "structslick_1_1sim_1_1utils_1_1StringViewEq" ],
           [ "RingBuffer", "classslick_1_1sim_1_1utils_1_1RingBuffer.html", "classslick_1_1sim_1_1utils_1_1RingBuffer" ]
+        ] ],
+        [ "alpaca", "namespaceslick_1_1sim_1_1alpaca.html", [
+          [ "Accounts", "classslick_1_1sim_1_1alpaca_1_1Accounts.html", "classslick_1_1sim_1_1alpaca_1_1Accounts" ],
+          [ "Asset", "structslick_1_1sim_1_1alpaca_1_1Asset.html", "structslick_1_1sim_1_1alpaca_1_1Asset" ],
+          [ "VenueConfig", "structslick_1_1sim_1_1alpaca_1_1VenueConfig.html", "structslick_1_1sim_1_1alpaca_1_1VenueConfig" ],
+          [ "Quote", "structslick_1_1sim_1_1alpaca_1_1Quote.html", "structslick_1_1sim_1_1alpaca_1_1Quote" ],
+          [ "LevelChange", "structslick_1_1sim_1_1alpaca_1_1LevelChange.html", "structslick_1_1sim_1_1alpaca_1_1LevelChange" ],
+          [ "BookMirror", "classslick_1_1sim_1_1alpaca_1_1BookMirror.html", "classslick_1_1sim_1_1alpaca_1_1BookMirror" ],
+          [ "Error", "structslick_1_1sim_1_1alpaca_1_1Error.html", "structslick_1_1sim_1_1alpaca_1_1Error" ],
+          [ "NewOrder", "structslick_1_1sim_1_1alpaca_1_1NewOrder.html", "structslick_1_1sim_1_1alpaca_1_1NewOrder" ],
+          [ "UuidGenerator", "classslick_1_1sim_1_1alpaca_1_1UuidGenerator.html", "classslick_1_1sim_1_1alpaca_1_1UuidGenerator" ]
         ] ],
         [ "ControlHeader", "structslick_1_1sim_1_1ControlHeader.html", "structslick_1_1sim_1_1ControlHeader" ],
         [ "FeedStatusMessage", "structslick_1_1sim_1_1FeedStatusMessage.html", "structslick_1_1sim_1_1FeedStatusMessage" ],

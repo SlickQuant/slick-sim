@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.10.3</span>
+   <div id="projectname">Slick Sim<span id="projectnumber">&#160;0.11.0</span>
    </div>
    <div id="projectbrief">Exchange simulator that shadows real venues for risk-free strategy testing</div>
   </td>
@@ -121,11 +121,15 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:af1d0e983ab1905a58d18ed4fabaf8c88" id="r_af1d0e983ab1905a58d18ed4fabaf8c88"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1d0e983ab1905a58d18ed4fabaf8c88">publish_processing</a> ()</td></tr>
 <tr class="memitem:af19b2278edb3e92776adc607915a7d61" id="r_af19b2278edb3e92776adc607915a7d61"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af19b2278edb3e92776adc607915a7d61">setup_routes</a> (uWS::App &amp;app)=0</td></tr>
 <tr class="memitem:a59af07dc025ba1bbdd3df5dd454e4053" id="r_a59af07dc025ba1bbdd3df5dd454e4053"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59af07dc025ba1bbdd3df5dd454e4053">check_heartbeats</a> ()=0</td></tr>
+<tr class="memitem:a3b59416f7ce6ebc179041ade9ae7200c" id="r_a3b59416f7ce6ebc179041ade9ae7200c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b59416f7ce6ebc179041ade9ae7200c">close_clients</a> ()=0</td></tr>
+<tr class="memdesc:a3b59416f7ce6ebc179041ade9ae7200c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes every client socket, on the loop thread from <a class="el" href="#a4d4580b172e0309bdfae2b5a6b3faf5f">stop()</a>, telling each why.  <br /></td></tr>
 <tr class="memitem:a5673cdef6d5585f66ff9db4e8f4daf5c" id="r_a5673cdef6d5585f66ff9db4e8f4daf5c"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5673cdef6d5585f66ff9db4e8f4daf5c">publish_market_data_update</a> (<a class="el" href="structslick_1_1sim_1_1MarketDataUpdate.html">MarketDataUpdate</a> *update)=0</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:a7622b209fb33d55abfdb941c8ba91e09" id="r_a7622b209fb33d55abfdb941c8ba91e09"><td class="memItemLeft" align="right" valign="top">std::thread&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7622b209fb33d55abfdb941c8ba91e09">ws_thread_</a></td></tr>
+<tr class="memitem:ac7ee330340ac8f2bb38de72b1f11fea4" id="r_ac7ee330340ac8f2bb38de72b1f11fea4"><td class="memItemLeft" align="right" valign="top">uWS::App *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7ee330340ac8f2bb38de72b1f11fea4">app_</a> = nullptr</td></tr>
+<tr class="memdesc:ac7ee330340ac8f2bb38de72b1f11fea4"><td class="mdescLeft">&#160;</td><td class="mdescRight">ws_thread_'s app, while its loop runs; loop thread only  <br /></td></tr>
 <tr class="memitem:a36fe6659ad4ccbac6df2b518d00ec8c3" id="r_a36fe6659ad4ccbac6df2b518d00ec8c3"><td class="memItemLeft" align="right" valign="top">us_listen_socket_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36fe6659ad4ccbac6df2b518d00ec8c3">listen_socket_</a> = nullptr</td></tr>
 <tr class="memitem:ac17f39a6e63fe82188b4fb01d45cd53c" id="r_ac17f39a6e63fe82188b4fb01d45cd53c"><td class="memItemLeft" align="right" valign="top">uWS::Loop *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac17f39a6e63fe82188b4fb01d45cd53c">loop_</a> = nullptr</td></tr>
 <tr class="memitem:a52db5095347ab6f5381d59f8336a90b6" id="r_a52db5095347ab6f5381d59f8336a90b6"><td class="memItemLeft" align="right" valign="top">us_timer_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52db5095347ab6f5381d59f8336a90b6">heartbeat_timer_</a> = nullptr</td></tr>
@@ -174,9 +178,9 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00007">7</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__data__publisher_8hpp_source.html#l00012">slick::sim::md_publisher::MarketDataPublisher::MarketDataPublisher()</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00042">port_</a>.</p>
+<p class="reference">References <a class="el" href="market__data__publisher_8hpp_source.html#l00012">slick::sim::md_publisher::MarketDataPublisher::MarketDataPublisher()</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00046">port_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="coinbase__publisher_8cpp_source.html#l00020">slick::sim::md_publisher::CoinbasePublisher::CoinbasePublisher()</a>, <a class="el" href="hyperliquid__publisher_8cpp_source.html#l00016">slick::sim::md_publisher::HyperliquidPublisher::HyperliquidPublisher()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="alpaca__publisher_8cpp_source.html#l00022">slick::sim::md_publisher::AlpacaPublisher::AlpacaPublisher()</a>, <a class="el" href="coinbase__publisher_8cpp_source.html#l00020">slick::sim::md_publisher::CoinbasePublisher::CoinbasePublisher()</a>, <a class="el" href="hyperliquid__publisher_8cpp_source.html#l00016">slick::sim::md_publisher::HyperliquidPublisher::HyperliquidPublisher()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>.</p>
 
 </div>
 </div>
@@ -231,6 +235,36 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a3b59416f7ce6ebc179041ade9ae7200c" name="a3b59416f7ce6ebc179041ade9ae7200c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b59416f7ce6ebc179041ade9ae7200c">&#9670;&#160;</a></span>close_clients()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void slick::sim::md_publisher::WebsocketMarketDataPublisher::close_clients </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Closes every client socket, on the loop thread from <a class="el" href="#a4d4580b172e0309bdfae2b5a6b3faf5f">stop()</a>, telling each why. </p>
+<p><a class="el" href="#a4d4580b172e0309bdfae2b5a6b3faf5f">stop()</a> then closes the app, which drops any socket still open. See <a class="el" href="namespaceslick_1_1sim_1_1utils.html#aa9f779f128a0754a2462f2feac4f736e" title="Closes every socket in sockets, on the sockets&#39; loop thread.">utils::end_sockets()</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">stop()</a>.</p>
+
+</div>
+</div>
 <a id="a5673cdef6d5585f66ff9db4e8f4daf5c" name="a5673cdef6d5585f66ff9db4e8f4daf5c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5673cdef6d5585f66ff9db4e8f4daf5c">&#9670;&#160;</a></span>publish_market_data_update()</h2>
 
@@ -254,7 +288,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00090">publish_processing()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00095">publish_processing()</a>.</p>
 
 </div>
 </div>
@@ -281,11 +315,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00090">90</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00095">95</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00031">slick::sim::BOOK_SNAPSHOT</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00044">data_cursor_</a>, <a class="el" href="market__data__publisher_8hpp_source.html#l00026">slick::sim::md_publisher::MarketDataPublisher::md_queue_</a>, <a class="el" href="#a5673cdef6d5585f66ff9db4e8f4daf5c">publish_market_data_update()</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00126">schedule_publish_processing()</a>, and <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>.</p>
+<p class="reference">References <a class="el" href="market__data_8hpp_source.html#l00031">slick::sim::BOOK_SNAPSHOT</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00048">data_cursor_</a>, <a class="el" href="market__data__publisher_8hpp_source.html#l00026">slick::sim::md_publisher::MarketDataPublisher::md_queue_</a>, <a class="el" href="#a5673cdef6d5585f66ff9db4e8f4daf5c">publish_market_data_update()</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00131">schedule_publish_processing()</a>, and <a class="el" href="market__data_8hpp_source.html#l00033">slick::sim::SUB_RESPONSE</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00126">schedule_publish_processing()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00131">schedule_publish_processing()</a>.</p>
 
 </div>
 </div>
@@ -312,11 +346,11 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00126">126</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00131">131</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ws__md__publisher_8hpp_source.html#l00040">loop_</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00090">publish_processing()</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00043">running_</a>.</p>
+<p class="reference">References <a class="el" href="ws__md__publisher_8hpp_source.html#l00044">loop_</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00095">publish_processing()</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00047">running_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00090">publish_processing()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00095">publish_processing()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>.</p>
 
 </div>
 </div>
@@ -374,7 +408,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">18</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ws__md__publisher_8cpp_source.html#l00007">WebsocketMarketDataPublisher()</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00041">heartbeat_timer_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00039">listen_socket_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00040">loop_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00045">ping_interval_ms_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00042">port_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00043">running_</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00126">schedule_publish_processing()</a>, <a class="el" href="#af19b2278edb3e92776adc607915a7d61">setup_routes()</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, <a class="el" href="market__data__publisher_8hpp_source.html#l00024">slick::sim::md_publisher::MarketDataPublisher::venue_</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00038">ws_thread_</a>.</p>
+<p class="reference">References <a class="el" href="ws__md__publisher_8cpp_source.html#l00007">WebsocketMarketDataPublisher()</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00042">app_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00045">heartbeat_timer_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00043">listen_socket_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00044">loop_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00049">ping_interval_ms_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00046">port_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00047">running_</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00131">schedule_publish_processing()</a>, <a class="el" href="#af19b2278edb3e92776adc607915a7d61">setup_routes()</a>, <a class="el" href="control__messages_8hpp_source.html#l00024">slick::sim::to_string()</a>, <a class="el" href="market__data__publisher_8hpp_source.html#l00024">slick::sim::md_publisher::MarketDataPublisher::venue_</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00041">ws_thread_</a>.</p>
 
 </div>
 </div>
@@ -403,13 +437,41 @@ Protected Attributes</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html#aaeadbbf9a856b1b8f204eaff82f55c21">slick::sim::md_publisher::MarketDataPublisher</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00065">65</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">67</a> of file <a class="el" href="ws__md__publisher_8cpp_source.html">ws_md_publisher.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="ws__md__publisher_8hpp_source.html#l00041">heartbeat_timer_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00039">listen_socket_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00040">loop_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00043">running_</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00038">ws_thread_</a>.</p>
+<p class="reference">References <a class="el" href="ws__md__publisher_8hpp_source.html#l00042">app_</a>, <a class="el" href="#a3b59416f7ce6ebc179041ade9ae7200c">close_clients()</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00045">heartbeat_timer_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00043">listen_socket_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00044">loop_</a>, <a class="el" href="ws__md__publisher_8hpp_source.html#l00047">running_</a>, and <a class="el" href="ws__md__publisher_8hpp_source.html#l00041">ws_thread_</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ac7ee330340ac8f2bb38de72b1f11fea4" name="ac7ee330340ac8f2bb38de72b1f11fea4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7ee330340ac8f2bb38de72b1f11fea4">&#9670;&#160;</a></span>app_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uWS::App* slick::sim::md_publisher::WebsocketMarketDataPublisher::app_ = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>ws_thread_'s app, while its loop runs; loop thread only </p>
+
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00042">42</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">stop()</a>.</p>
+
+</div>
+</div>
 <a id="a2bb92d5c4f4140cb529b1f9ccc409f10" name="a2bb92d5c4f4140cb529b1f9ccc409f10"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2bb92d5c4f4140cb529b1f9ccc409f10">&#9670;&#160;</a></span>data_cursor_</h2>
 
@@ -430,9 +492,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00044">44</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00048">48</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00090">publish_processing()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00095">publish_processing()</a>.</p>
 
 </div>
 </div>
@@ -456,9 +518,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00041">41</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00045">45</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00065">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">stop()</a>.</p>
 
 </div>
 </div>
@@ -482,9 +544,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00039">39</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00043">43</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00065">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">stop()</a>.</p>
 
 </div>
 </div>
@@ -508,9 +570,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00040">40</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00044">44</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00126">schedule_publish_processing()</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00065">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00131">schedule_publish_processing()</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">stop()</a>.</p>
 
 </div>
 </div>
@@ -534,7 +596,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00045">45</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00049">49</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>.</p>
 
@@ -560,7 +622,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00046">46</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00050">50</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
 </div>
 </div>
@@ -584,7 +646,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00042">42</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00046">46</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00007">WebsocketMarketDataPublisher()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>.</p>
 
@@ -610,9 +672,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00043">43</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00047">47</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00126">schedule_publish_processing()</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00065">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00131">schedule_publish_processing()</a>, <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">stop()</a>.</p>
 
 </div>
 </div>
@@ -636,9 +698,9 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00038">38</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ws__md__publisher_8hpp_source.html#l00041">41</a> of file <a class="el" href="ws__md__publisher_8hpp_source.html">ws_md_publisher.hpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00065">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ws__md__publisher_8cpp_source.html#l00018">start()</a>, and <a class="el" href="ws__md__publisher_8cpp_source.html#l00067">stop()</a>.</p>
 
 </div>
 </div>

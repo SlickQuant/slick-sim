@@ -8,10 +8,17 @@ var namespaceslick_1_1sim_1_1exch =
     [ "OrderBookObserver", "structslick_1_1sim_1_1exch_1_1OrderBookObserver.html", "structslick_1_1sim_1_1exch_1_1OrderBookObserver" ],
     [ "TradedCredit", "structslick_1_1sim_1_1exch_1_1TradedCredit.html", "structslick_1_1sim_1_1exch_1_1TradedCredit" ],
     [ "Symbol", "structslick_1_1sim_1_1exch_1_1Symbol.html", "structslick_1_1sim_1_1exch_1_1Symbol" ],
+    [ "AlpacaExchange", "classslick_1_1sim_1_1exch_1_1AlpacaExchange.html", "classslick_1_1sim_1_1exch_1_1AlpacaExchange" ],
     [ "CoinbaseExchange", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange" ],
     [ "HyperliquidExchange", "classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html", "classslick_1_1sim_1_1exch_1_1HyperliquidExchange" ],
     [ "MultiInstanceVenue", "conceptslick_1_1sim_1_1exch_1_1MultiInstanceVenue.html", null ],
     [ "WebSocketClient", "namespaceslick_1_1sim_1_1exch.html#a6dc4d5cf9ee6aeb7c63b6166d4bfcb7d", null ],
+    [ "AlpacaChannel", "namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffce", [
+      [ "TRADES", "namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffcea34307df0f797ed7940a1df8f8dfb838d", null ],
+      [ "QUOTES", "namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffcea81aa5e0d6fd5b222f7c90c54a126604b", null ],
+      [ "ORDERBOOKS", "namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffceabdb91f9df9461dd58050316fb070419b", null ],
+      [ "__COUNT__", "namespaceslick_1_1sim_1_1exch.html#a26bb89d6175e805a8de3d9013689ffceac24f1659ef8e96af67e4a7d8663a3efb", null ]
+    ] ],
     [ "EventType", "namespaceslick_1_1sim_1_1exch.html#aaeabff7f3f29d93d7ac5a578b8acf929", [
       [ "LEVEL_UPDATE", "namespaceslick_1_1sim_1_1exch.html#aaeabff7f3f29d93d7ac5a578b8acf929a7d3d2ab47ce9fd37525aa4edfdf9ccec", null ],
       [ "TRADE", "namespaceslick_1_1sim_1_1exch.html#aaeabff7f3f29d93d7ac5a578b8acf929a3a5373f7c1598b9e251273833f5bca21", null ]

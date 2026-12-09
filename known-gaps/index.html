@@ -570,6 +570,8 @@
       
         
       
+        
+      
     
     
     
@@ -734,6 +736,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../integration-alpaca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alpaca
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../integration-testing/" class="md-nav__link">
         
   
@@ -856,6 +886,17 @@
     <span class="md-ellipsis">
       
         An unknown venue key is rejected at startup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alpaca-differs-from-the-real-venue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alpaca differs from the real venue
       
     </span>
   </a>
@@ -1084,6 +1125,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#alpaca-differs-from-the-real-venue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alpaca differs from the real venue
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1247,8 +1299,8 @@ all. <code>Venue::CME</code> and <code>Venue::ICE</code> exist in
 <a href="https://github.com/SlickQuant/slick-sim/blob/main/src/common/types.hpp"><code>types.hpp</code></a> either way. A
 <code>Venue</code> is an identity written into every market-data frame, not a claim that an adapter exists, so
 <code>to_venue("cme")</code> still resolves.</p>
-<p><strong>What it means:</strong> in a default build, only <code>coinbase</code> and <code>hyperliquid</code> are usable venue keys in the
-config.</p>
+<p><strong>What it means:</strong> in a default build, only <code>coinbase</code>, <code>hyperliquid</code> and <code>alpaca</code> are usable venue
+keys in the config.</p>
 <h3 id="an-unknown-venue-key-is-rejected-at-startup">An unknown venue key is rejected at startup<a class="headerlink" href="#an-unknown-venue-key-is-rejected-at-startup" title="Permanent link">&para;</a></h3>
 <p>The processing loop lives in
 <a href="https://github.com/SlickQuant/slick-sim/blob/main/src/exchange/exchange.cpp"><code>Exchange::start()</code></a>,
@@ -1256,14 +1308,31 @@ and keys resolve through the
 <a href="https://github.com/SlickQuant/slick-sim/blob/main/src/exchange/exchange_registry.hpp">venue registry</a>
 rather than a hard-coded chain, with no generic fallback. An enabled key with no registered adapter
 now fails immediately and names what the binary does carry:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[ERROR] No venue adapter for exchanges."kraken". This build has: coinbase, hyperliquid.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[ERROR] No venue adapter for exchanges."kraken". This build has: coinbase, hyperliquid, alpaca.
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        Check the spelling, or configure with -DSLICK_SIM_ENABLE_&lt;VENUE&gt;=ON.
 </code></pre></div>
-<p><code>"enabled": false</code> is checked <strong>before</strong> the lookup, so a disabled block needs no adapter — which is
-how the committed sample's <code>cme</code> entry keeps working.</p>
+<p><code>"enabled": false</code> is checked <strong>before</strong> the lookup, so a disabled block needs no adapter. That is
+how the committed sample's <code>alpaca</code> entry works in a build without Alpaca.</p>
 <p><strong>What it means:</strong> a typo or a compiled-out venue is now a startup failure rather than an exchange
 that appears to run. Note that the same message appears if a venue adapter was built but failed to
 register itself, which is what the <code>ExchangeRegistryTest</code> suite guards against.</p>
+<h3 id="alpaca-differs-from-the-real-venue">Alpaca differs from the real venue<a class="headerlink" href="#alpaca-differs-from-the-real-venue" title="Permanent link">&para;</a></h3>
+<p>The <a href="../integration-alpaca/">Alpaca venue</a> covers what alpaca-cpp's trading and streaming clients use,
+on an engine that has fewer order types than Alpaca:</p>
+<ul>
+<li>No live feed. Prices come only from clients trading with each other.</li>
+<li>No <code>stop</code>, <code>stop_limit</code> or <code>trailing_stop</code> orders, no <code>notional</code> orders, no bracket, OCO or OTO
+  classes, and no <code>opg</code> or <code>cls</code>. They get 422.</li>
+<li><code>PATCH /v2/orders/{id}</code> amends the order in place. It keeps its id and sends a <code>replaced</code> event,
+  where Alpaca would make a new order and set <code>replaced_by</code>.</li>
+<li><code>day</code> orders never expire, and <code>clock.is_open</code> never changes. Orders are accepted while it says
+  closed.</li>
+<li>No buying-power, margin or short-sale checks. Accounts can go short or below zero cash.</li>
+<li>No market-data REST (<code>/v2/stocks/...</code>, <code>/v1beta3/crypto/...</code>), news, bars or trading statuses.</li>
+<li>No account activities, portfolio history, watchlists, options or crypto transfers.</li>
+<li>Matching is FIFO only, and the calendar has no holidays.</li>
+</ul>
+<p><strong>What it means:</strong> test order flow and stream handling against it, not order types or risk rules.</p>
 <h2 id="order-and-market-data-plumbing">Order and market-data plumbing<a class="headerlink" href="#order-and-market-data-plumbing" title="Permanent link">&para;</a></h2>
 <h3 id="rest-order-handlers-no-longer-block-the-event-loop">REST order handlers no longer block the event loop<a class="headerlink" href="#rest-order-handlers-no-longer-block-the-event-loop" title="Permanent link">&para;</a></h3>
 <p>REST handlers that needed a matching-engine reply used to poll <code>response_queue_</code> with a
@@ -1284,7 +1353,7 @@ not meet.</p>
 <code>Exchange::flushMarketDataCaches</code> publishes it as an <code>ORDER</code> frame - but only for an adapter that sets
 <code>publish_order_updates_</code>, and no in-tree adapter does. This used to be a gap for every venue: the
 cache was cleared behind a <code>// TODO: publish MD order update</code> and nothing reached <code>md_queue</code>.</p>
-<p><strong>What it means:</strong> Coinbase and Hyperliquid clients still receive level data only. Their adapters
+<p><strong>What it means:</strong> Coinbase, Hyperliquid and Alpaca clients still receive level data only. Their adapters
 clear the cache on their own feed paths too, so turning the flag on for them would need those paths
 to publish rather than clear.</p>
 <h3 id="l3-order-books-are-stubs">L3 order books are stubs<a class="headerlink" href="#l3-order-books-are-stubs" title="Permanent link">&para;</a></h3>

@@ -1,7 +1,12 @@
 var hierarchy =
 [
+    [ "slick::sim::alpaca::Accounts", "classslick_1_1sim_1_1alpaca_1_1Accounts.html", null ],
     [ "slick::sim::AddOrderMessage", "structslick_1_1sim_1_1AddOrderMessage.html", null ],
     [ "slick::sim::engine::ProRataMatchingEngine::Allocation", "structslick_1_1sim_1_1engine_1_1ProRataMatchingEngine_1_1Allocation.html", null ],
+    [ "slick::sim::md_publisher::AlpacaPerSocketData", "structslick_1_1sim_1_1md__publisher_1_1AlpacaPerSocketData.html", null ],
+    [ "slick::sim::order_gateway::AlpacaStreamData", "structslick_1_1sim_1_1order__gateway_1_1AlpacaStreamData.html", null ],
+    [ "slick::sim::alpaca::Asset", "structslick_1_1sim_1_1alpaca_1_1Asset.html", null ],
+    [ "slick::sim::alpaca::BookMirror", "classslick_1_1sim_1_1alpaca_1_1BookMirror.html", null ],
     [ "slick::sim::BookSnapshot", "structslick_1_1sim_1_1BookSnapshot.html", null ],
     [ "slick::sim::CancelOrderMessage", "structslick_1_1sim_1_1CancelOrderMessage.html", null ],
     [ "slick::sim::md_feed::detail::CaptureStream", "classslick_1_1sim_1_1md__feed_1_1detail_1_1CaptureStream.html", null ],
@@ -18,7 +23,9 @@ var hierarchy =
         [ "slick::sim::OrderBookImpl< BookType >", "classslick_1_1sim_1_1OrderBookImpl.html", null ]
       ] ]
     ] ],
+    [ "slick::sim::alpaca::Error", "structslick_1_1sim_1_1alpaca_1_1Error.html", null ],
     [ "slick::sim::exch::Exchange", "classslick_1_1sim_1_1exch_1_1Exchange.html", [
+      [ "slick::sim::exch::AlpacaExchange", "classslick_1_1sim_1_1exch_1_1AlpacaExchange.html", null ],
       [ "slick::sim::exch::CoinbaseExchange", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html", null ],
       [ "slick::sim::exch::HyperliquidExchange", "classslick_1_1sim_1_1exch_1_1HyperliquidExchange.html", null ]
     ] ],
@@ -40,8 +47,10 @@ var hierarchy =
     ] ],
     [ "slick::sim::md_feed::PcapReplaySource::Item", "structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Item.html", null ],
     [ "slick::sim::md_publisher::L2Diff", "structslick_1_1sim_1_1md__publisher_1_1L2Diff.html", null ],
+    [ "slick::sim::alpaca::LevelChange", "structslick_1_1sim_1_1alpaca_1_1LevelChange.html", null ],
     [ "slick::sim::md_publisher::MarketDataPublisher", "classslick_1_1sim_1_1md__publisher_1_1MarketDataPublisher.html", [
       [ "slick::sim::md_publisher::WebsocketMarketDataPublisher", "classslick_1_1sim_1_1md__publisher_1_1WebsocketMarketDataPublisher.html", [
+        [ "slick::sim::md_publisher::AlpacaPublisher", "classslick_1_1sim_1_1md__publisher_1_1AlpacaPublisher.html", null ],
         [ "slick::sim::md_publisher::CoinbasePublisher", "classslick_1_1sim_1_1md__publisher_1_1CoinbasePublisher.html", null ],
         [ "slick::sim::md_publisher::HyperliquidPublisher", "classslick_1_1sim_1_1md__publisher_1_1HyperliquidPublisher.html", null ]
       ] ]
@@ -80,11 +89,13 @@ var hierarchy =
     [ "slick::sim::order_gateway::MessageParserFactory", "classslick_1_1sim_1_1order__gateway_1_1MessageParserFactory.html", null ],
     [ "slick::sim::ModifyOrderMessage", "structslick_1_1sim_1_1ModifyOrderMessage.html", null ],
     [ "slick::sim::md_feed::MulticastPacketFeed", "classslick_1_1sim_1_1md__feed_1_1MulticastPacketFeed.html", null ],
+    [ "slick::sim::alpaca::NewOrder", "structslick_1_1sim_1_1alpaca_1_1NewOrder.html", null ],
     [ "OrderBookL3", null, [
       [ "slick::sim::OrderBook", "classslick_1_1sim_1_1OrderBook.html", null ]
     ] ],
     [ "slick::sim::order_gateway::OrderGateway", "classslick_1_1sim_1_1order__gateway_1_1OrderGateway.html", [
       [ "slick::sim::order_gateway::RestWsOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1RestWsOrderGateway.html", [
+        [ "slick::sim::order_gateway::AlpacaOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1AlpacaOrderGateway.html", null ],
         [ "slick::sim::order_gateway::CoinbaseRestOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseRestOrderGateway.html", null ],
         [ "slick::sim::order_gateway::CoinbaseWebsocketOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1CoinbaseWebsocketOrderGateway.html", null ],
         [ "slick::sim::order_gateway::HyperliquidRestOrderGateway", "classslick_1_1sim_1_1order__gateway_1_1HyperliquidRestOrderGateway.html", null ]
@@ -106,6 +117,7 @@ var hierarchy =
     [ "slick::sim::md_publisher::PerSocketData", "structslick_1_1sim_1_1md__publisher_1_1PerSocketData.html", null ],
     [ "slick::sim::order_gateway::PerSocketData", "structslick_1_1sim_1_1order__gateway_1_1PerSocketData.html", null ],
     [ "slick::sim::exch::Exchange::PhantomReduction", "structslick_1_1sim_1_1exch_1_1Exchange_1_1PhantomReduction.html", null ],
+    [ "slick::sim::alpaca::Accounts::Position", "structslick_1_1sim_1_1alpaca_1_1Accounts_1_1Position.html", null ],
     [ "slick::sim::md_feed::PcapReplaySource::Positioning", "structslick_1_1sim_1_1md__feed_1_1PcapReplaySource_1_1Positioning.html", null ],
     [ "slick::sim::order_gateway::PostRequestData", "structslick_1_1sim_1_1order__gateway_1_1PostRequestData.html", null ],
     [ "slick::sim::engine::ProRataConfig", "structslick_1_1sim_1_1engine_1_1ProRataConfig.html", null ],
@@ -113,6 +125,7 @@ var hierarchy =
     [ "slick::queue_traits", null, [
       [ "slick::sim::md_feed::packet_feed_traits", "structslick_1_1sim_1_1md__feed_1_1packet__feed__traits.html", null ]
     ] ],
+    [ "slick::sim::alpaca::Quote", "structslick_1_1sim_1_1alpaca_1_1Quote.html", null ],
     [ "slick::sim::md_feed::ReplayGate", "classslick_1_1sim_1_1md__feed_1_1ReplayGate.html", null ],
     [ "slick::sim::md_feed::ReplayGateView", "classslick_1_1sim_1_1md__feed_1_1ReplayGateView.html", null ],
     [ "slick::sim::md_feed::ReplayPacer", "classslick_1_1sim_1_1md__feed_1_1ReplayPacer.html", null ],
@@ -141,5 +154,7 @@ var hierarchy =
     [ "slick::sim::TradeSummaryInfo", "structslick_1_1sim_1_1TradeSummaryInfo.html", null ],
     [ "coinbase::UserThreadWebsocketCallbacks", null, [
       [ "slick::sim::exch::CoinbaseExchange", "classslick_1_1sim_1_1exch_1_1CoinbaseExchange.html", null ]
-    ] ]
+    ] ],
+    [ "slick::sim::alpaca::UuidGenerator", "classslick_1_1sim_1_1alpaca_1_1UuidGenerator.html", null ],
+    [ "slick::sim::alpaca::VenueConfig", "structslick_1_1sim_1_1alpaca_1_1VenueConfig.html", null ]
 ];

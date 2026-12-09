@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['feedkind_0',['FeedKind',['../namespaceslick_1_1sim_1_1md__feed.html#afdb5bfe1ae8023d40caf48ad424345d1',1,'slick::sim::md_feed']]],
-  ['feedstate_1',['FeedState',['../namespaceslick_1_1sim.html#a836b0a7a1a35c3ae1aad94febb2e26f8',1,'slick::sim']]]
+  ['eventtype_0',['EventType',['../namespaceslick_1_1sim_1_1exch.html#aaeabff7f3f29d93d7ac5a578b8acf929',1,'slick::sim::exch']]],
+  ['exectype_1',['ExecType',['../namespaceslick_1_1sim.html#a163da124bf5e81e7750cb5974658c086',1,'slick::sim']]],
+  ['executionmessagetype_2',['ExecutionMessageType',['../namespaceslick_1_1sim.html#aed5a70c1121d843355ce2dde709167d7',1,'slick::sim']]]
 ];
