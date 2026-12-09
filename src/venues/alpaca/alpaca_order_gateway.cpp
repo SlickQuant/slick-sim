@@ -314,7 +314,9 @@ void AlpacaOrderGateway::drain() {
 
 void AlpacaOrderGateway::bind_client_id(const OrderResponse &response) {
     // Only an order's first report finds its tag: PENDING_NEW, or a reject before the engine took it.
-    auto it = new_client_keys_.find(response.request_tag);
+    // A copy: OrderResponse is packed, and find() would bind its key reference to the misaligned field.
+    const uint64_t tag = response.request_tag;
+    auto it = new_client_keys_.find(tag);
     if (it == new_client_keys_.end()) {
         return;
     }
