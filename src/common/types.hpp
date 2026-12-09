@@ -150,7 +150,8 @@ inline bool iequals(std::string_view a, std::string_view b) noexcept {
     X(ICE,         "ICE")         \
     X(COINBASE,    "COINBASE")    \
     X(HYPERLIQUID, "HYPERLIQUID") \
-    X(STOCK,       "STOCK")
+    X(STOCK,       "STOCK")       \
+    X(ALPACA,      "ALPACA")
 
 enum Venue : uint8_t {
     UNKNOWN_VENUE,

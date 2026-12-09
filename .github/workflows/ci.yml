@@ -129,6 +129,7 @@ jobs:
           slick-object-pool \
           coinbase-advanced-cpp \
           slickquant-hyperliquid-cpp \
+          slickquant-alpaca-cpp \
           zstd \
           "uwebsockets[core,ssl,zlib]"
 
@@ -268,6 +269,7 @@ jobs:
             cmake_flags: >-
               -DSLICK_SIM_ENABLE_COINBASE=OFF
               -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF
+              -DSLICK_SIM_ENABLE_ALPACA=OFF
               -DSLICK_SIM_ENABLE_TCP_GATEWAY=OFF
             venue_packages: ''
             expect_venues: 'none'
@@ -275,6 +277,7 @@ jobs:
             slug: coinbase
             cmake_flags: >-
               -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF
+              -DSLICK_SIM_ENABLE_ALPACA=OFF
               -DSLICK_SIM_ENABLE_TCP_GATEWAY=OFF
             venue_packages: '"uwebsockets[core,ssl,zlib]" slick-net jwt-cpp coinbase-advanced-cpp'
             expect_venues: 'coinbase'
@@ -282,9 +285,20 @@ jobs:
             slug: hyperliquid
             cmake_flags: >-
               -DSLICK_SIM_ENABLE_COINBASE=OFF
+              -DSLICK_SIM_ENABLE_ALPACA=OFF
               -DSLICK_SIM_ENABLE_TCP_GATEWAY=OFF
             venue_packages: '"uwebsockets[core,ssl,zlib]" slick-net slickquant-hyperliquid-cpp'
             expect_venues: 'hyperliquid'
+          # The Alpaca server writes its replies with alpaca-cpp, which brings slick-net. Its
+          # end-to-end suite needs the CLI, which is off here.
+          - name: alpaca only
+            slug: alpaca
+            cmake_flags: >-
+              -DSLICK_SIM_ENABLE_COINBASE=OFF
+              -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF
+              -DSLICK_SIM_ENABLE_TCP_GATEWAY=OFF
+            venue_packages: '"uwebsockets[core,ssl,zlib]" slick-net slickquant-alpaca-cpp'
+            expect_venues: 'alpaca'
 
     steps:
     - uses: actions/checkout@v4

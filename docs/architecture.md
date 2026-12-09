@@ -47,7 +47,7 @@ everything downstream is unchanged: the same phantom-order model, the same match
 venue-native output. The sim loads the window, builds the book from the snapshot capture, and holds it
 until a client sends START over a control channel. See [PCAP replay](pcap-replay.md).
 
-Coinbase and Hyperliquid have no replay feed.
+Coinbase, Hyperliquid and Alpaca have no replay feed.
 
 ## Phantom orders and simulator orders
 
@@ -292,8 +292,9 @@ There are two limitations:
 - **Keyed by name across all venues.** `symbols_by_name_` is a flat `unordered_map<std::string,
   Symbol*>`. If Coinbase and a future venue both list an instrument under the same string, the second
   `createSymbol` inserts a duplicate name and `getSymbol` returns whichever the map kept — orders for
-  one venue could route into the other's book. Today's two venues use disjoint naming
-  (`BTC-USD` vs `BTC`), so it does not bite.
+  one venue could route into the other's book. Today's venues use disjoint naming
+  (`BTC-USD`, `BTC`, `BTC/USD`), so it does not bite. Alpaca refuses a symbol another engine already
+  owns at startup.
 - **Pointers into a `std::vector`.** `symbols_` is a `std::vector<Symbol>` reserved for 512 entries,
   and `createSymbol` hands out `&symbols_.back()`. Past 512 symbols the vector reallocates and every
   previously returned `Symbol*` dangles.

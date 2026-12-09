@@ -4,9 +4,10 @@
 trading client. The simulator parses its config file and binds the gateway and publisher sockets.
 Every order, fill and market-data message crosses a socket between processes.
 
-The Coinbase suite runs without a live feed, internet access or credentials. It covers HTTP routing
-and validation, the order-entry and market-data WebSocket protocols, the CLI port, and process
-startup and shutdown, which the unit tests cannot exercise.
+Two suites run: Coinbase and [Alpaca](#the-alpaca-suite). Neither needs a live feed, internet access
+or credentials. The Coinbase suite covers HTTP routing and validation, the order-entry and
+market-data WebSocket protocols, the CLI port, and process startup and shutdown, which the unit tests
+cannot exercise.
 
 ## What runs
 
@@ -84,7 +85,7 @@ clients to reproduce, so the tests start and monitor the simulator process as we
 
 - Live feeds require the venue and internet access. Feed sequencing has separate unit tests in
   `tests/unit/venues/coinbase/`.
-- Hyperliquid, CME, ICE and PCAP replay are outside the Coinbase suite's scope. CME's out-of-process
+- Hyperliquid, CME, ICE and PCAP replay are outside both suites' scope. CME's out-of-process
   suite lives in the `slick-sim-cme` repository, in `tests/integration/`, and runs through the same
   `INTEGRATION_TESTS` hook; it is registered as `cme_integration` and `cme_regression` in CTest.
 - The suite exercises shutdown through the portable CLI path, without testing SIGINT. The signal
@@ -95,15 +96,42 @@ clients to reproduce, so the tests start and monitor the simulator process as we
 - The template uses heap-backed queues. Shared-memory queues use the separate `*_shm_name`
   configuration path.
 
+## The Alpaca suite
+
+`slick_sim_alpaca_integration_tests` starts `slick-sim` from `config/alpaca_self_contained.json` and
+drives it with the [`alpaca-cpp`](https://github.com/SlickQuant/alpaca-cpp) SDK, unmodified. The SDK
+takes credentials per client, so every user runs in the test process: `trading_client` for REST,
+`stock_data_stream` for stocks, and small `stream_base` and `data_stream_base` subclasses for the
+account and crypto streams, whose URLs the SDK hard-codes.
+
+Each test trades its own asset, added to the sample's list, and owns its own user, so it never sees
+another test's orders or positions.
+
+| Area | Assertions |
+| --- | --- |
+| Reference data | Account, assets (`BTC/USD` unencoded in the path, and `BTCUSD`), clock, calendar |
+| Order lifecycle | A limit order rests, lists, is found by id and client id, and cancels, with `new` and `canceled` events. Duplicate client ids, repeat cancels and other accounts' orders are refused |
+| Matching | A market buy lifts a resting offer: `fill` on both accounts' streams, positions on both sides, cash moved by the notional |
+| Replace | `PATCH` keeps the id, changes qty and price, and sends `replaced` |
+| Rejects | Stop orders, unknown symbols, long client ids, off-tick prices and `day` crypto get 422 with nothing created. A bad secret gets 401 on REST and on the stream |
+| Bulk | Cancel-all answers per order. Close by percentage, then close-all, until the position is gone |
+| Market data | Stock quotes and trades from other clients' orders. A crypto order book's `r:true` snapshot, then a diff, then a level removed at size 0. A bad key gets 402 |
+| Harness | A restarted `SimHarness` stops its second simulator too |
+
+The suite turned up two bugs: pending reports from recycled queue slots carried a stale creation
+time, so every gateway listed orders as created in 1970, and a reused `ChildProcess` treated a
+restarted simulator as already exited, leaking it.
+
 ## Running
 
 ```bash
-ctest --test-dir build -R coinbase_integration --output-on-failure
+ctest --test-dir build -L integration --output-on-failure
 ```
 
-The test is registered with the `integration` label, runs serially, and has a 900 s timeout. It is
-built when the Coinbase adapter, the CLI (`SLICK_SIM_ENABLE_TCP_GATEWAY`) and GoogleTest are, and
-can be switched off for a fast inner loop:
+Each suite (`coinbase_integration`, `alpaca_integration`) is registered with the `integration` label,
+runs serially, and has a 900 s timeout. A suite is built when its adapter, the CLI
+(`SLICK_SIM_ENABLE_TCP_GATEWAY`) and GoogleTest are. The Alpaca suite adds no SDK of its own: it
+drives the same alpaca-cpp the venue links. Both can be switched off for a fast inner loop:
 
 ```bash
 cmake -S . -B build -DSLICK_SIM_BUILD_INTEGRATION_TESTS=OFF
@@ -118,9 +146,12 @@ build/tests/integration/slick_sim_integration_tests \
   --config config/coinbase_self_contained.json
 ```
 
+The Alpaca suite takes only `--sim` and `--config` (`config/alpaca_self_contained.json`).
+
 ## Debugging a failure
 
-Every run creates its working directories under `<build>/.integration-coinbase/`:
+Every run creates its working directories under `<build>/.integration-coinbase/`, or
+`<build>/.integration-alpaca/` for the Alpaca suite:
 
 | Path | Contents |
 | --- | --- |

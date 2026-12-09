@@ -29,14 +29,14 @@ erroring.
 `exchanges` maps a venue key to that venue's configuration. A missing `exchanges` object makes the
 process print `Missing exchanges config` and exit with `EXIT_FAILURE`.
 
-Recognised venue keys are **`coinbase`** and **`hyperliquid`**, matched case-insensitively. A key is
+Recognised venue keys are **`coinbase`**, **`hyperliquid`** and **`alpaca`**, matched case-insensitively. A key is
 resolved through the [venue registry](extending.md#6-register-the-venue), so it is recognised only if
 that adapter was compiled in — see the `SLICK_SIM_ENABLE_*` options in
 [Adding an exchange](extending.md#7-wire-up-the-build).
 
 An **enabled** key with no matching adapter is a fatal startup error naming the adapters the binary
 does carry. A block that is `"enabled": false` is skipped before the lookup, so it needs no adapter —
-which is why the committed sample's disabled `cme` entry still works.
+which is why the committed sample's disabled `alpaca` entry works in a build without Alpaca.
 
 ## Per-exchange keys
 
@@ -73,8 +73,8 @@ SMP disabled rather than aborting startup. See
 
 ### `matching_algorithm`
 
-Only CME and ICE read these keys, CME per segment and ICE per silo. Coinbase and Hyperliquid always
-match FIFO, and log a warning at startup if the keys are set.
+Only CME and ICE read these keys, CME per segment and ICE per silo. Coinbase, Hyperliquid and Alpaca
+always match FIFO, and log a warning at startup if the keys are set.
 
 | Key | Type | Default | Notes |
 | --- | --- | --- | --- |
@@ -125,13 +125,14 @@ To disable a feed without deleting the block, set `"enabled": false` on it.
 An exchange's enabled feeds are all live or all [pcap](pcap-replay.md), across its segments or
 silos: startup stops on a mix. The CLI's [`feeds`](cli.md#commands) lists what is enabled.
 
-The two venues treat feeds differently:
+The venues treat feeds differently:
 
 - **Coinbase** — the entry only sets an internal `use_live_feed_` flag. Feed objects are created
   lazily, one per symbol, when a client first subscribes. There is no symbol list in the config.
 - **Hyperliquid** — the feed object is built in the constructor from `coins`, and those coins are
   subscribed upstream at startup. `base_url` is the upstream WebSocket/REST host. Additional coins are
   added on demand when clients subscribe.
+- **Alpaca** — no feed yet, and an enabled entry fails startup.
 
 ## Coinbase
 
@@ -235,10 +236,62 @@ A single object — no `rest`/`ws` split.
     The publisher uses a different key name from the order gateway for the same concept. Setting
     `base_url` under `md_publisher` has no effect.
 
+## Alpaca
+
+Self-contained only: clients trade against each other, and an enabled `md_feeds` entry fails
+startup. `config/alpaca_self_contained.json` is the full sample. See
+[Integrating an Alpaca client](integration-alpaca.md).
+
+```json
+"alpaca": {
+    "enabled": true,
+    "self_match_prevention": "cancel_newest",
+    "api_keys": { "alice": "alice-secret", "bob": "bob-secret" },
+    "account": { "initial_cash": 100000 },
+    "clock": { "is_open": true },
+    "assets": [
+        { "symbol": "AAPL", "name": "Apple Inc. Common Stock" },
+        { "symbol": "BTC/USD", "min_order_size": "0.0001", "min_trade_increment": "0.00000001", "price_increment": "1" }
+    ],
+    "order_gateway": { "port": 4004 },
+    "md_publisher": { "port": 5002 }
+}
+```
+
+| Key | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `api_keys` | object | *(none)* | Key id to secret. Without it any non-empty key id is accepted |
+| `account.initial_cash` | number | `100000` | Each account's starting cash |
+| `clock.is_open` | bool | `true` | What `GET /v2/clock` reports. Orders are accepted either way |
+| `assets` | array | `[]` | The tradable assets, each listed from startup |
+| `order_gateway.port` | int | `4004` | REST and the `/stream` account stream |
+| `order_gateway.request_timeout_ms` | int | `5000` | How long REST waits for the engine before 408 |
+| `md_publisher.port` | int | `5002` | Market-data WebSocket |
+
+Each `assets` entry:
+
+| Key | Default | Notes |
+| --- | --- | --- |
+| `symbol` | **required** | `AAPL`, `BTC/USD`. Also found without the slash |
+| `class` | `crypto` with a `/`, else `us_equity` | |
+| `id` | derived from the symbol | Stable across runs |
+| `name` | the symbol | |
+| `exchange` | `CRYPTO` or `NASDAQ` | |
+| `tradable` | `true` | |
+| `fractionable` | `true` | |
+| `marginable`, `shortable`, `easy_to_borrow` | `true` for equities | Reported only |
+| `min_order_size` | none | Decimal string |
+| `min_trade_increment` | none | Decimal string, the qty step |
+| `price_increment` | the sub-penny rule | Decimal string. The rule is 0.01 from $1, else 0.0001 |
+
+A bad entry fails startup. So does an asset that a second `alpaca` instance also lists, because
+symbols are process-wide.
+
 ## Complete annotated sample
 
-The committed sample with every optional key spelled out. It also carries a `cme` block, omitted here:
-it is `"enabled": false`, which is what lets it sit in the config with no adapter behind it.
+The committed sample with every optional key spelled out. It also carries a disabled `alpaca` block,
+omitted here: see [Alpaca](#alpaca). A disabled block is skipped before its adapter is looked up, so
+it works in a build without that venue.
 
 ```json
 {
@@ -309,11 +362,12 @@ unchanged.
 | Coinbase market data | 5000 | 5000 |
 | Hyperliquid REST order entry (`/exchange`, `/info`) | 4003 | **4002** |
 | Hyperliquid market data (+ `/info`) | 5001 | 5001 |
+| Alpaca REST + account stream | 4004 | 4004 |
+| Alpaca market data | 5002 | 5002 |
 | [CLI](cli.md) | 17400 | *(off)* |
 
-The sample's disabled `cme` block is a placeholder that reserves 4003 for an order gateway and 5002
-for a market data publisher. The out-of-tree CME venue has its own config layout, documented in its
-repository.
+The out-of-tree CME venue's own sample puts its gateway on 4003. Its config layout is documented in
+its repository.
 
 ## Outbound network calls
 

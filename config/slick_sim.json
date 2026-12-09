@@ -41,6 +41,22 @@
             "md_publisher": {
                 "port": 5001
             }
+        },
+        "alpaca": {
+            "enabled": false,
+            "api_keys": {
+                "alice": "alice-secret"
+            },
+            "assets": [
+                {"symbol": "AAPL"},
+                {"symbol": "BTC/USD", "min_order_size": "0.0001", "min_trade_increment": "0.00000001", "price_increment": "1"}
+            ],
+            "order_gateway": {
+                "port": 4004
+            },
+            "md_publisher": {
+                "port": 5002
+            }
         }
     }
 }

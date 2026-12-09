@@ -74,7 +74,7 @@ once, a line per endpoint, and fails if any of them failed.
 | `status` | `pcap` | Each feed's state, progress, capture time, window and speed, and the reason in `ERROR`. Answers OK even for a feed in `ERROR`; `replay` is what fails there. |
 | `watch` | `pcap` | Answers as `status`, and again whenever that answer changes, until the client disconnects, so the client sends nothing more. |
 | `feeds` | none | The market-data feeds the config enables, live and pcap, one per line: `live coinbase`, `pcap cme/<feed>`. A live feed takes its exchange's path for a name (`cme/<segment>`), and with no feed the answer is empty. |
-| `version` | none | slick-sim's version, such as `0.10.3`. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version. |
+| `version` | none | slick-sim's version, such as `0.11.0`. Releases up to 0.10.0 answer unknown command, and a build between releases reports the last release's version. |
 
 `status`, `feeds` and `watch` are logged at `debug`, since clients poll or watch them, and the rest at
 `info`, connections included, so a client that polls should keep one connection open. The answers a

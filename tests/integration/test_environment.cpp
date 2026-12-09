@@ -1,5 +1,7 @@
 #include "test_environment.hpp"
 
+#include "harness/args.hpp"
+
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -13,52 +15,14 @@ namespace {
 
 CoinbaseIntegrationEnvironment* g_environment = nullptr;
 
-std::string argument(int argc, char** argv, std::string_view flag) {
-    for (int i = 1; i + 1 < argc; ++i) {
-        if (flag == argv[i]) {
-            return argv[i + 1];
-        }
-    }
-    return {};
-}
-
-std::string environmentVariable(const char* name) {
-#if defined(_WIN32)
-    // _dupenv_s: plain getenv trips MSVC's C4996.
-    char* value = nullptr;
-    size_t size = 0;
-    std::string result;
-    if (_dupenv_s(&value, &size, name) == 0 && value != nullptr) {
-        result = value;
-    }
-    std::free(value);
-    return result;
-#else
-    const char* value = std::getenv(name);
-    return value == nullptr ? std::string{} : std::string(value);
-#endif
-}
-
 }  // namespace
 
 Paths parsePaths(int argc, char** argv) {
     Paths paths;
-    paths.sim_binary = argument(argc, argv, "--sim");
-    if (paths.sim_binary.empty()) {
-        paths.sim_binary = environmentVariable("SLICK_SIM_BINARY");
-    }
-    paths.client_binary = argument(argc, argv, "--client");
-    if (paths.client_binary.empty()) {
-        paths.client_binary = environmentVariable("SLICK_SIM_CLIENT_BINARY");
-    }
-    paths.config_template = argument(argc, argv, "--config");
-    if (paths.config_template.empty()) {
-        paths.config_template = environmentVariable("SLICK_SIM_CONFIG_TEMPLATE");
-    }
-    paths.work_directory = argument(argc, argv, "--workdir");
-    if (paths.work_directory.empty()) {
-        paths.work_directory = environmentVariable("SLICK_SIM_INTEGRATION_WORKDIR");
-    }
+    paths.sim_binary = argument_or_env(argc, argv, "--sim", "SLICK_SIM_BINARY");
+    paths.client_binary = argument_or_env(argc, argv, "--client", "SLICK_SIM_CLIENT_BINARY");
+    paths.config_template = argument_or_env(argc, argv, "--config", "SLICK_SIM_CONFIG_TEMPLATE");
+    paths.work_directory = argument_or_env(argc, argv, "--workdir", "SLICK_SIM_INTEGRATION_WORKDIR");
     if (paths.work_directory.empty()) {
         paths.work_directory = (std::filesystem::current_path() / ".integration-coinbase").string();
     }

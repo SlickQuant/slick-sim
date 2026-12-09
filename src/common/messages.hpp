@@ -362,9 +362,11 @@ static_assert(sizeof(OrderResponse::order_id) == decltype(OrderIdentity::order_i
 static_assert(offsetof(OrderResponse, error_message) == sizeof(OrderIdentity));
 
 /// Fills a response's identity from an order: the symbol/user_id/client_order_id/
-/// order_id header in one fixed-size copy, plus the numeric id and correlation tag.
-/// Every response built from an order goes through here, so neither of those two
-/// can be left holding a recycled slot's previous value.
+/// order_id header in one fixed-size copy, plus the numeric id, correlation tag and the
+/// terms fixed at creation (type, time in force, side, post-only). Every response built
+/// from an order goes through here, so none of those can be left holding a recycled
+/// slot's previous value. The pending reports once skipped time_in_force, so a GTC order
+/// was stored as DAY.
 inline void setOrderIdentity(OrderResponse &response, const Order &order) noexcept {
     // void*: OrderResponse is trivially copyable, GCC's -Wclass-memaccess just trips on its
     // default member initializers.
@@ -372,10 +374,19 @@ inline void setOrderIdentity(OrderResponse &response, const Order &order) noexce
     response.order_num = order.id;
     response.request_tag = order.request_tag;
     response.aggressor = false;
+    response.order_type = order.type;
+    response.time_in_force = order.time_in_force;
+    response.side = order.side;
+    response.post_only = order.post_only;
+    // Only the request rejects set a reason. Clear the one a recycled reject slot left.
+    response.reject_reason = OrdRejectReason::NONE;
     // Readers copy error_message as a C string on rejects and cancels. Clear it because recycled
     // response slots can retain reject text without a NUL terminator. Invalid text in the REST/WS
     // JSON payload can make dump() throw and stop the gateway thread.
     response.error_message[0] = '\0';
+    // A recycled slot also keeps the last report's creation time, and an order's first report
+    // (PENDING_NEW, sent from here) is where OrderStore records it.
+    response.creation_time = order.created_time;
 }
 
 struct TradeSummaryInfo {

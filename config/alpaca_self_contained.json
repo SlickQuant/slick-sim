@@ -1,0 +1,40 @@
+{
+    "log_level": "info",
+    "exchanges": {
+        "alpaca": {
+            "enabled": true,
+            "request_queue_size": 1048576,
+            "response_queue_size": 1048576,
+            "md_queue_size": 16777216,
+            "self_match_prevention": "cancel_newest",
+            "api_keys": {
+                "alice": "alice-secret",
+                "bob": "bob-secret",
+                "carol": "carol-secret"
+            },
+            "account": {
+                "initial_cash": 100000
+            },
+            "clock": {
+                "is_open": true
+            },
+            "assets": [
+                {"symbol": "AAPL", "name": "Apple Inc. Common Stock"},
+                {"symbol": "MSFT", "name": "Microsoft Corporation Common Stock"},
+                {"symbol": "BTC/USD", "name": "Bitcoin / US Dollar", "min_order_size": "0.0001", "min_trade_increment": "0.00000001", "price_increment": "1"},
+                {"symbol": "ETH/USD", "name": "Ethereum / US Dollar", "min_order_size": "0.001", "min_trade_increment": "0.00000001", "price_increment": "0.1"}
+            ],
+            "order_gateway": {
+                "port": 4004
+            },
+            "md_publisher": {
+                "port": 5002
+            }
+        }
+    },
+    "cli": {
+        "port": 14012,
+        "max_connections": 8,
+        "idle_timeout": 60
+    }
+}

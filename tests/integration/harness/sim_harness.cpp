@@ -126,6 +126,15 @@ void merge_json(nlohmann::json& base, const nlohmann::json& overrides) {
     }
 }
 
+const std::vector<std::string>& SimHarness::coinbase_ports() {
+    static const std::vector<std::string> slots = {
+        "/exchanges/coinbase/order_gateway/rest/port",
+        "/exchanges/coinbase/order_gateway/ws/port",
+        "/exchanges/coinbase/md_publisher/port",
+    };
+    return slots;
+}
+
 std::string SimHarness::log() const {
     return read_file((std::filesystem::path(work_directory_) / "logs" / "slick-sim.log").string());
 }
@@ -151,7 +160,8 @@ bool SimHarness::start(const std::string& sim_binary,
                        const std::string& config_template_path,
                        const std::string& work_directory,
                        const nlohmann::json& overrides,
-                       std::string& error) {
+                       std::string& error,
+                       const std::vector<std::string>& port_slots) {
     work_directory_ = work_directory;
     std::error_code ec;
     std::filesystem::remove_all(work_directory_, ec);
@@ -174,18 +184,20 @@ bool SimHarness::start(const std::string& sim_binary,
         return false;
     }
 
-    do {
-        rest_port_ = free_tcp_port();
-        ws_port_ = free_tcp_port();
-        md_port_ = free_tcp_port();
-        cli_port_ = free_tcp_port();
-    } while (rest_port_ == 0 || ws_port_ == 0 || md_port_ == 0 || cli_port_ == 0 ||
-             rest_port_ == ws_port_ || rest_port_ == md_port_ || rest_port_ == cli_port_ ||
-             ws_port_ == md_port_ || ws_port_ == cli_port_ || md_port_ == cli_port_);
-
-    config["exchanges"]["coinbase"]["order_gateway"]["rest"]["port"] = rest_port_;
-    config["exchanges"]["coinbase"]["order_gateway"]["ws"]["port"] = ws_port_;
-    config["exchanges"]["coinbase"]["md_publisher"]["port"] = md_port_;
+    // Distinct free ports: one per slot, then the CLI's.
+    std::vector<uint16_t> ports;
+    while (ports.size() <= port_slots.size()) {
+        const uint16_t port = free_tcp_port();
+        if (port != 0 && std::find(ports.begin(), ports.end(), port) == ports.end()) {
+            ports.push_back(port);
+        }
+    }
+    cli_port_ = ports.back();
+    ports.pop_back();
+    ports_ = std::move(ports);
+    for (size_t i = 0; i < port_slots.size(); ++i) {
+        config[nlohmann::json::json_pointer(port_slots[i])] = ports_[i];
+    }
     config["cli"]["port"] = cli_port_;
     merge_json(config, overrides);
 
@@ -202,7 +214,9 @@ bool SimHarness::start(const std::string& sim_binary,
     }
 
     const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
-    for (const uint16_t port : {rest_port_, ws_port_, md_port_, cli_port_}) {
+    std::vector<uint16_t> listening = ports_;
+    listening.push_back(cli_port_);
+    for (const uint16_t port : listening) {
         const auto left =
             std::chrono::duration_cast<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
         if (left.count() <= 0 || !wait_for_port(port, left)) {

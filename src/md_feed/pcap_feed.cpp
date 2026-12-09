@@ -36,51 +36,6 @@ void copy_text(char *dest, size_t size, const std::string &text) {
 
 }   // namespace
 
-uint64_t parse_utc_time_ns(const std::string &text) {
-    // YYYY-MM-DDTHH:MM:SS, each field an integer (a sign included, for the range check below).
-    int fields[6] = {};
-    const char *p = text.data();
-    const char *const end = p + text.size();
-    for (int i = 0; i < 6; ++i) {
-        const auto [next, ec] = std::from_chars(p, end, fields[i]);
-        if (ec != std::errc() || (i < 5 && (next == end || *next != "--T::"[i]))) {
-            throw std::runtime_error(std::format("'{}' is not a UTC time like 2026-11-06T14:00:00Z", text));
-        }
-        p = i < 5 ? next + 1 : next;
-    }
-    const auto [year, month, day, hour, minute, second] = fields;
-    uint64_t fraction_ns = 0;
-    size_t pos = static_cast<size_t>(p - text.data());
-    if (pos < text.size() && text[pos] == '.') {
-        ++pos;
-        uint64_t scale = 100'000'000;
-        while (pos < text.size() && text[pos] >= '0' && text[pos] <= '9') {
-            fraction_ns += static_cast<uint64_t>(text[pos] - '0') * scale;
-            scale /= 10;
-            ++pos;
-        }
-    }
-    if (pos < text.size() && text[pos] == 'Z') {
-        ++pos;
-    }
-    // year > 9999 before std::chrono::year, which wraps past 32767: 67562 would read as 2026.
-    if (pos != text.size() || year < 1970 || year > 9999 || month < 1 || month > 12 || day < 1 || day > 31 ||
-        hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
-        throw std::runtime_error(std::format("'{}' is not a UTC time like 2026-11-06T14:00:00Z", text));
-    }
-    const std::chrono::year_month_day date{std::chrono::year{year}, std::chrono::month{static_cast<unsigned>(month)},
-                                           std::chrono::day{static_cast<unsigned>(day)}};
-    if (!date.ok()) {   // Feb 31
-        throw std::runtime_error(std::format("'{}' is not a valid date", text));
-    }
-    const int64_t days = std::chrono::sys_days{date}.time_since_epoch().count();
-    const uint64_t seconds = static_cast<uint64_t>(days) * 86400 + static_cast<uint64_t>(hour * 3600 + minute * 60 + second);
-    if (seconds > UINT64_MAX / 1'000'000'000ull - 1) {   // past 2554, beyond the nanosecond count
-        throw std::runtime_error(std::format("'{}' is not a time this system can represent", text));
-    }
-    return seconds * 1'000'000'000ull + fraction_ns;
-}
-
 PcapFeedConfig PcapFeedConfig::from_json(const nlohmann::json &config, const std::string &feed) {
     PcapFeedConfig c;
     c.root = config.value("pcap_root", std::string());

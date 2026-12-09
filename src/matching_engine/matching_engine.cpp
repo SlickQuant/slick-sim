@@ -13,8 +13,6 @@ void MatchingEngine::publishOrderAck(const Order *order, time_t request_time) {
     response.response_type = MessageType::EXECUTION_REPORT;
     response.exec_type = ExecType::NEW;
     response.order_status = OrderStatus::NEW;
-    response.order_type = order->type;
-    response.time_in_force = order->time_in_force;
     response.price = order->price;
     response.last_fill_price = order->last_fill_price;
     response.avg_fill_price = order->avg_fill_price;
@@ -24,8 +22,6 @@ void MatchingEngine::publishOrderAck(const Order *order, time_t request_time) {
     response.creation_time = order->created_time;
     response.timestamp = order->last_update_time;
     response.request_time = request_time;
-    response.side = order->side;
-    response.post_only = order->post_only;
     response_queue_.publish(index);
 }
 
@@ -37,8 +33,6 @@ void MatchingEngine::publishOrderExecution(const Order *order, bool aggressor) {
     response.response_type = MessageType::EXECUTION_REPORT;
     response.exec_type = ExecType::TRADE;
     response.order_status = order->leaves_quantity ? OrderStatus::PARTIALLY_FILLED : OrderStatus::FILLED;
-    response.order_type = order->type;
-    response.time_in_force = order->time_in_force;
     response.price = order->price;
     response.last_fill_price = order->last_fill_price;
     response.avg_fill_price = order->avg_fill_price;
@@ -48,8 +42,6 @@ void MatchingEngine::publishOrderExecution(const Order *order, bool aggressor) {
     response.leaves_qty = order->leaves_quantity;
     response.creation_time = order->created_time;
     response.timestamp = order->last_update_time;
-    response.side = order->side;
-    response.post_only = order->post_only;
     response_queue_.publish(index);
 }
 
@@ -60,8 +52,6 @@ void MatchingEngine::publishOrderModify(const Order *order, price_t new_price, q
     response.response_type = MessageType::EXECUTION_REPORT;
     response.exec_type = ExecType::REPLACED;
     response.order_status = OrderStatus::REPLACED;
-    response.order_type = order->type;
-    response.time_in_force = order->time_in_force;
     response.price = new_price;
     response.qty = new_qty;
     response.last_qty = order->last_fill_qty;
@@ -70,8 +60,6 @@ void MatchingEngine::publishOrderModify(const Order *order, price_t new_price, q
     response.creation_time = order->created_time;
     response.timestamp = order->last_update_time;
     response.request_time = request_time;
-    response.side = order->side;
-    response.post_only = order->post_only;
     response_queue_.publish(index);
 }
 
@@ -82,8 +70,6 @@ void MatchingEngine::publishOrderCancel(const Order *order, time_t request_time)
     response.response_type = MessageType::EXECUTION_REPORT;
     response.exec_type = ExecType::CANCELED;
     response.order_status = OrderStatus::CANCELED;
-    response.order_type = order->type;
-    response.time_in_force = order->time_in_force;
     response.price = order->price;
     response.last_fill_price = order->last_fill_price;
     response.avg_fill_price = order->avg_fill_price;
@@ -94,8 +80,6 @@ void MatchingEngine::publishOrderCancel(const Order *order, time_t request_time)
     response.creation_time = order->created_time;
     response.timestamp = order->last_update_time;
     response.request_time = request_time;
-    response.side = order->side;
-    response.post_only = order->post_only;
     response_queue_.publish(index);
 }
 

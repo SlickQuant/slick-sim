@@ -21,6 +21,7 @@ generates the enum, `to_string` and `to_venue` from one X-macro list, so a venue
     X(COINBASE,    "COINBASE")    \
     X(HYPERLIQUID, "HYPERLIQUID") \
     X(STOCK,       "STOCK")       \
+    X(ALPACA,      "ALPACA")      \
     X(KRAKEN,      "KRAKEN")      // ← append here
 ```
 
@@ -286,13 +287,18 @@ are gone by the time the base destructor runs.
 
 Subclass
 [`WebsocketMarketDataPublisher`](https://github.com/SlickQuant/slick-sim/blob/main/src/market_data_publisher/ws_md_publisher.hpp)
-and implement three methods:
+and implement four methods:
 
 ```cpp
 void setup_routes(uWS::App& app) override;                          // ws<PerSocketData>("/*", {...})
 void check_heartbeats() override;                                    // called on a timer
 void publish_market_data_update(MarketDataUpdate* update) override;  // switch on update->type
+void close_clients() override;                                       // utils::end_sockets(clients_)
 ```
+
+`close_clients()` runs on the loop when the publisher stops, just before the base closes the app and
+every socket still open with it. Track the sockets in `open` and `close` and close them with
+`utils::end_sockets()`, so each client gets a 1001 frame saying why rather than a dropped connection.
 
 Handle at least `SUB_RESPONSE` (first snapshot after subscribe) and `BOOK_SNAPSHOT` (routine updates).
 Handle `TRADE_SUMMARY` too if your venue has a trades channel: it carries one executed trade, and it
@@ -518,7 +524,8 @@ crashed run left behind.
 Check that the new venue builds independently:
 
 ```bash
-cmake -S . -B build-kraken -DSLICK_SIM_ENABLE_COINBASE=OFF -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF
+cmake -S . -B build-kraken -DSLICK_SIM_ENABLE_COINBASE=OFF -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF \
+      -DSLICK_SIM_ENABLE_ALPACA=OFF
 cmake --build build-kraken
 ctest --test-dir build-kraken
 ```
@@ -536,7 +543,7 @@ catches a core target having quietly picked up a dependency through a venue SDK.
 - [ ] Feed callbacks that enqueue only — no book mutation off the exchange thread
 - [ ] `MDFeed` implementation (optional — omit for a self-contained venue)
 - [ ] `OrderGateway` (`RestWsOrderGateway` subclass) with `setup_routes`
-- [ ] `MarketDataPublisher` (`WebsocketMarketDataPublisher` subclass) handling `SUB_RESPONSE`, `BOOK_SNAPSHOT`, `TRADE_SUMMARY`
+- [ ] `MarketDataPublisher` (`WebsocketMarketDataPublisher` subclass) handling `SUB_RESPONSE`, `BOOK_SNAPSHOT`, `TRADE_SUMMARY`, and closing its clients in `close_clients()`
 - [ ] `SLICK_SIM_REGISTER_VENUE` in a `<name>_venue.cpp`
 - [ ] `slick_sim_add_venue()` CMakeLists naming your networking stack in `DEPENDS`, your SDK lookup in
       the same file (with `GLOBAL`), and the `SLICK_SIM_ENABLE_<VENUE>` option

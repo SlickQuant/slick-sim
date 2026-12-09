@@ -45,6 +45,8 @@ public:
 
 private:
     void release();
+    /// Ends a previous child and forgets its exit, so a reused object tracks the new one.
+    void reset();
 
 #if defined(_WIN32)
     void* process_ = nullptr;       ///< HANDLE

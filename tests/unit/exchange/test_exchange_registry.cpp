@@ -26,6 +26,10 @@ TEST(ExchangeRegistryTest, EnabledVenuesAreRegistered) {
     EXPECT_NE(ExchangeRegistry::instance().find("hyperliquid"), nullptr)
         << "Hyperliquid was built but did not register - is its target still an OBJECT library?";
 #endif
+#ifdef SLICK_SIM_HAS_ALPACA
+    EXPECT_NE(ExchangeRegistry::instance().find("alpaca"), nullptr)
+        << "Alpaca was built but did not register - is its target still an OBJECT library?";
+#endif
 }
 
 TEST(ExchangeRegistryTest, LookupIsCaseInsensitive) {
@@ -34,6 +38,9 @@ TEST(ExchangeRegistryTest, LookupIsCaseInsensitive) {
               ExchangeRegistry::instance().find("coinbase"));
     EXPECT_EQ(ExchangeRegistry::instance().find("CoinBase"),
               ExchangeRegistry::instance().find("coinbase"));
+#elif defined(SLICK_SIM_HAS_ALPACA)
+    EXPECT_EQ(ExchangeRegistry::instance().find("ALPACA"), ExchangeRegistry::instance().find("alpaca"));
+    EXPECT_EQ(ExchangeRegistry::instance().find("Alpaca"), ExchangeRegistry::instance().find("alpaca"));
 #else
     GTEST_SKIP() << "no case-insensitivity to check without a registered venue";
 #endif
@@ -49,6 +56,9 @@ TEST(ExchangeRegistryTest, PartialKeyHasNoFactory) {
 #ifdef SLICK_SIM_HAS_COINBASE
     EXPECT_EQ(ExchangeRegistry::instance().find("coin"), nullptr);
     EXPECT_EQ(ExchangeRegistry::instance().find("coinbase2"), nullptr);
+#elif defined(SLICK_SIM_HAS_ALPACA)
+    EXPECT_EQ(ExchangeRegistry::instance().find("alp"), nullptr);
+    EXPECT_EQ(ExchangeRegistry::instance().find("alpaca2"), nullptr);
 #else
     GTEST_SKIP() << "no registered venue to take a prefix of";
 #endif
@@ -65,5 +75,8 @@ TEST(ExchangeRegistryTest, KeysMatchWhatIsBuiltIn) {
 #endif
 #ifdef SLICK_SIM_HAS_HYPERLIQUID
     EXPECT_NE(std::find(keys.begin(), keys.end(), "hyperliquid"), keys.end());
+#endif
+#ifdef SLICK_SIM_HAS_ALPACA
+    EXPECT_NE(std::find(keys.begin(), keys.end(), "alpaca"), keys.end());
 #endif
 }

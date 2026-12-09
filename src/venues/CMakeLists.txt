@@ -4,6 +4,9 @@ endif()
 if(SLICK_SIM_ENABLE_HYPERLIQUID)
     add_subdirectory(hyperliquid)
 endif()
+if(SLICK_SIM_ENABLE_ALPACA)
+    add_subdirectory(alpaca)
+endif()
 
 # Out-of-tree venues: directories that call slick_sim_add_venue() exactly like the
 # in-tree ones, kept in their own repositories. Each is built into the binary and

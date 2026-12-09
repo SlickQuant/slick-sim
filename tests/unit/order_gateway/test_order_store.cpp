@@ -171,6 +171,104 @@ TEST_F(OrderStoreTest, RejectAndCancelMessagesAreRetained) {
     EXPECT_EQ(store_->find("ord-2")->cancel_message, "user requested");
 }
 
+// A rejected cancel or replace carries the target's id. It used to overwrite the order's status
+// with REJECTED, and an unknown id created a ghost order in the owner's listing.
+TEST_F(OrderStoreTest, CancelAndReplaceRejectsLeaveOrdersAlone) {
+    store_->apply(makeResponse("ord-1", "alice", "BTC-USD", ExecType::TRADE, OrderStatus::FILLED));
+
+    auto cancel_reject = makeResponse("ord-1", "alice", "BTC-USD", ExecType::REJECTED, OrderStatus::REJECTED);
+    cancel_reject.response_type = MessageType::REJECT;
+    store_->apply(cancel_reject);
+    EXPECT_EQ(store_->find("ord-1")->status, OrderStatus::FILLED);
+
+    auto unknown = makeResponse("no-such-order", "alice", "BTC-USD", ExecType::REJECTED, OrderStatus::REJECTED);
+    unknown.response_type = MessageType::REJECT;
+    store_->apply(unknown);
+    EXPECT_EQ(store_->find("no-such-order"), nullptr);
+    EXPECT_EQ(store_->orders_of("alice").size(), 1u);
+}
+
+// A refused amendment sends no report after PENDING_REPLACE, only the reject. The order is still
+// working, so the store must not leave it pending_replace.
+TEST_F(OrderStoreTest, AReplaceRejectReopensThePendingReplaceOrder) {
+    store_->apply(makeResponse("ord-1", "alice", "BTC-USD", ExecType::NEW, OrderStatus::NEW));
+    auto pending = makeResponse("ord-1", "alice", "BTC-USD", ExecType::PENDING_REPLACE, OrderStatus::PENDING_REPLACE);
+    pending.request_tag = 9;
+    store_->apply(pending);
+    ASSERT_EQ(store_->find("ord-1")->status, OrderStatus::PENDING_REPLACE);
+
+    auto other = makeResponse("ord-1", "alice", "BTC-USD", ExecType::REJECTED, OrderStatus::REJECTED);
+    other.response_type = MessageType::REJECT;
+    other.request_tag = 8;
+    store_->apply(other);
+    EXPECT_EQ(store_->find("ord-1")->status, OrderStatus::PENDING_REPLACE);   // not this replace's
+
+    auto reject = makeResponse("ord-1", "alice", "BTC-USD", ExecType::REJECTED, OrderStatus::REJECTED);
+    reject.response_type = MessageType::REJECT;
+    reject.request_tag = 9;
+    EXPECT_EQ(store_->apply(reject), nullptr);
+    EXPECT_EQ(store_->find("ord-1")->status, OrderStatus::NEW);
+}
+
+namespace {
+
+OrderResponse makeNewOrderReject(const std::string &user_id, uint64_t request_tag) {
+    auto reject = makeResponse("", user_id, "BTC-USD", ExecType::REJECTED, OrderStatus::REJECTED);
+    reject.response_type = MessageType::REJECT;
+    reject.request_tag = request_tag;
+    return reject;
+}
+
+}  // namespace
+
+// The engine acks a new order as PENDING_NEW, with its id, before matching it. Self-match
+// prevention then rejects the request without the id, and the order stayed pending_new for good.
+TEST_F(OrderStoreTest, ARejectAfterTheAckClosesTheNewOrder) {
+    auto pending = makeResponse("ord-1", "alice", "BTC-USD", ExecType::NEW, OrderStatus::PENDING_NEW);
+    pending.request_tag = 7;
+    store_->apply(pending);
+
+    auto reject = makeNewOrderReject("alice", 7);
+    utils::copy_wire_field(reject.error_message, "self match");
+    const Order *order = store_->apply(reject);
+
+    ASSERT_NE(order, nullptr);
+    EXPECT_EQ(order, store_->find("ord-1"));
+    EXPECT_EQ(order->status, OrderStatus::REJECTED);
+    EXPECT_EQ(order->leaves_quantity, 0);
+    EXPECT_EQ(order->reject_message, "self match");
+    EXPECT_EQ(store_->size(), 1u);
+    EXPECT_EQ(store_->apply(reject), nullptr);   // already closed
+}
+
+// Another request's reject, another user's, or an untagged one must leave the order open. Untagged
+// requests can't be told apart: a duplicate client order id would close the order it duplicates.
+TEST_F(OrderStoreTest, AnUnrelatedNewOrderRejectLeavesTheLastOrderOpen) {
+    auto pending = makeResponse("ord-1", "alice", "BTC-USD", ExecType::NEW, OrderStatus::PENDING_NEW);
+    pending.request_tag = 7;
+    store_->apply(pending);
+    EXPECT_EQ(store_->apply(makeNewOrderReject("alice", 8)), nullptr);
+    EXPECT_EQ(store_->apply(makeNewOrderReject("bob", 7)), nullptr);
+
+    store_->apply(makeResponse("ord-2", "alice", "BTC-USD", ExecType::NEW, OrderStatus::PENDING_NEW));
+    EXPECT_EQ(store_->apply(makeNewOrderReject("alice", 0)), nullptr);
+
+    EXPECT_EQ(store_->find("ord-1")->status, OrderStatus::PENDING_NEW);
+    EXPECT_EQ(store_->find("ord-2")->status, OrderStatus::PENDING_NEW);
+}
+
+// A gateway that keeps client ids out of the engine names the order itself. Later reports, which
+// carry the engine's (empty or other) id, must not undo that.
+TEST_F(OrderStoreTest, AClientOrderIdSetAfterTheFirstReportSticks) {
+    store_->apply(makeResponse("ord-1", "alice", "BTC-USD", ExecType::NEW, OrderStatus::PENDING_NEW));
+    store_->set_client_order_id("ord-1", "mine");
+    store_->set_client_order_id("no-such-order", "theirs");
+    store_->apply(makeResponse("ord-1", "alice", "BTC-USD", ExecType::NEW, OrderStatus::NEW));
+
+    EXPECT_EQ(store_->find("ord-1")->client_order_id.view(), "mine");
+    EXPECT_EQ(store_->size(), 1u);
+}
+
 // Some writers leave the fixed 256-byte wire field unterminated. An unbounded C-string copy could
 // include bytes beyond the slot in the stored order and JSON listing, where invalid UTF-8 made
 // dump() throw in a uWebSockets callback. Keep the read inside the field.

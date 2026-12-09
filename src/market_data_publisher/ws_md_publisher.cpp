@@ -20,6 +20,7 @@ void WebsocketMarketDataPublisher::start() {
     // Start WebSocket server thread (handles everything in event loop)
     ws_thread_ = std::thread([this]() {
         auto app = uWS::App();
+        app_ = &app;
         setup_routes(app);
         app.listen(port_, [this](auto *listen_socket) {
             listen_socket_ = listen_socket;
@@ -59,6 +60,7 @@ void WebsocketMarketDataPublisher::start() {
             }
         })
         .run();
+        app_ = nullptr;
     });
 }
 
@@ -72,11 +74,14 @@ void WebsocketMarketDataPublisher::stop() {
     }
 
     if (listen_socket_ && loop_) {
-        // Closing the listen socket must happen on the loop's own thread;
-        // doing it cross-thread races with the loop's poll handles.
+        // Closing sockets must happen on the loop's own thread; doing it
+        // cross-thread races with the loop's poll handles. Any open socket
+        // keeps the loop, so the app's close drops the listener and every
+        // socket left, upgraded or not, rather than waiting for its peer.
         loop_->defer([this]() {
+            close_clients();
             if (listen_socket_) {
-                us_listen_socket_close(0, listen_socket_);
+                app_->close();
                 listen_socket_ = nullptr;
             }
         });

@@ -15,7 +15,7 @@ What your orders match against depends on how you configure the market-data feed
 
 See [Operating modes](architecture.md#operating-modes).
 
-CME and ICE are built out of tree. The two venues in this repository differ in how order results get
+CME and ICE are built out of tree. The venues in this repository differ in how order results get
 back to you:
 
 - **[Coinbase](integration-coinbase.md)** — you submit orders over **REST**, but acks, fills and
@@ -25,6 +25,9 @@ back to you:
 - **[Hyperliquid](integration-hyperliquid.md)** — you submit orders over **REST** and the result
   comes back in that same HTTP response. There is no push channel for fills at all. Market data is a
   separate WebSocket.
+- **[Alpaca](integration-alpaca.md)** — you submit orders over **REST**, and fills arrive on the
+  `/stream` WebSocket on the same port. Market data is a separate WebSocket. There is no live feed
+  yet, so it only runs self-contained.
 
 ## Understanding the system
 

@@ -68,6 +68,11 @@ TEST_F(TypesTest, VenueConversion_FromString_Stock) {
     EXPECT_EQ(to_venue("stock"), Venue::STOCK);
 }
 
+TEST_F(TypesTest, VenueConversion_FromString_Alpaca) {
+    EXPECT_EQ(to_venue("ALPACA"), Venue::ALPACA);
+    EXPECT_EQ(to_venue("Alpaca"), Venue::ALPACA);
+}
+
 TEST_F(TypesTest, VenueConversion_FromString_Unknown) {
     EXPECT_EQ(to_venue("UNKNOWN"), Venue::UNKNOWN_VENUE);
     EXPECT_EQ(to_venue("invalid"), Venue::UNKNOWN_VENUE);
@@ -107,7 +112,8 @@ TEST_F(TypesTest, VenueEnumeratorsAreStable) {
     EXPECT_EQ(static_cast<uint8_t>(Venue::COINBASE), 3);
     EXPECT_EQ(static_cast<uint8_t>(Venue::HYPERLIQUID), 4);
     EXPECT_EQ(static_cast<uint8_t>(Venue::STOCK), 5);
-    EXPECT_EQ(static_cast<uint8_t>(Venue::__COUNT__), 6);
+    EXPECT_EQ(static_cast<uint8_t>(Venue::ALPACA), 6);
+    EXPECT_EQ(static_cast<uint8_t>(Venue::__COUNT__), 7);
 }
 
 TEST_F(TypesTest, VenueConversion_ToString_AllVenues) {
@@ -115,6 +121,7 @@ TEST_F(TypesTest, VenueConversion_ToString_AllVenues) {
     EXPECT_STREQ(to_string(Venue::CME), "CME");
     EXPECT_STREQ(to_string(Venue::ICE), "ICE");
     EXPECT_STREQ(to_string(Venue::STOCK), "STOCK");
+    EXPECT_STREQ(to_string(Venue::ALPACA), "ALPACA");
     EXPECT_STREQ(to_string(Venue::UNKNOWN_VENUE), "UNKNOWN");
 }
 

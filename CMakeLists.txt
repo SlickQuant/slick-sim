@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(ExchangeSimulator VERSION 0.10.3 LANGUAGES CXX)
+project(ExchangeSimulator VERSION 0.11.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -14,9 +14,10 @@ option(BUILD_EXCH_SIMULATOR_TESTING "Build tests" ON)
 option(SLICK_SIM_BUILD_INTEGRATION_TESTS "Build the end-to-end integration suites" ON)
 
 # Each venue builds as a separate target under src/venues/<name>/.
-# Disabling one removes its sources, tests and vendor SDK. Both default to ON.
+# Disabling one removes its sources, tests and vendor SDK. All default to ON.
 option(SLICK_SIM_ENABLE_COINBASE    "Build the Coinbase venue adapter"    ON)
 option(SLICK_SIM_ENABLE_HYPERLIQUID "Build the Hyperliquid venue adapter" ON)
+option(SLICK_SIM_ENABLE_ALPACA      "Build the Alpaca venue adapter"      ON)
 
 # The transport base for venues on a binary session protocol (TcpOrderGateway, over
 # slick-socket). Needs nothing but slick-socket.

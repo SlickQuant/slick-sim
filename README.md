@@ -16,14 +16,14 @@ ICE when configured.
 A live feed lets your orders compete against real quoted liquidity. Without one, the books contain
 only client orders. CME and ICE can also replay recorded multicast captures ([PCAP replay](https://slickquant.github.io/slick-sim/pcap-replay/)). See [Operating modes](https://slickquant.github.io/slick-sim/architecture/#operating-modes).
 
-Built in C++23. The executable is `slick-sim` (CMake project name `ExchangeSimulator`, currently `v0.10.3`).
+Built in C++23. The executable is `slick-sim` (CMake project name `ExchangeSimulator`, currently `v0.11.0`).
 
 ## Documentation
 
 Full documentation is published at **<https://slickquant.github.io/slick-sim/>**:
 
 - **Internals**: [architecture and threading model](https://slickquant.github.io/slick-sim/architecture/), [order lifecycle](https://slickquant.github.io/slick-sim/order-lifecycle/), [matching engine](https://slickquant.github.io/slick-sim/matching-engine/), [order book](https://slickquant.github.io/slick-sim/order-book/), [market data](https://slickquant.github.io/slick-sim/market-data/), [PCAP replay](https://slickquant.github.io/slick-sim/pcap-replay/), [adding an exchange](https://slickquant.github.io/slick-sim/extending/)
-- **Integration**: [configuration reference](https://slickquant.github.io/slick-sim/configuration/), [CLI](https://slickquant.github.io/slick-sim/cli/), [Coinbase](https://slickquant.github.io/slick-sim/integration-coinbase/), [Hyperliquid](https://slickquant.github.io/slick-sim/integration-hyperliquid/), [integration tests](https://slickquant.github.io/slick-sim/integration-testing/)
+- **Integration**: [configuration reference](https://slickquant.github.io/slick-sim/configuration/), [CLI](https://slickquant.github.io/slick-sim/cli/), [Coinbase](https://slickquant.github.io/slick-sim/integration-coinbase/), [Hyperliquid](https://slickquant.github.io/slick-sim/integration-hyperliquid/), [Alpaca](https://slickquant.github.io/slick-sim/integration-alpaca/), [integration tests](https://slickquant.github.io/slick-sim/integration-testing/)
 - **[Known gaps](https://slickquant.github.io/slick-sim/known-gaps/)**: unimplemented and half-wired code paths. Read it before you debug anything surprising
 - **[API reference](https://slickquant.github.io/slick-sim/api/)**: Doxygen
 
@@ -31,17 +31,20 @@ The sources live in [`docs/`](docs/) and render on GitHub too.
 
 ## Status
 
-Early-stage, under active development. Two exchanges are implemented in this repository:
+Early-stage, under active development. Three exchanges are implemented in this repository:
 
 | Exchange | Status | Submit orders | Receive fills | Market data |
 |---|---|---|---|---|
 | Coinbase | Implemented | REST | WebSocket (`user` channel) | WebSocket |
 | Hyperliquid | Implemented | REST | in the same HTTP response — no push channel | WebSocket |
+| Alpaca | Self-contained² | REST | WebSocket (`/stream` trade updates) | WebSocket (stocks, crypto) |
 | CME, ICE | Out of tree¹ | iLink 3 / BOE over TCP | execution reports on the same session | MDP 3.0 / iMpact multicast |
 | Eurex | Not implemented | — | — | — |
 
 ¹ Built from the separate `slick-sim-cme` and `slick-sim-ice` repositories with
 `-DSLICK_SIM_EXTERNAL_VENUES`. They are the only venues that can match pro-rata.
+
+² Clients trade stocks and crypto against each other. There is no live feed yet.
 
 ## Architecture
 
@@ -101,10 +104,10 @@ Library targets:
   - [foonathan_memory](https://github.com/foonathan/memory)
   - Boost (`uuid` and `multiprecision` components)
   - GoogleTest (only needed if building tests, which is on by default)
-  - [slick-net](https://github.com/SlickQuant/slick-net) — only for venue adapters that speak HTTP/WebSocket (Coinbase, Hyperliquid); not needed if both are switched off
+  - [slick-net](https://github.com/SlickQuant/slick-net) — only for venue adapters that speak HTTP/WebSocket (all three in-tree venues); not needed if they are all switched off
   - zstd and zlib — only for pcap replay, which is left out without them
 
-Everything else — `slick-queue`, `slick-logger`, `slick-socket`, `slick-object-pool`, `slick-orderbook`, `coinbase-advanced-cpp`, `hyperliquid-cpp` — is fetched automatically via CMake `FetchContent` if not already installed locally. `slick-socket` (1.4.0 or later) is looked up only with the TCP gateway enabled, and the two venue SDKs only with their adapter enabled.
+Everything else — `slick-queue`, `slick-logger`, `slick-socket`, `slick-object-pool`, `slick-orderbook`, `coinbase-advanced-cpp`, `hyperliquid-cpp`, `alpaca-cpp` — is fetched automatically via CMake `FetchContent` if not already installed locally. `slick-socket` (1.4.0 or later) is looked up only with the TCP gateway enabled, and the venue SDKs only with their adapter enabled. The Alpaca venue answers with `alpaca-cpp`'s own models and reads request bodies with them, so it needs 0.3.1 or later.
 
 ## Building
 
@@ -135,15 +138,16 @@ cmake -S . -B build -DENABLE_NATIVE_ARCH=ON               # -march=native in Rel
 Each venue adapter lives in `src/venues/<venue>/` and has its own build target. Disabling an
 adapter excludes its source files, tests and SDK. A Hyperliquid-only build needs no Coinbase SDK.
 
-An adapter also declares its own networking stack: Coinbase and Hyperliquid speak HTTP/WebSocket and
-name `slick-net`, plus the uWebSockets-based gateway and publisher bases. A venue on a binary session
+An adapter also declares its own networking stack: all three venues speak HTTP/WebSocket and name
+`slick-net`, plus the uWebSockets-based gateway and publisher bases. A venue on a binary session
 protocol would name `slick-socket` instead — no venue inherits another's dependencies. With every
-venue and the TCP gateway off, `slick-net`, `slick-socket`, `jwt-cpp`, `uWebSockets` and `QuickFIX` are
-all unnecessary: nothing in the core links a wire protocol.
+venue and the TCP gateway off, `slick-net`, `slick-socket`, `jwt-cpp`, `uWebSockets` and `QuickFIX`
+are all unnecessary: nothing in the core links a wire protocol.
 
 ```bash
-cmake -S . -B build -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF    # Coinbase only
-cmake -S . -B build -DSLICK_SIM_ENABLE_COINBASE=OFF       # Hyperliquid only
+cmake -S . -B build -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF -DSLICK_SIM_ENABLE_ALPACA=OFF  # Coinbase only
+cmake -S . -B build -DSLICK_SIM_ENABLE_COINBASE=OFF -DSLICK_SIM_ENABLE_ALPACA=OFF      # Hyperliquid only
+cmake -S . -B build -DSLICK_SIM_ENABLE_COINBASE=OFF -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF # Alpaca only
 cmake -S . -B build -DSLICK_SIM_ENABLE_TCP_GATEWAY=OFF    # no TCP gateway, no CLI port, no slick-socket
 cmake -S . -B build -DSLICK_SIM_ENABLE_FIX_JSON_PARSERS=ON  # also build the unused FIX/JSON parsers (needs QuickFIX)
 ```
@@ -214,7 +218,7 @@ directory: `-DSLICK_SIM_EXTERNAL_VENUES=/path/to/venue`. For several directories
 ```
 
 - `log_level` — one of the `slick::logger` levels (`trace`, `debug`, `info`, `warn`, `error`, `fatal`); defaults to `info` if omitted.
-- `exchanges` — required. Each key is a venue name (`coinbase`, `hyperliquid`); a venue is skipped unless `enabled` is `true` (defaults to `true` if omitted).
+- `exchanges` — required. Each key is a venue name (`coinbase`, `hyperliquid`, `alpaca`); a venue is skipped unless `enabled` is `true` (defaults to `true` if omitted).
   - `md_feeds` — market data feeds to subscribe to on the real exchange. Hyperliquid also takes `coins`, the list subscribed at startup. **Optional**: omit it (or use an unrecognised `type`) to run the venue self-contained, with books driven only by client orders.
   - `order_gateway` — the venue-native order-entry endpoint(s) `slick-sim` serves. Coinbase exposes separate REST and WS ports; Hyperliquid exposes a single REST port plus the upstream `base_url` used for proxying `/info` and a placeholder `default_wallet`.
   - `md_publisher` — the port `slick-sim` serves its own venue-formatted market data WebSocket on. Hyperliquid also takes `upstream_base_url` (note: not `base_url`) for its `/info` proxy.
@@ -347,12 +351,12 @@ slick-sim/
 │   ├── md_feed/                 # the MDFeed interface, MulticastPacketFeed
 │   ├── order_book/              # OrderBook wrapper around the slick-orderbook L3 book (header-only)
 │   ├── order_gateway/           # order entry bases: REST/WS, the TCP transport, retransmit ring, ClOrdID index
-│   ├── venues/                  # one directory per venue: coinbase/, hyperliquid/
+│   ├── venues/                  # one directory per venue: coinbase/, hyperliquid/, alpaca/
 │   ├── sim/
 │   │   └── main.cpp             # slick-sim entry point
 │   └── utils/                   # order id / timestamp / price / decimal / fixed-width string helpers (header-only)
 ├── tests/
-│   ├── integration/             # end-to-end suites that spawn slick-sim (coinbase_integration)
+│   ├── integration/             # end-to-end suites that spawn slick-sim (coinbase_integration, alpaca_integration)
 │   └── unit/                    # GoogleTest suite (slick_sim_tests)
 ├── tools/
 │   └── slick_sim_cli.py         # CLI client

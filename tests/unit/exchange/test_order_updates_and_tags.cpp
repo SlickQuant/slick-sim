@@ -254,6 +254,88 @@ TEST(RequestTagTest, EveryResponseEchoesTheRequestThatCausedIt) {
     }
 }
 
+// The pending reports came from recycled queue slots without a creation time. OrderStore records
+// it from an order's first report, so every gateway listed its orders as created at whatever the
+// slot last held: 1970 in a fresh queue.
+TEST(RequestTagTest, EveryReportCarriesTheOrdersCreationTime) {
+    OrderUpdateExchange exchange(testConfig(), false);
+    const auto sym = uniqueSymbol("CREATED");
+    exchange.addSymbol(sym);
+    OrderResponseCollector responses(exchange.response_queue());
+
+    exchange.submit(newOrder(sym, "alice", "C1", Side::BUY, kPrice100, kQty5, 1));
+    exchange.amend(amendOrder(sym, "alice", "C1", kPrice99, kQty5, 2));
+    exchange.cancel(cancelOrder(sym, "alice", "C1", 3));
+    const auto all = responses.collect();
+    ASSERT_EQ(all.size(), 6u);   // PENDING_NEW, NEW, PENDING_REPLACE, REPLACED, PENDING_CANCEL, CANCELED
+    const uint64_t created = all.front().creation_time;
+    EXPECT_NE(created, 0u);
+    for (const auto &response : all) {
+        const uint64_t creation_time = response.creation_time;
+        EXPECT_EQ(creation_time, created) << to_string(response.order_status);
+    }
+}
+
+namespace {
+
+void expectTerms(const std::vector<OrderResponse> &reports, Side side) {
+    for (const auto &response : reports) {
+        EXPECT_EQ(response.time_in_force, TimeInForce::GOOD_TILL_CANCEL) << to_string(response.order_status);
+        EXPECT_EQ(response.side, side) << to_string(response.order_status);
+        EXPECT_EQ(response.order_type, OrderType::LIMIT) << to_string(response.order_status);
+        if (response.response_type != MessageType::REJECT) {
+            EXPECT_EQ(response.reject_reason, OrdRejectReason::NONE) << to_string(response.order_status);
+        }
+    }
+}
+
+}   // namespace
+
+// The pending reports skipped time_in_force, so a recycled or fresh slot decided it. A GTC order
+// that self-match prevention then rejected was stored as DAY, from its PENDING_NEW.
+TEST(RequestTagTest, EveryReportCarriesTheOrdersTerms) {
+    OrderUpdateExchange exchange(testConfig(), false);
+    const auto sym = uniqueSymbol("TERMS");
+    exchange.addSymbol(sym);
+    OrderResponseCollector responses(exchange.response_queue());
+
+    exchange.submit(newOrder(sym, "alice", "T1", Side::SELL, kPrice100, kQty5, 1));
+    exchange.amend(amendOrder(sym, "alice", "T1", kPrice101, kQty5, 2));
+    exchange.cancel(cancelOrder(sym, "alice", "T1", 3));
+    const auto all = responses.collect();
+    ASSERT_EQ(all.size(), 6u);
+    expectTerms(all, Side::SELL);
+}
+
+// A self-match reject's slot comes round again with its reason and terms still in it. Reports built
+// from an order must overwrite both.
+TEST(RequestTagTest, ARecycledRejectSlotLeavesNothingBehind) {
+    auto config = testConfig("cancel_newest");
+    config["response_queue_size"] = 8;
+    OrderUpdateExchange exchange(config, false);
+    const auto sym = uniqueSymbol("RECYCLED");
+    exchange.addSymbol(sym);
+    OrderResponseCollector responses(exchange.response_queue());
+
+    exchange.submit(newOrder(sym, "alice", "R1", Side::SELL, kPrice100, kQty5, 1));
+    exchange.submit(newOrder(sym, "alice", "R2", Side::BUY, kPrice100, kQty5, 2));
+    const auto rejected = responsesFor(responses.collect(), "R2");
+    ASSERT_EQ(rejected.size(), 2u);   // PENDING_NEW, then the self-match reject
+    EXPECT_EQ(rejected.back().response_type, MessageType::REJECT);
+    EXPECT_EQ(rejected.back().reject_reason, OrdRejectReason::SMP);
+    expectTerms(rejected, Side::BUY);
+
+    // Two more rounds of four reports lap the 8-slot queue onto the reject's slot.
+    exchange.amend(amendOrder(sym, "alice", "R1", kPrice101, kQty5, 3));
+    exchange.cancel(cancelOrder(sym, "alice", "R1", 4));
+    expectTerms(responses.collect(), Side::SELL);
+    exchange.submit(newOrder(sym, "alice", "R3", Side::SELL, kPrice100, kQty5, 5));
+    exchange.cancel(cancelOrder(sym, "alice", "R3", 6));
+    const auto lapped = responses.collect();
+    ASSERT_EQ(lapped.size(), 4u);
+    expectTerms(lapped, Side::SELL);
+}
+
 // A reject never created an order, so it has no number - but it still answers a
 // request, and the gateway needs the tag to find out which.
 TEST(RequestTagTest, RejectEchoesTagWithNoOrderNumber) {

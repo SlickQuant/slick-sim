@@ -6,6 +6,7 @@
 
 #include <common/control_messages.hpp>
 #include <common/types.hpp>
+#include <utils/timestamp.hpp>
 #include <nlohmann/json.hpp>
 #include "pcap_control_server.hpp"
 
@@ -44,9 +45,7 @@ struct PcapFeedConfig {
     static PcapFeedConfig from_json(const nlohmann::json &config, const std::string &feed);
 };
 
-/// Parses a UTC "YYYY-MM-DDTHH:MM:SS[.fraction][Z]" into nanoseconds since the epoch.
-/// Throws std::runtime_error when `text` is anything else.
-[[nodiscard]] uint64_t parse_utc_time_ns(const std::string &text);
+using utils::parse_utc_time_ns;   // utils/timestamp.hpp
 
 /// The multicast groups of a pcap feed's config: for each `{key, line}` that the
 /// config names, `{ "address", "port" }` and optionally `"path"` (one capture file,

@@ -109,19 +109,30 @@ if(TARGET slick_sim_venue_hyperliquid)
     )
 endif()
 
+if(TARGET slick_sim_venue_alpaca)
+    list(APPEND SLICK_SIM_TEST_SOURCES
+        unit/venues/alpaca/test_alpaca_config.cpp
+        unit/venues/alpaca/test_alpaca_orders.cpp
+        unit/venues/alpaca/test_alpaca_accounts.cpp
+        unit/venues/alpaca/test_alpaca_calendar.cpp
+        unit/venues/alpaca/test_alpaca_market_data.cpp
+        unit/venues/alpaca/test_alpaca_exchange.cpp
+    )
+endif()
+
 # Suites a venue declared through slick_sim_add_venue(... TESTS ...), chiefly
 # out-of-tree venues. They include the shared fixtures as "unit/test_helpers.hpp".
 get_property(_slick_sim_venue_tests GLOBAL PROPERTY SLICK_SIM_VENUE_TESTS)
 list(APPEND SLICK_SIM_TEST_SOURCES ${_slick_sim_venue_tests})
 
-# End-to-end suites spawn slick-sim and drive its ports from a separate executable. The Coinbase
-# suite needs the Coinbase venue and the CLI: the harness waits for the CLI port, stops the
-# simulator with `sim shutdown`, and tests the CLI itself. A build with the TCP gateway off has no CLI.
-if(TARGET slick_sim_venue_coinbase AND SLICK_SIM_BUILD_INTEGRATION_TESTS)
+# End-to-end suites spawn slick-sim and drive its ports from a separate executable, one per venue
+# (Coinbase, Alpaca). They need the CLI: the harness waits for the CLI port and stops the simulator
+# with `sim shutdown`. A build with the TCP gateway off has no CLI.
+if((TARGET slick_sim_venue_coinbase OR TARGET slick_sim_venue_alpaca) AND SLICK_SIM_BUILD_INTEGRATION_TESTS)
     if(TARGET slick_sim_cli)
         add_subdirectory(integration)
     else()
-        message(STATUS "coinbase_integration skipped: it needs the CLI (SLICK_SIM_ENABLE_TCP_GATEWAY)")
+        message(STATUS "integration suites skipped: they need the CLI (SLICK_SIM_ENABLE_TCP_GATEWAY)")
     endif()
 endif()
 

@@ -696,17 +696,7 @@ TEST(PcapFeedCliTest, ALongMessageReachesTheCliPastTheSizeOfFeedStatus) {
     }
 }
 
-TEST(PcapFeedConfigTest, ParsesTimesAndRejectsBadConfig) {
-    EXPECT_EQ(parse_utc_time_ns("2026-11-06T14:00:00Z"), 1793973600ull * SEC);
-    EXPECT_EQ(parse_utc_time_ns("2026-11-06T14:00:00.5"), 1793973600ull * SEC + 500'000'000ull);
-    EXPECT_THROW((void)parse_utc_time_ns("2026-11-06 14:00"), std::runtime_error);
-    EXPECT_THROW((void)parse_utc_time_ns("2026-13-06T14:00:00Z"), std::runtime_error);
-    EXPECT_THROW((void)parse_utc_time_ns("2026-02-31T14:00:00Z"), std::runtime_error);   // impossible date
-    EXPECT_THROW((void)parse_utc_time_ns("2026-11-06T10:-5:00Z"), std::runtime_error);
-    EXPECT_THROW((void)parse_utc_time_ns("1969-12-31T23:00:00Z"), std::runtime_error);
-    EXPECT_THROW((void)parse_utc_time_ns("67562-11-06T14:00:00Z"), std::runtime_error);   // 2026 + 65536
-    EXPECT_THROW((void)parse_utc_time_ns("2600-01-01T00:00:00Z"), std::runtime_error);    // past the ns count
-
+TEST(PcapFeedConfigTest, RejectsBadConfig) {
     nlohmann::json ok = {{"begin", "2026-11-06T14:00:00Z"}, {"end", "2026-11-06T15:00:00Z"},
                          {"control_channel", {{"port", 7000}}}};
     const auto c = PcapFeedConfig::from_json(ok, "f");

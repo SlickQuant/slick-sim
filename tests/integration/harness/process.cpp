@@ -101,6 +101,7 @@ bool ChildProcess::start(const std::string& executable,
                          const std::string& stdout_path,
                          const std::string& stderr_path,
                          std::string& error) {
+    reset();
     SECURITY_ATTRIBUTES inheritable{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
     HANDLE stdin_read = nullptr;
     HANDLE stdin_write = nullptr;
@@ -227,6 +228,7 @@ bool ChildProcess::start(const std::string& executable,
                          const std::string& stdout_path,
                          const std::string& stderr_path,
                          std::string& error) {
+    reset();
     int pipe_fds[2];
     if (pipe(pipe_fds) != 0) {
         error = "pipe failed";
@@ -341,6 +343,16 @@ void ChildProcess::terminate() {
 }
 
 #endif
+
+void ChildProcess::reset() {
+    // A stale `exited_` made running() report a restarted child as gone, so SimHarness::stop()
+    // skipped the shutdown and leaked the simulator.
+    terminate();
+    exited_ = false;
+    exit_code_ = -1;
+    pid_ = 0;
+}
+
 #if defined(_WIN32)
 using socket_handle = SOCKET;
 constexpr socket_handle kInvalidSocket = INVALID_SOCKET;

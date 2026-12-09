@@ -32,10 +32,14 @@ protected:
 
     virtual void setup_routes(uWS::App &app) = 0;
     virtual void check_heartbeats() = 0;
+    /// Closes every client socket, on the loop thread from stop(), telling each why. stop() then
+    /// closes the app, which drops any socket still open. See utils::end_sockets().
+    virtual void close_clients() = 0;
     virtual void publish_market_data_update(MarketDataUpdate *update) = 0;
 
 protected:
     std::thread ws_thread_;
+    uWS::App* app_ = nullptr;   ///< ws_thread_'s app, while its loop runs; loop thread only
     us_listen_socket_t* listen_socket_ = nullptr;
     uWS::Loop* loop_ = nullptr;
     us_timer_t* heartbeat_timer_ = nullptr;

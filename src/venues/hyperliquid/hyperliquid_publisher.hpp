@@ -6,6 +6,7 @@
 #include <uwebsockets/App.h>
 #include <nlohmann/json.hpp>
 #include <common/market_data.hpp>
+#include <utils/ws_sockets.hpp>
 #include <unordered_set>
 #include <unordered_map>
 #include <vector>
@@ -53,6 +54,7 @@ private:
     void publish_book_snapshot(MarketDataUpdate* update);
     void publish_trade_summary(MarketDataUpdate* update);
     void check_heartbeats() override;
+    void close_clients() override { utils::end_sockets(clients_); }
     void handle_close(wsT* ws, int code, std::string_view message);
     void send_error(wsT* ws, const std::string& error_msg);
     void unsubscribe_md(wsT* ws);

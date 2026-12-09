@@ -1,3 +1,42 @@
+# v0.11.0 - 12-08-2026
+
+## Added
+
+- **Alpaca venue** (`alpaca`, `SLICK_SIM_ENABLE_ALPACA`), self-contained: clients trade stocks and
+  crypto against each other, with no live feed yet. It serves the trading REST API and the `/stream`
+  account stream on one port, and the stock and crypto market-data streams on another, so the
+  alpaca-cpp SDK runs against it unmodified. Covers orders, positions, account, assets, clock and
+  calendar. Stop orders, `notional` and order classes are refused with 422, and a replace amends the
+  order in place. Replies are alpaca-cpp's own models, and request bodies are read into them, so the
+  venue needs alpaca-cpp 0.3.1 or later. `config/alpaca_self_contained.json` is the sample and
+  `docs/integration-alpaca.md` the guide.
+- `alpaca_integration`, an end-to-end suite that drives the simulator with the alpaca-cpp SDK. The
+  integration harness is now a library shared by both suites, and `SimHarness::start()` takes the
+  config's port slots.
+
+## Changed
+
+- `parse_utc_time_ns()` moved from the pcap feed to `utils/timestamp.hpp`, so builds without pcap
+  have it.
+
+## Fixed
+
+- Every report carries its order's creation time. The pending reports came from recycled queue
+  slots, so a gateway's order store recorded whatever the slot last held, which is 1970 in a fresh
+  queue.
+- `OrderStore` skips cancel and replace rejects. It used to fold them into the order, marking a
+  working order `REJECTED` or listing an unknown order id as a new order.
+- A new order that self-match prevention refuses closes as `REJECTED` in the gateways' order stores.
+  The engine acks it before matching, and the reject names no order id, so it stayed open for good.
+- Every report built from an order carries its time in force, side, type and post-only flag, and no
+  reject reason. The pending reports left time in force to a recycled queue slot, so a GTC order
+  rejected after its ack was stored as DAY. A new-order reject carries the request's terms.
+- WebSocket publishers and REST/WebSocket gateways close every socket on stop, and each WebSocket
+  client gets a 1001 frame first. A connected client kept the server's loop alive, and the process
+  with it, after shutdown. A stalled one held it up to 16 s, and an idle HTTP connection 10 s.
+- A restarted test `ChildProcess` no longer reads as already exited. `SimHarness::stop()` skipped its
+  shutdown and the simulator outlived the suite.
+
 # v0.10.3 - 12-04-2026
 
 ## Added

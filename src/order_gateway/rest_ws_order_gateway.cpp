@@ -6,6 +6,7 @@ namespace slick::sim::order_gateway {
 void RestWsOrderGateway::start() {
     thread_ = std::thread([this]() {
         auto app = uWS::App();
+        app_ = &app;
         setup_routes(app);
         app.listen(port_, [this](auto* listen_socket) {
             listen_socket_ = listen_socket;
@@ -17,6 +18,7 @@ void RestWsOrderGateway::start() {
                 LOG_ERROR("{} {} OrderGateway failed to listen on port {}", to_string(venue_), type(), port_);
             }
         }).run();
+        app_ = nullptr;
     });
 }
 

@@ -475,10 +475,19 @@ void Exchange::rejectNewOrderRequest(const Request &request, OrdRejectReason rea
     response.response_type = MessageType::REJECT;
     response.order_status = OrderStatus::REJECTED;
     response.exec_type = ExecType::REJECTED;
+    // The request's terms, and no fills: a recycled slot keeps whatever the last report held.
+    response.order_type = request.add_order.type;
+    response.time_in_force = request.add_order.time_in_force;
+    response.side = request.add_order.side;
+    response.post_only = false;
     response.price = request.add_order.price;
+    response.last_fill_price = NULL_PRICE;
+    response.avg_fill_price = NULL_PRICE;
     response.qty = request.add_order.qty;
+    response.last_qty = 0;
     response.cum_qty = 0;
     response.leaves_qty = 0;
+    response.creation_time = 0;
     response.reject_reason = reason;
     response.timestamp = utils::get_current_time_ns();
     response_queue_.publish(index);
@@ -901,7 +910,6 @@ void Exchange::sendOrderNewPending(const Order *order, time_t request_time)
     response.response_type = MessageType::EXECUTION_REPORT;
     response.exec_type = ExecType::NEW;
     response.order_status = OrderStatus::PENDING_NEW;
-    response.order_type = order->type;
     response.price = order->price;
     response.avg_fill_price = order->avg_fill_price;
     response.qty = order->quantity;
@@ -910,8 +918,6 @@ void Exchange::sendOrderNewPending(const Order *order, time_t request_time)
     assert(response.leaves_qty == response.qty);
     response.timestamp = order->created_time;
     response.request_time = request_time;
-    response.side = order->side;
-    response.post_only = order->post_only;
     response_queue_.publish(index);
 }
 
@@ -923,7 +929,6 @@ void Exchange::sendOrderReplacePending(const Order *order, time_t request_time)
     response.response_type = MessageType::EXECUTION_REPORT;
     response.exec_type = ExecType::PENDING_REPLACE;
     response.order_status = OrderStatus::PENDING_REPLACE;
-    response.order_type = order->type;
     response.request_time = request_time;
     response.price = order->price;
     response.avg_fill_price = order->avg_fill_price;
@@ -931,8 +936,6 @@ void Exchange::sendOrderReplacePending(const Order *order, time_t request_time)
     response.cum_qty = 0;
     response.leaves_qty = order->leaves_quantity;
     response.timestamp = order->created_time;
-    response.side = order->side;
-    response.post_only = order->post_only;
     response_queue_.publish(index);
 }
 
@@ -944,7 +947,6 @@ void Exchange::sendOrderCancelPending(const Order *order, time_t request_time)
     response.response_type = MessageType::EXECUTION_REPORT;
     response.exec_type = ExecType::PENDING_CANCEL;
     response.order_status = OrderStatus::PENDING_CANCEL;
-    response.order_type = order->type;
     response.request_time = request_time;
     response.price = order->price;
     response.avg_fill_price = order->avg_fill_price;
@@ -956,7 +958,5 @@ void Exchange::sendOrderCancelPending(const Order *order, time_t request_time)
     // After a partial fill, leaves_qty is less than the original quantity. The old qty == leaves
     // assert aborted the exchange thread and process when the client cancelled the remainder.
     response.timestamp = order->created_time;
-    response.side = order->side;
-    response.post_only = order->post_only;
     response_queue_.publish(index);
 }
