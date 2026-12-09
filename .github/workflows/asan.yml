@@ -58,9 +58,13 @@ jobs:
       shell: bash
       run: "${{ runner.temp }}/vcpkg/bootstrap-vcpkg.sh -disableMetrics"
 
+    # A warm-started cache can hold ports older than this vcpkg clone, and classic-mode
+    # install keeps them, so upgrade first. An old slick-net made alpaca-cpp fetch its
+    # own, whose targets clashed with the installed one's.
     - name: Install dependencies via vcpkg
       shell: bash
       run: |
+        "${{ runner.temp }}/vcpkg/vcpkg" upgrade --no-dry-run
         "${{ runner.temp }}/vcpkg/vcpkg" install \
           quickfix \
           nlohmann-json \
@@ -74,7 +78,6 @@ jobs:
           slick-object-pool \
           coinbase-advanced-cpp \
           slickquant-hyperliquid-cpp \
-          slickquant-alpaca-cpp \
           zstd \
           "uwebsockets[core,ssl,zlib]"
 

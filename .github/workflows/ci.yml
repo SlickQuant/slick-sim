@@ -112,6 +112,8 @@ jobs:
 
     # vcpkg's quickfix port excludes arm64-osx, which covers every macos-latest runner.
     # Only the FIX/JSON parsers need it, so macOS builds without them (see Configure CMake).
+    # slickquant-alpaca-cpp stays out until vcpkg ships 0.3.1: the Alpaca venue fetches
+    # it, and an older install's headers would shadow the fetched ones.
     - name: Install dependencies via vcpkg
       shell: bash
       run: |
@@ -129,7 +131,6 @@ jobs:
           slick-object-pool \
           coinbase-advanced-cpp \
           slickquant-hyperliquid-cpp \
-          slickquant-alpaca-cpp \
           zstd \
           "uwebsockets[core,ssl,zlib]"
 
@@ -289,15 +290,16 @@ jobs:
               -DSLICK_SIM_ENABLE_TCP_GATEWAY=OFF
             venue_packages: '"uwebsockets[core,ssl,zlib]" slick-net slickquant-hyperliquid-cpp'
             expect_venues: 'hyperliquid'
-          # The Alpaca server writes its replies with alpaca-cpp, which brings slick-net. Its
-          # end-to-end suite needs the CLI, which is off here.
+          # The Alpaca server writes its replies with alpaca-cpp, fetched until vcpkg ships
+          # 0.3.1 (see build-and-test), which needs slick-net. Its end-to-end suite needs the
+          # CLI, which is off here.
           - name: alpaca only
             slug: alpaca
             cmake_flags: >-
               -DSLICK_SIM_ENABLE_COINBASE=OFF
               -DSLICK_SIM_ENABLE_HYPERLIQUID=OFF
               -DSLICK_SIM_ENABLE_TCP_GATEWAY=OFF
-            venue_packages: '"uwebsockets[core,ssl,zlib]" slick-net slickquant-alpaca-cpp'
+            venue_packages: '"uwebsockets[core,ssl,zlib]" slick-net'
             expect_venues: 'alpaca'
 
     steps:

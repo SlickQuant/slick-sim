@@ -5,6 +5,13 @@ set(ALPACA_CPP_MIN_VERSION 0.3.1)
 
 find_package(alpaca-cpp ${ALPACA_CPP_MIN_VERSION} CONFIG QUIET GLOBAL)
 if(NOT alpaca-cpp_FOUND)
+    # An older install shares its include dir with the other packages, which comes first on the
+    # venue's compile line, so a fetched copy would still compile against the old headers.
+    if(alpaca-cpp_CONSIDERED_VERSIONS)
+        message(FATAL_ERROR "alpaca-cpp ${alpaca-cpp_CONSIDERED_VERSIONS} is installed, but the Alpaca venue "
+            "needs ${ALPACA_CPP_MIN_VERSION} or later: upgrade it (vcpkg upgrade --no-dry-run) or remove it, "
+            "or turn the venue off with -DSLICK_SIM_ENABLE_ALPACA=OFF")
+    endif()
     message(STATUS "Fetching alpaca-cpp...")
     set(BUILD_ALPACA_BROKER OFF CACHE BOOL "" FORCE)
     set(BUILD_ALPACA_OPTIONS_STREAMING OFF CACHE BOOL "" FORCE)
