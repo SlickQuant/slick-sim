@@ -1321,8 +1321,8 @@ register itself, which is what the <code>ExchangeRegistryTest</code> suite guard
 on an engine that has fewer order types than Alpaca:</p>
 <ul>
 <li>No live feed. Prices come only from clients trading with each other.</li>
-<li>No <code>stop</code>, <code>stop_limit</code> or <code>trailing_stop</code> orders, no <code>notional</code> orders, no bracket, OCO or OTO
-  classes, and no <code>opg</code> or <code>cls</code>. They get 422.</li>
+<li><code>stop</code>, <code>stop_limit</code>, <code>trailing_stop</code>, <code>notional</code>, <code>opg</code>, <code>cls</code> and every order class but <code>simple</code>
+  get 422.</li>
 <li><code>PATCH /v2/orders/{id}</code> amends the order in place. It keeps its id and sends a <code>replaced</code> event,
   where Alpaca would make a new order and set <code>replaced_by</code>.</li>
 <li><code>day</code> orders never expire, and <code>clock.is_open</code> never changes. Orders are accepted while it says
