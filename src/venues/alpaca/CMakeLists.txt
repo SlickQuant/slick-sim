@@ -1,14 +1,19 @@
 # alpaca-cpp's models write every reply and read every request body, so the venue speaks what the
-# SDK does. 0.3.1 is the first with the server-side JSON. GLOBAL for the same reason as in
-# venues/coinbase: slick-sim and slick_sim_tests link this venue from other directories.
-set(ALPACA_CPP_MIN_VERSION 0.3.1)
+# SDK does. 0.3.1 is the first with the server-side JSON. 0.3.2 stops a destroyed stream's callback
+# from firing, a crash the end-to-end suite hit. GLOBAL for the same reason as in venues/coinbase:
+# slick-sim and slick_sim_tests link this venue from other directories.
+set(ALPACA_CPP_MIN_VERSION 0.3.2)
 
 find_package(alpaca-cpp ${ALPACA_CPP_MIN_VERSION} CONFIG QUIET GLOBAL)
 if(NOT alpaca-cpp_FOUND)
     # An older install shares its include dir with the other packages, which comes first on the
     # venue's compile line, so a fetched copy would still compile against the old headers.
     if(alpaca-cpp_CONSIDERED_VERSIONS)
-        message(FATAL_ERROR "alpaca-cpp ${alpaca-cpp_CONSIDERED_VERSIONS} is installed, but the Alpaca venue "
+        # CMake lists one version per config file it read, so the same install can show up twice.
+        set(installed ${alpaca-cpp_CONSIDERED_VERSIONS})
+        list(REMOVE_DUPLICATES installed)
+        list(JOIN installed ", " installed)
+        message(FATAL_ERROR "alpaca-cpp ${installed} is installed, but the Alpaca venue "
             "needs ${ALPACA_CPP_MIN_VERSION} or later: upgrade it (vcpkg upgrade --no-dry-run) or remove it, "
             "or turn the venue off with -DSLICK_SIM_ENABLE_ALPACA=OFF")
     endif()

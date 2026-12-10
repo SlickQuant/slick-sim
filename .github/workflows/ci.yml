@@ -112,7 +112,7 @@ jobs:
 
     # vcpkg's quickfix port excludes arm64-osx, which covers every macos-latest runner.
     # Only the FIX/JSON parsers need it, so macOS builds without them (see Configure CMake).
-    # slickquant-alpaca-cpp stays out until vcpkg ships 0.3.1: the Alpaca venue fetches
+    # slickquant-alpaca-cpp stays out until vcpkg ships 0.3.2: the Alpaca venue fetches
     # it, and an older install's headers would shadow the fetched ones.
     - name: Install dependencies via vcpkg
       shell: bash
@@ -291,7 +291,7 @@ jobs:
             venue_packages: '"uwebsockets[core,ssl,zlib]" slick-net slickquant-hyperliquid-cpp'
             expect_venues: 'hyperliquid'
           # The Alpaca server writes its replies with alpaca-cpp, fetched until vcpkg ships
-          # 0.3.1 (see build-and-test), which needs slick-net. Its end-to-end suite needs the
+          # 0.3.2 (see build-and-test), which needs slick-net. Its end-to-end suite needs the
           # CLI, which is off here.
           - name: alpaca only
             slug: alpaca

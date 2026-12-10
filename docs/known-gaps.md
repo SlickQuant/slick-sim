@@ -44,8 +44,8 @@ The [Alpaca venue](integration-alpaca.md) covers what alpaca-cpp's trading and s
 on an engine that has fewer order types than Alpaca:
 
 - No live feed. Prices come only from clients trading with each other.
-- No `stop`, `stop_limit` or `trailing_stop` orders, no `notional` orders, no bracket, OCO or OTO
-  classes, and no `opg` or `cls`. They get 422.
+- `stop`, `stop_limit`, `trailing_stop`, `notional`, `opg`, `cls` and every order class but `simple`
+  get 422.
 - `PATCH /v2/orders/{id}` amends the order in place. It keeps its id and sends a `replaced` event,
   where Alpaca would make a new order and set `replaced_by`.
 - `day` orders never expire, and `clock.is_open` never changes. Orders are accepted while it says

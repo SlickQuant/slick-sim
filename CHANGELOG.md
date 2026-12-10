@@ -8,7 +8,7 @@
   alpaca-cpp SDK runs against it unmodified. Covers orders, positions, account, assets, clock and
   calendar. Stop orders, `notional` and order classes are refused with 422, and a replace amends the
   order in place. Replies are alpaca-cpp's own models, and request bodies are read into them, so the
-  venue needs alpaca-cpp 0.3.1 or later. `config/alpaca_self_contained.json` is the sample and
+  venue needs alpaca-cpp 0.3.2 or later. `config/alpaca_self_contained.json` is the sample and
   `docs/integration-alpaca.md` the guide.
 - `alpaca_integration`, an end-to-end suite that drives the simulator with the alpaca-cpp SDK. The
   integration harness is now a library shared by both suites, and `SimHarness::start()` takes the

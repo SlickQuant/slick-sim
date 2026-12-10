@@ -107,7 +107,7 @@ Library targets:
   - [slick-net](https://github.com/SlickQuant/slick-net) — only for venue adapters that speak HTTP/WebSocket (all three in-tree venues); not needed if they are all switched off
   - zstd and zlib — only for pcap replay, which is left out without them
 
-Everything else — `slick-queue`, `slick-logger`, `slick-socket`, `slick-object-pool`, `slick-orderbook`, `coinbase-advanced-cpp`, `hyperliquid-cpp`, `alpaca-cpp` — is fetched automatically via CMake `FetchContent` if not already installed locally. `slick-socket` (1.4.0 or later) is looked up only with the TCP gateway enabled, and the venue SDKs only with their adapter enabled. The Alpaca venue answers with `alpaca-cpp`'s own models and reads request bodies with them, so it needs 0.3.1 or later.
+Everything else — `slick-queue`, `slick-logger`, `slick-socket`, `slick-object-pool`, `slick-orderbook`, `coinbase-advanced-cpp`, `hyperliquid-cpp`, `alpaca-cpp` — is fetched automatically via CMake `FetchContent` if not already installed locally. `slick-socket` (1.4.0 or later) is looked up only with the TCP gateway enabled, and the venue SDKs only with their adapter enabled. The Alpaca venue answers with `alpaca-cpp`'s own models and reads request bodies with them, so it needs 0.3.2 or later.
 
 ## Building
 
