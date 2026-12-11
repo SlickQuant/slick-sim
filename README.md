@@ -356,7 +356,7 @@ slick-sim/
 │   │   └── main.cpp             # slick-sim entry point
 │   └── utils/                   # order id / timestamp / price / decimal / fixed-width string helpers (header-only)
 ├── tests/
-│   ├── integration/             # end-to-end suites that spawn slick-sim (coinbase_integration, alpaca_integration)
+│   ├── integration/             # end-to-end suites that spawn slick-sim: coinbase/ and alpaca/ share harness/
 │   └── unit/                    # GoogleTest suite (slick_sim_tests)
 ├── tools/
 │   └── slick_sim_cli.py         # CLI client

@@ -2,7 +2,7 @@
 // needed overrides. This isolates shutdown, heartbeats, initial socket sequence numbers and
 // self-match prevention from each other and from the shared simulator tests.
 
-#include "test_environment.hpp"
+#include "coinbase_environment.hpp"
 
 #include "harness/rest_probe.hpp"
 

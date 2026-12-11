@@ -1,4 +1,4 @@
-#include "test_environment.hpp"
+#include "coinbase_environment.hpp"
 
 #include "harness/args.hpp"
 

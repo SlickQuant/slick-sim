@@ -1,6 +1,6 @@
 #pragma once
 
-#include "process.hpp"
+#include "harness/process.hpp"
 
 #include <nlohmann/json.hpp>
 

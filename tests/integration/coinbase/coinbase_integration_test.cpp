@@ -1,13 +1,13 @@
 // End-to-end coverage for a Coinbase-only simulator without a live feed. Tests drive slick-sim
 // through its public ports. Three separate clients use the coinbase-advanced-cpp SDK
-// (tests/integration/coinbase_client.cpp), and raw HTTP probes cover requests the SDK cannot
+// (tests/integration/coinbase/coinbase_client.cpp), and raw HTTP probes cover requests the SDK cannot
 // express, such as missing Authorization headers.
 //
 // Each test uses its own product to avoid declaration or link-order dependencies: BTC-USD for FIFO
 // and market data, ETH-USD for partial fills and edits, SOL-USD for TIF and REST listing, and
 // LTC-USD for orders submitted before a subscription.
 
-#include "test_environment.hpp"
+#include "coinbase_environment.hpp"
 
 #include "harness/rest_probe.hpp"
 

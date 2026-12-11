@@ -43,7 +43,7 @@ if(TARGET slick_sim_venue_coinbase)
     # The clients are separate processes running the real coinbase-advanced-cpp SDK: the SDK caches
     # COINBASE_API_KEY / COINBASE_API_SECRET in function-static locals, and the simulator routes
     # execution reports by the JWT `sub`, so three trading users need three processes.
-    add_executable(slick_sim_coinbase_client coinbase_client.cpp)
+    add_executable(slick_sim_coinbase_client coinbase/coinbase_client.cpp)
     target_link_libraries(slick_sim_coinbase_client PRIVATE
         slick::coinbase-advanced-cpp
         slick::net
@@ -56,11 +56,11 @@ if(TARGET slick_sim_venue_coinbase)
     )
 
     add_executable(slick_sim_integration_tests
-        main.cpp
-        test_environment.cpp
-        coinbase_integration_test.cpp
-        coinbase_lifecycle_test.cpp
-        harness/client_driver.cpp
+        coinbase/main.cpp
+        coinbase/coinbase_environment.cpp
+        coinbase/coinbase_integration_test.cpp
+        coinbase/coinbase_lifecycle_test.cpp
+        coinbase/client_driver.cpp
     )
     target_link_libraries(slick_sim_integration_tests PRIVATE
         slick_sim_integration_harness
