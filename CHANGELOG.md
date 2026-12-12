@@ -1,4 +1,4 @@
-# v0.11.0 - 12-10-2026
+# v0.11.0 - 12-11-2026
 
 ## Added
 
@@ -18,6 +18,8 @@
 
 - `parse_utc_time_ns()` moved from the pcap feed to `utils/timestamp.hpp`, so builds without pcap
   have it.
+- Coinbase venue now requires coinbase-advanced-cpp 2.2.0 or later (was 2.1.1).
+- Hyperliquid venue now requires hyperliquid-cpp 0.5.0 or later (was 0.4.2).
 
 ## Fixed
 
