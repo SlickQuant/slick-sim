@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -156,14 +157,65 @@ std::string SimHarness::stdio_text() const {
            read_file((std::filesystem::path(work_directory_) / "slick-sim.err").string());
 }
 
-bool SimHarness::start(const std::string& sim_binary,
-                       const std::string& config_template_path,
-                       const std::string& work_directory,
-                       const nlohmann::json& overrides,
-                       std::string& error,
-                       const std::vector<std::string>& port_slots) {
-    work_directory_ = work_directory;
+PortAllocator::PortAllocator() {
+    const auto now = std::chrono::steady_clock::now().time_since_epoch().count();
+    seed_ = static_cast<uint32_t>(now) ^ static_cast<uint32_t>(now >> 32) ^ 0xA5A5u;
+    // Two allocators in one process (one per test) must not repeat a group.
+    static std::atomic<uint32_t> counter{0};
+    seed_ += counter.fetch_add(1, std::memory_order_relaxed) * 0x9E3779B9u;
+}
+
+namespace {
+
+uint16_t take_port(std::vector<uint16_t>& taken, uint16_t (*allocate)()) {
+    for (;;) {
+        const uint16_t port = allocate();
+        if (port != 0 && std::find(taken.begin(), taken.end(), port) == taken.end()) {
+            taken.push_back(port);
+            return port;
+        }
+    }
+}
+
+}  // namespace
+
+uint16_t PortAllocator::tcp() {
+    return take_port(tcp_, free_tcp_port);
+}
+
+uint16_t PortAllocator::udp() {
+    return take_port(udp_, free_udp_port);
+}
+
+MulticastGroup PortAllocator::multicast_group() {
+    // Never .0 or .255.
+    const auto octet = [](uint32_t value) {
+        const uint8_t o = static_cast<uint8_t>(value);
+        return (o == 0 || o == 255) ? static_cast<uint8_t>(1) : o;
+    };
+    const uint32_t index = next_group_++;
+    MulticastGroup group;
+    group.address = "239.255." + std::to_string(octet((seed_ >> 8) + index * 7)) + "." +
+                    std::to_string(octet((seed_ & 0xff) + index * 13 + 1));
+    group.port = udp();
+    return group;
+}
+
+bool SimHarness::prepare(const std::string& sim_binary,
+                         const std::string& config_template_path,
+                         const std::string& work_directory,
+                         const nlohmann::json& overrides,
+                         std::string& error,
+                         const ConfigureFn& configure) {
+    sim_binary_ = sim_binary;
+    config_path_.clear();
     std::error_code ec;
+    // The child runs in this directory, so the config path it is handed must not be relative.
+    work_directory_ = std::filesystem::absolute(work_directory, ec).string();
+    if (ec) {
+        error = "cannot resolve the working directory: " + ec.message();
+        return false;
+    }
     std::filesystem::remove_all(work_directory_, ec);
     std::filesystem::create_directories(std::filesystem::path(work_directory_) / "logs", ec);
     if (ec) {
@@ -176,57 +228,76 @@ bool SimHarness::start(const std::string& sim_binary,
         error = "cannot read the config template at " + config_template_path;
         return false;
     }
-    nlohmann::json config;
     try {
-        config = nlohmann::json::parse(template_text);
+        config_ = nlohmann::json::parse(template_text);
     } catch (const std::exception& ex) {
         error = std::string("the config template is not valid JSON: ") + ex.what();
         return false;
     }
+    merge_json(config_, overrides);
 
-    // Distinct free ports: one per slot, then the CLI's.
-    std::vector<uint16_t> ports;
-    while (ports.size() <= port_slots.size()) {
-        const uint16_t port = free_tcp_port();
-        if (port != 0 && std::find(ports.begin(), ports.end(), port) == ports.end()) {
-            ports.push_back(port);
-        }
+    PortAllocator ports;
+    if (configure && !configure(config_, ports, error)) {
+        return false;
     }
-    cli_port_ = ports.back();
-    ports.pop_back();
-    ports_ = std::move(ports);
-    for (size_t i = 0; i < port_slots.size(); ++i) {
-        config[nlohmann::json::json_pointer(port_slots[i])] = ports_[i];
-    }
-    config["cli"]["port"] = cli_port_;
-    merge_json(config, overrides);
+    cli_port_ = ports.tcp();
+    config_["cli"]["port"] = cli_port_;
+    listen_ports_ = ports.tcp_ports();
 
     config_path_ = (std::filesystem::path(work_directory_) / "config.json").string();
-    {
-        std::ofstream out(config_path_, std::ios::binary | std::ios::trunc);
-        out << config.dump(4) << '\n';
+    std::ofstream out(config_path_, std::ios::binary | std::ios::trunc);
+    out << config_.dump(4) << '\n';
+    if (!out) {
+        error = "cannot write " + config_path_;
+        return false;
     }
+    return true;
+}
 
-    if (!process_.start(sim_binary, {config_path_}, work_directory_,
+bool SimHarness::launch(std::string& error) {
+    if (config_path_.empty()) {
+        error = "prepare() was not called";
+        return false;
+    }
+    if (!process_.start(sim_binary_, {config_path_}, work_directory_,
                         (std::filesystem::path(work_directory_) / "slick-sim.out").string(),
                         (std::filesystem::path(work_directory_) / "slick-sim.err").string(), error)) {
         return false;
     }
 
+    // Poll the child as well as the ports, so a startup failure such as a rejected config is
+    // reported within milliseconds instead of after the whole timeout.
     const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
-    std::vector<uint16_t> listening = ports_;
-    listening.push_back(cli_port_);
-    for (const uint16_t port : listening) {
-        const auto left =
-            std::chrono::duration_cast<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
-        if (left.count() <= 0 || !wait_for_port(port, left)) {
-            error = "slick-sim did not listen on port " + std::to_string(port) + "\n" + stdio_text() +
-                    "\n--- log ---\n" + log();
-            process_.terminate();
-            return false;
+    for (const uint16_t port : listen_ports_) {
+        while (!port_is_open(port, std::chrono::milliseconds(100))) {
+            if (!process_.running() || std::chrono::steady_clock::now() >= deadline) {
+                error = "slick-sim did not listen on port " + std::to_string(port) + "\n" + stdio_text() +
+                        "\n--- log ---\n" + log();
+                process_.terminate();
+                return false;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(20));
         }
     }
     return true;
+}
+
+bool SimHarness::start(const std::string& sim_binary,
+                       const std::string& config_template_path,
+                       const std::string& work_directory,
+                       const nlohmann::json& overrides,
+                       std::string& error,
+                       const std::vector<std::string>& port_slots) {
+    const auto assign_slots = [this, &port_slots](nlohmann::json& config, PortAllocator& ports, std::string&) {
+        ports_.clear();
+        for (const std::string& slot : port_slots) {
+            ports_.push_back(ports.tcp());
+            config[nlohmann::json::json_pointer(slot)] = ports_.back();
+        }
+        return true;
+    };
+    return prepare(sim_binary, config_template_path, work_directory, overrides, error, assign_slots) &&
+           launch(error);
 }
 
 bool SimHarness::stop(std::chrono::milliseconds timeout) {
@@ -236,6 +307,12 @@ bool SimHarness::stop(std::chrono::milliseconds timeout) {
     cli(CliCommand::SHUTDOWN, "sim");
     const auto code = process_.wait_for_exit(timeout);
     if (!code) {
+        // Show how far shutdown got before the kill.
+        std::fprintf(stderr, "slick-sim (pid %u) did not exit within %lld ms of CLI shutdown
+--- log ---
+%s
+",
+                     process_.pid(), static_cast<long long>(timeout.count()), log().c_str());
         process_.terminate();
         return false;
     }

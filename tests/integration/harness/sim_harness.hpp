@@ -8,6 +8,8 @@
 
 #include <chrono>
 #include <cstdint>
+#include <functional>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -23,6 +25,40 @@ struct CliReply {
     /// One line per endpoint, as "endpoint: answer".
     bool contains(std::string_view needle) const { return text.find(needle) != std::string::npos; }
 };
+
+/// One multicast group a venue publishes on.
+struct MulticastGroup {
+    std::string address;
+    uint16_t port = 0;
+};
+
+/// Hands out distinct free loopback ports and multicast groups for one simulator.
+///
+/// Groups are `239.255.x.y`, seeded per allocator and spread by index, so two build trees running at
+/// once do not share one. A port is not reserved: the simulator binds it right after the config is
+/// written.
+class PortAllocator {
+public:
+    PortAllocator();
+
+    /// A TCP port the simulator will listen on. `launch()` waits for every one handed out.
+    uint16_t tcp();
+    /// A UDP port, for a multicast group's receivers.
+    uint16_t udp();
+    MulticastGroup multicast_group();
+
+    const std::vector<uint16_t>& tcp_ports() const { return tcp_; }
+
+private:
+    std::vector<uint16_t> tcp_;
+    std::vector<uint16_t> udp_;
+    uint32_t seed_ = 0;
+    uint32_t next_group_ = 0;
+};
+
+/// Writes a venue's ports and groups into the config, after the overrides are merged. Returns
+/// false with `error` set when the config is not one the venue can serve.
+using ConfigureFn = std::function<bool(nlohmann::json& config, PortAllocator& ports, std::string& error)>;
 
 /// One running `slick-sim`, configured from the checked-in template with free ports and per-test
 /// overrides.
@@ -40,6 +76,20 @@ public:
 
     /// JSON pointers to Coinbase's REST, WebSocket and market-data ports, the default slots.
     static const std::vector<std::string>& coinbase_ports();
+
+    /// Writes the config without starting the process: the template, then `overrides`, then what
+    /// `configure` sets, and a free `/cli/port`. A market-data test prepares first so it can join
+    /// multicast groups before the publisher sends a one-shot message.
+    bool prepare(const std::string& sim_binary,
+                 const std::string& config_template_path,
+                 const std::string& work_directory,
+                 const nlohmann::json& overrides,
+                 std::string& error,
+                 const ConfigureFn& configure = {});
+
+    /// Starts the process `prepare()` configured and waits for every TCP port the allocator handed
+    /// out, the CLI's included. Gives up at once if the process exits first.
+    bool launch(std::string& error);
 
     /// Puts a free port at each of `port_slots` and at `/cli/port`, then waits for all of them.
     bool start(const std::string& sim_binary,
@@ -59,6 +109,8 @@ public:
                  std::chrono::milliseconds timeout = std::chrono::seconds(5));
 
     bool running();
+    std::optional<int> wait_for_exit(std::chrono::milliseconds timeout) { return process_.wait_for_exit(timeout); }
+    void terminate() { process_.terminate(); }
     int exit_code() const { return process_.exit_code(); }
     uint32_t pid() const { return process_.pid(); }
     /// The simulator process, for tests that stop it and wait themselves.
@@ -71,6 +123,8 @@ public:
     uint16_t cli_port() const { return cli_port_; }
     const std::string& work_directory() const { return work_directory_; }
     const std::string& config_path() const { return config_path_; }
+    /// The config as written, ports included.
+    const nlohmann::json& config() const { return config_; }
 
     /// `logs/slick-sim.log`, always written by the simulator.
     std::string log() const;
@@ -84,8 +138,11 @@ public:
 
 private:
     ChildProcess process_;
+    std::string sim_binary_;
     std::string work_directory_;
     std::string config_path_;
+    nlohmann::json config_;
+    std::vector<uint16_t> listen_ports_;
     std::vector<uint16_t> ports_;
     uint16_t cli_port_ = 0;
 };

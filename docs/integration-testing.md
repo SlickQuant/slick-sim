@@ -85,9 +85,10 @@ clients to reproduce, so the tests start and monitor the simulator process as we
 
 - Live feeds require the venue and internet access. Feed sequencing has separate unit tests in
   `tests/unit/venues/coinbase/`.
-- Hyperliquid, CME, ICE and PCAP replay are outside both suites' scope. CME's out-of-process
-  suite lives in the `slick-sim-cme` repository, in `tests/integration/`, and runs through the same
-  `INTEGRATION_TESTS` hook; it is registered as `cme_integration` and `cme_regression` in CTest.
+- Hyperliquid and PCAP replay are outside both suites' scope. CME and ICE have out-of-process suites
+  of their own in the `slick-sim-cme` and `slick-sim-ice` repositories, in `tests/integration/`. They run
+  through the same `INTEGRATION_TESTS` hook and link this harness; CTest registers them as
+  `cme_integration`, `cme_regression`, `ice_integration` and `ice_regression`.
 - The suite exercises shutdown through the portable CLI path, without testing SIGINT. The signal
   handler stores an atomic flag, and the CLI takes the same exit path without a signal.
 - The SDK reads `reject_Reason` (capital `R`) but the wire field is `reject_reason`. It also discards

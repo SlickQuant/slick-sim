@@ -1,3 +1,22 @@
+# v0.12.0 - 12-12-2026
+
+## Added
+
+- `slick::sim_integration_harness`, the end-to-end harness, is a library out-of-tree venues link from
+  their `INTEGRATION_TESTS` directory. `SimHarness::prepare()` writes the config and `launch()`
+  starts the process, so a market-data test can join multicast groups first. A venue sets its ports
+  in a `configure` callback, with `PortAllocator` handing out free TCP and UDP ports and
+  `239.255.x.y` groups. The release also adds `free_udp_port()` and `SimHarness::wait_for_exit()`.
+
+## Changed
+
+- The harness no longer needs slick::net. The raw HTTP probes moved to a separate
+  `slick_sim_integration_rest_probe` library, which the Coinbase and Alpaca suites link.
+- `tests/integration/` is built whenever an out-of-tree venue declares `INTEGRATION_TESTS`, not only
+  with Coinbase or Alpaca.
+- `SimHarness` makes the working directory absolute and returns as soon as the simulator exits
+  during startup, rather than waiting out the port timeout.
+
 # v0.11.0 - 12-11-2026
 
 ## Added

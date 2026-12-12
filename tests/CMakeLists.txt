@@ -125,10 +125,13 @@ endif()
 get_property(_slick_sim_venue_tests GLOBAL PROPERTY SLICK_SIM_VENUE_TESTS)
 list(APPEND SLICK_SIM_TEST_SOURCES ${_slick_sim_venue_tests})
 
-# End-to-end suites spawn slick-sim and drive its ports from a separate executable, one per venue
-# (Coinbase, Alpaca). They need the CLI: the harness waits for the CLI port and stops the simulator
-# with `sim shutdown`. A build with the TCP gateway off has no CLI.
-if((TARGET slick_sim_venue_coinbase OR TARGET slick_sim_venue_alpaca) AND SLICK_SIM_BUILD_INTEGRATION_TESTS)
+# End-to-end suites spawn slick-sim and drive its ports from a separate executable, one per venue.
+# They need the CLI: the harness waits for the CLI port and stops the simulator with `sim shutdown`.
+# A build with the TCP gateway off has no CLI. The directory holds the shared harness, which
+# out-of-tree venues link too, so it is added when any of them declares an INTEGRATION_TESTS suite.
+get_property(_slick_sim_venue_integration_dirs GLOBAL PROPERTY SLICK_SIM_VENUE_INTEGRATION_TESTS)
+if((TARGET slick_sim_venue_coinbase OR TARGET slick_sim_venue_alpaca OR _slick_sim_venue_integration_dirs)
+        AND SLICK_SIM_BUILD_INTEGRATION_TESTS)
     if(TARGET slick_sim_cli)
         add_subdirectory(integration)
     else()
@@ -138,9 +141,9 @@ endif()
 
 # Add out-of-process suites declared by out-of-tree venues through
 # slick_sim_add_venue(... INTEGRATION_TESTS ...). Each directory defines its
-# executable and add_test() entries, as tests/integration/ does for Coinbase.
-if(SLICK_SIM_BUILD_INTEGRATION_TESTS)
-    get_property(_slick_sim_venue_integration_dirs GLOBAL PROPERTY SLICK_SIM_VENUE_INTEGRATION_TESTS)
+# executable and add_test() entries, as tests/integration/ does for Coinbase. They link the shared
+# harness, which is only built with the CLI, so they are skipped together with it.
+if(SLICK_SIM_BUILD_INTEGRATION_TESTS AND TARGET slick_sim_cli)
     foreach(_dir IN LISTS _slick_sim_venue_integration_dirs)
         # Use the path hash to give each suite a distinct binary directory.
         string(SHA1 _key "${_dir}")

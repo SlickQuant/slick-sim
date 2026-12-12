@@ -63,6 +63,9 @@ private:
 /// port is not reserved; the caller starts its listener immediately.
 uint16_t free_tcp_port();
 
+/// The same for UDP, for multicast listeners that must not share a port.
+uint16_t free_udp_port();
+
 /// Whether anything is accepting connections on 127.0.0.1:`port`.
 bool port_is_open(uint16_t port, std::chrono::milliseconds timeout);
 

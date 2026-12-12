@@ -1,33 +1,51 @@
 # End-to-end tests that drive the real `slick-sim` executable over its ports, one suite per venue.
 # They share the harness: process control, config generation, the CLI protocol and raw HTTP probes.
 
-# The Alpaca suite drives the simulator with the real alpaca-cpp SDK, which the venue already
-# links (src/venues/alpaca). The harness's HTTP probes need slick::net even with every
-# slick::net venue off.
-if(NOT TARGET slick::net)
-    find_package(slick-net CONFIG REQUIRED)
-endif()
-
+# The harness has no network dependency beyond the OS: external venues (CME, ICE) link it alone
+# through slick_sim_add_venue(... INTEGRATION_TESTS ...).
 add_library(slick_sim_integration_harness STATIC
     harness/args.cpp
     harness/process.cpp
     harness/sim_harness.cpp
-    harness/rest_probe.cpp
 )
 # slick::sim_core carries src/ as an include root and the header-only core types
 # (common/control_messages.hpp is parsed straight out of the tree).
 target_link_libraries(slick_sim_integration_harness PUBLIC
     slick::sim_core
-    slick::net
     GTest::gtest
     nlohmann_json::nlohmann_json
 )
+# process.cpp and sim_harness.cpp call Winsock directly. slick::net used to supply it, and
+# a consumer that links only this library has no other source.
+if(WIN32)
+    target_link_libraries(slick_sim_integration_harness PUBLIC ws2_32)
+endif()
 target_include_directories(slick_sim_integration_harness PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 set_target_properties(slick_sim_integration_harness PROPERTIES
     CXX_STANDARD 23
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS OFF
 )
+add_library(slick::sim_integration_harness ALIAS slick_sim_integration_harness)
+
+# Raw HTTP probes for the REST/WebSocket venues. They need slick::net even with every
+# slick::net venue off, so only a suite that uses them pulls the dependency in.
+if(TARGET slick_sim_venue_coinbase OR TARGET slick_sim_venue_alpaca)
+    if(NOT TARGET slick::net)
+        find_package(slick-net CONFIG REQUIRED)
+    endif()
+    add_library(slick_sim_integration_rest_probe STATIC harness/rest_probe.cpp)
+    target_link_libraries(slick_sim_integration_rest_probe PUBLIC
+        slick_sim_integration_harness
+        slick::net
+    )
+    set_target_properties(slick_sim_integration_rest_probe PROPERTIES
+        CXX_STANDARD 23
+        CXX_STANDARD_REQUIRED ON
+        CXX_EXTENSIONS OFF
+    )
+    add_library(slick::sim_integration_rest_probe ALIAS slick_sim_integration_rest_probe)
+endif()
 
 # Each run chooses its ports, and tests needing isolation start their own simulator. Two copies of
 # a suite would share its clients and work directory, so each runs serially in one process.
@@ -63,7 +81,7 @@ if(TARGET slick_sim_venue_coinbase)
         coinbase/client_driver.cpp
     )
     target_link_libraries(slick_sim_integration_tests PRIVATE
-        slick_sim_integration_harness
+        slick_sim_integration_rest_probe
         slick::sim_version
     )
     set_target_properties(slick_sim_integration_tests PROPERTIES
@@ -94,7 +112,7 @@ if(TARGET slick_sim_venue_alpaca)
         alpaca/harness_test.cpp
     )
     target_link_libraries(slick_sim_alpaca_integration_tests PRIVATE
-        slick_sim_integration_harness
+        slick_sim_integration_rest_probe
         slick::alpaca-cpp
     )
     set_target_properties(slick_sim_alpaca_integration_tests PROPERTIES

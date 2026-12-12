@@ -454,8 +454,11 @@ on. The suite registers its cases with `add_test()` without changes to slick-sim
 The executable takes `--sim $<TARGET_FILE:slick-sim>` and any config path it needs. Link
 `GTest::gtest_main`, `slick::sim_core` (the CLI control messages and the `src/` include root) and
 whatever networking library the client side needs; add `add_dependencies(... slick-sim)` so `ctest`
-can never run a stale binary. Label the entries `integration` and make them `RUN_SERIAL`, as
-`tests/integration/CMakeLists.txt` does for Coinbase.
+can never run a stale binary. Link `slick::sim_integration_harness` for process control and the CLI
+client: `SimHarness::prepare()` writes the config with the ports and multicast groups your
+`configure` callback sets from a `PortAllocator`, and `launch()` starts the process and waits for
+every port. It has no slick::net dependency. Label the entries `integration` and make them
+`RUN_SERIAL`, as `tests/integration/CMakeLists.txt` does for Coinbase.
 
 Point slick-sim at it when configuring. No file in slick-sim changes:
 

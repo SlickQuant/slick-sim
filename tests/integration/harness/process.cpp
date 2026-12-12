@@ -361,11 +361,13 @@ using socket_handle = int;
 constexpr socket_handle kInvalidSocket = -1;
 #endif
 
-uint16_t free_tcp_port() {
+namespace {
+
+uint16_t free_loopback_port(int type) {
 #if defined(_WIN32)
     ensureWinsock();
 #endif
-    const socket_handle sock = ::socket(AF_INET, SOCK_STREAM, 0);
+    const socket_handle sock = ::socket(AF_INET, type, 0);
     if (sock == kInvalidSocket) {
         return 0;
     }
@@ -390,6 +392,16 @@ uint16_t free_tcp_port() {
     close(sock);
 #endif
     return port;
+}
+
+}  // namespace
+
+uint16_t free_tcp_port() {
+    return free_loopback_port(SOCK_STREAM);
+}
+
+uint16_t free_udp_port() {
+    return free_loopback_port(SOCK_DGRAM);
 }
 
 bool port_is_open(uint16_t port, std::chrono::milliseconds /*timeout*/) {
