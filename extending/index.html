@@ -1771,8 +1771,11 @@ on. The suite registers its cases with <code>add_test()</code> without changes t
 The executable takes <code>--sim $&lt;TARGET_FILE:slick-sim&gt;</code> and any config path it needs. Link
 <code>GTest::gtest_main</code>, <code>slick::sim_core</code> (the CLI control messages and the <code>src/</code> include root) and
 whatever networking library the client side needs; add <code>add_dependencies(... slick-sim)</code> so <code>ctest</code>
-can never run a stale binary. Label the entries <code>integration</code> and make them <code>RUN_SERIAL</code>, as
-<code>tests/integration/CMakeLists.txt</code> does for Coinbase.</p>
+can never run a stale binary. Link <code>slick::sim_integration_harness</code> for process control and the CLI
+client: <code>SimHarness::prepare()</code> writes the config with the ports and multicast groups your
+<code>configure</code> callback sets from a <code>PortAllocator</code>, and <code>launch()</code> starts the process and waits for
+every port. It has no slick::net dependency. Label the entries <code>integration</code> and make them
+<code>RUN_SERIAL</code>, as <code>tests/integration/CMakeLists.txt</code> does for Coinbase.</p>
 <p>Point slick-sim at it when configuring. No file in slick-sim changes:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DSLICK_SIM_EXTERNAL_VENUES<span class="o">=</span>/path/to/slick-sim-kraken
 </code></pre></div>
