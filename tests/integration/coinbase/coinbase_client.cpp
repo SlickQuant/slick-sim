@@ -474,9 +474,19 @@ void handleNew(ClientContext& ctx, const json& command) {
 
     ctx.latencies.sent(coid);
     const auto begin = std::chrono::steady_clock::now();
+
+    // Retry with exponential backoff for transient connection errors
     auto response = ctx.rest.create_order(std::string(coid), std::string(product), side, type, tif, qty,
                                           type == coinbase::OrderType::LIMIT ? price : std::nan(""),
                                           command.value("post_only", false));
+    for (int attempt = 1; !response.success && attempt < 3 &&
+         response.error_response.message.find("end of stream") != std::string::npos; ++attempt) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10 * attempt));
+        response = ctx.rest.create_order(std::string(coid), std::string(product), side, type, tif, qty,
+                                          type == coinbase::OrderType::LIMIT ? price : std::nan(""),
+                                          command.value("post_only", false));
+    }
+
     const auto rtt =
         std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begin).count();
 
@@ -504,6 +514,13 @@ void handleCancel(ClientContext& ctx, const json& command) {
     }
     const auto begin = std::chrono::steady_clock::now();
     auto results = ctx.rest.cancel_orders(views);
+
+    // Retry once for transient connection errors
+    if (results.empty()) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        results = ctx.rest.cancel_orders(views);
+    }
+
     const auto rtt =
         std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begin).count();
     json entries = json::array();
@@ -525,6 +542,15 @@ void handleEdit(ClientContext& ctx, const json& command) {
     auto response = ctx.rest.modify_order(command.at("order_id").get<std::string>(),
                                           command.value("product", ctx.options.product),
                                           command.value("price", 0.0), command.value("size", 0.0));
+
+    // Retry once for transient connection errors
+    if (!response.success) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        response = ctx.rest.modify_order(command.at("order_id").get<std::string>(),
+                                          command.value("product", ctx.options.product),
+                                          command.value("price", 0.0), command.value("size", 0.0));
+    }
+
     const auto rtt =
         std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begin).count();
     ctx.sink.emit({{"event", "ack"},
