@@ -308,10 +308,7 @@ bool SimHarness::stop(std::chrono::milliseconds timeout) {
     const auto code = process_.wait_for_exit(timeout);
     if (!code) {
         // Show how far shutdown got before the kill.
-        std::fprintf(stderr, "slick-sim (pid %u) did not exit within %lld ms of CLI shutdown
---- log ---
-%s
-",
+        std::fprintf(stderr, "slick-sim (pid %u) did not exit within %lld ms of CLI shutdown\n--- log ---\n%s\n",
                      process_.pid(), static_cast<long long>(timeout.count()), log().c_str());
         process_.terminate();
         return false;
