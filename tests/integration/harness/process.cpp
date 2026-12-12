@@ -59,10 +59,6 @@ void ensureWinsock() {
     }();
     (void)ready;
 }
-#else
-std::string quoteArgument(const std::string& argument) {
-    return argument;
-}
 #endif
 }  // namespace
 
